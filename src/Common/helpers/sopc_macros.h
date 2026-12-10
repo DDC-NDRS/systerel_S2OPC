@@ -145,9 +145,9 @@
  * \endcode
  *
  * It is defined away for compilers that do not support it.
- * Internal uses of a deprecated API can be enclosed between ::SOPC_GCC_DIAGNOSTIC_IGNORE_DEPRECATED
- * and ::SOPC_GCC_DIAGNOSTIC_RESTORE (respectively SOPC_MSVC_WARNING_DISABLE(4996) and
- * ::SOPC_MSVC_WARNING_RESTORE for MSVC).
+ * Internal uses of a deprecated API can be enclosed between #SOPC_GCC_DIAGNOSTIC_IGNORE_DEPRECATED
+ * and #SOPC_GCC_DIAGNOSTIC_RESTORE (respectively SOPC_MSVC_WARNING_DISABLE(4996) and
+ * #SOPC_MSVC_WARNING_RESTORE for MSVC).
  *
  * \param msg  String literal explaining the replacement to use.
  */

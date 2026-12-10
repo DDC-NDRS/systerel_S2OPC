@@ -41,8 +41,8 @@ typedef struct _OpcUa_FX_AC_AggregatedHealthDataType
     /* IMPORTANT NOTE: response header IN RESPONSE MSG BODY is kept only
      *  for giving a copy of the header to application.
      */
-    /* ::OpcUa_FX_AC_DeviceHealthOptionSet */ uint16_t AggregatedDeviceHealth;
-    /* ::OpcUa_FX_AC_OperationalHealthOptionSet */ uint32_t AggregatedOperationalHealth;
+    /* #OpcUa_FX_AC_DeviceHealthOptionSet */ uint16_t AggregatedDeviceHealth;
+    /* #OpcUa_FX_AC_OperationalHealthOptionSet */ uint32_t AggregatedOperationalHealth;
 } OpcUa_FX_AC_AggregatedHealthDataType;
 
 void OpcUa_FX_AC_AggregatedHealthDataType_Initialize(void* pValue);

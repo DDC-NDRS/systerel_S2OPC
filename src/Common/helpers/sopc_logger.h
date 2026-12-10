@@ -63,7 +63,7 @@ bool SOPC_Logger_Initialize(const SOPC_Log_Configuration* const logConfiguration
  * managed by SOPC_Logger and does not need to be deleted by caller.
  * \param category The new user category name.
  * \post Caller can use SOPC_Log_xxx features with returned object. In particular the level
- * is filtered out by ::SOPC_Log_SetLogLevel and not ::SOPC_Logger_SetTraceLogLevel
+ * is filtered out by #SOPC_Log_SetLogLevel and not #SOPC_Logger_SetTraceLogLevel
  */
 SOPC_Log_Instance* SOPC_Logger_AddUserInstance(const char* category);
 

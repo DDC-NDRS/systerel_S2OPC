@@ -22,8 +22,8 @@
  * \brief Server reverse connection timeouts in the secure channels layer (sockets and services stubbed).
  *
  * Checks that the server waits for Hello after ReverseHello during
- * ::SOPC_REVERSE_CONNECTION_WAIT_HELLO_TIMEOUT_MS instead of ::SOPC_SC_CONNECTION_TIMEOUT_MS,
- * that ::SOPC_SC_CONNECTION_TIMEOUT_MS applies again from Hello reception,
+ * #SOPC_REVERSE_CONNECTION_WAIT_HELLO_TIMEOUT_MS instead of #SOPC_SC_CONNECTION_TIMEOUT_MS,
+ * that #SOPC_SC_CONNECTION_TIMEOUT_MS applies again from Hello reception,
  * and that a new reverse connection is attempted after expiry.
  *
  * The stub stubs/stub_sc_sopc_sockets_api.c replaces the sockets layer, so no network is used.

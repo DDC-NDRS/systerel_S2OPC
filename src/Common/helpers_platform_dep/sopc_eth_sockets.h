@@ -58,7 +58,7 @@ typedef struct SOPC_ETH_Socket_ReceiveAddressInfo SOPC_ETH_Socket_ReceiveAddress
  *
  *                           E.g.: "01-00-00-01-04-00"
  *  \param[out] sendAddInfo  Value pointed is set with a newly allocated and fulfilled send address information.
- *                           Caller shall call ::SOPC_Free when not used anymore.
+ *                           Caller shall call #SOPC_Free when not used anymore.
  *
  *  \return                SOPC_STATUS_OK if operation succeeded,
  *                         SOPC_OUT_OF_MEMORY in case of allocation failure,
@@ -84,7 +84,7 @@ SOPC_ReturnStatus SOPC_ETH_Socket_CreateSendAddressInfo(const char* interfaceNam
  *                                It shall be hexadecimal values separated by character ':' and zero terminated.
  *                                E.g.: "0A:00:00:01:04:00"
  *  \param[out] recvAddInfo       Value pointed is set with a newly allocated and fulfilled receive address information.
- *                                Caller shall call ::SOPC_Free when not used anymore.
+ *                                Caller shall call #SOPC_Free when not used anymore.
  *
  *  \return                       SOPC_STATUS_OK if operation succeeded,
  *                                SOPC_OUT_OF_MEMORY in case of allocation failure,

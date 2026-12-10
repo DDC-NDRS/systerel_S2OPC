@@ -50,10 +50,10 @@ typedef SOPC_Dict SOPC_Server_Event_Types;
 /**
  * \brief Creates the server event types based on given server address space.
  *        The BaseEventType is used to find and create reference event types that will be allowed to
- *        be instantiated using ::SOPC_EventManager_CreateEventInstance.
+ *        be instantiated using #SOPC_EventManager_CreateEventInstance.
  *        BaseEventTypes and all subtypes of BaseEventTypes are then instantiable.
  *        Each event variable of each type are referenced and could be modified using
- *        ::SOPC_Event_SetVariable or ::SOPC_Event_SetVariableFromStrPath.
+ *        #SOPC_Event_SetVariable or #SOPC_Event_SetVariableFromStrPath.
  *
  * \note If BaseEventType cannot be found, the BaseEventType of 1.04 Nodeset is used as referenced
  *       and is the only event type available for instantiation.

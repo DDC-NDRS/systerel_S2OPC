@@ -22,7 +22,7 @@
  *
  * \brief Server of the external busy validation test (client toolkit_test_server_client_busy): for each request batch
  *        of the client, blocks its Services thread so that the batch requests are pending in its Services queue, then
- *        releases it (see ::SOPC_TEST_BUSY_EXT_NB_BATCHES for the synchronization with the client).
+ *        releases it (see #SOPC_TEST_BUSY_EXT_NB_BATCHES for the synchronization with the client).
  *
  * Runs until SIGINT / SIGTERM (stopped by with-opc-server.py once the client test is done).
  *

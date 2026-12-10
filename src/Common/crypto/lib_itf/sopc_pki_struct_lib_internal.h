@@ -65,8 +65,8 @@ struct SOPC_PKIProvider
  * @struct SOPC_PKI_LeafProfile
  * @brief
  *   Structure containing the leaf certificate profile for validation
- *   with ::SOPC_PKIProvider_ValidateCertificate or with
- *   ::SOPC_PKIProvider_CheckLeafCertificate .
+ *   with #SOPC_PKIProvider_ValidateCertificate or with
+ *   #SOPC_PKIProvider_CheckLeafCertificate .
  * @var SOPC_PKI_LeafProfile::mdSign
  *   The message digest algorithm of the signature algorithm allowed.
  * @var SOPC_PKI_LeafProfile::pkAlgo
@@ -105,7 +105,7 @@ struct SOPC_PKI_LeafProfile
  * @struct SOPC_PKI_ChainProfile
  * @brief
  *   Structure containing the certificate chain profile for the validation
- *   with ::SOPC_PKIProvider_ValidateCertificate .
+ *   with #SOPC_PKIProvider_ValidateCertificate .
  * @var SOPC_PKI_ChainProfile::mdSign
  *   The message digest algorithm of the signature algorithm allowed.
  * @var SOPC_PKI_ChainProfile::pkAlgo
@@ -133,15 +133,15 @@ struct SOPC_PKI_ChainProfile
  * @var SOPC_PKI_Profile::leafProfile
  *   Validation configuration for the leaf certificate.
  *   The leaf certificate is verified with
- *   ::SOPC_PKIProvider_ValidateCertificate or ::SOPC_PKIProvider_CheckLeafCertificate .
+ *   #SOPC_PKIProvider_ValidateCertificate or #SOPC_PKIProvider_CheckLeafCertificate .
  * @var SOPC_PKI_Profile::chainProfile
  *   Validation configuration for the chain. Each certificate properties in the chain are
- *   verified during ::SOPC_PKIProvider_ValidateCertificate .
+ *   verified during #SOPC_PKIProvider_ValidateCertificate .
  * @var SOPC_PKI_Profile::bBackwardInteroperability
  *   Defines if self-signed certificates whose basicConstraints CA flag
  *   set to True will be marked as root CA and as trusted certificates.
  * @var SOPC_PKI_Profile::bApplyLeafProfile
- *   Defines if the leaf properties is check during ::SOPC_PKIProvider_ValidateCertificate .
+ *   Defines if the leaf properties is check during #SOPC_PKIProvider_ValidateCertificate .
  */
 struct SOPC_PKI_Profile
 {

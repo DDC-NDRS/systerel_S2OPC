@@ -21,15 +21,15 @@
  *
  * \brief Interface to manipulate and customize OPC UA event instances.
  *
- *        The initial instance should be created using ::SOPC_ServerHelper_CreateEvent
+ *        The initial instance should be created using #SOPC_ServerHelper_CreateEvent
  *        using an existing event type id in the configured address space.
- *        Once the event has been customized, it might be triggered using ::SOPC_ServerHelper_TriggerEvent.
+ *        Once the event has been customized, it might be triggered using #SOPC_ServerHelper_TriggerEvent.
  *
  *        This module provides dedicated functions to access the variables of base event type easily,
  *        including EventId, EventType, Time, Severity and Source.
  *        For other variables of known event subtypes, the generic access functions should be used
- *        to set variable value (::SOPC_Event_SetVariable or ::SOPC_Event_SetVariableFromStrPath)
- *        or to get variable value (::SOPC_Event_GetVariableAndType or ::SOPC_Event_GetVariableAndTypeFromStrPath).
+ *        to set variable value (#SOPC_Event_SetVariable or #SOPC_Event_SetVariableFromStrPath)
+ *        or to get variable value (#SOPC_Event_GetVariableAndType or #SOPC_Event_GetVariableAndTypeFromStrPath).
  *
  * \note It is only possible to access variables defined in the event type of the event instance,
  *       otherwise access will fail when using generic access functions.
@@ -101,7 +101,7 @@ char* SOPC_Event_GetCstringEventId(const SOPC_Event* pEvent);
 /**
  * \brief Sets the given EventId for the given event
  *
- * \note Events created using ::SOPC_EventManager_CreateEventInstance have
+ * \note Events created using #SOPC_EventManager_CreateEventInstance have
  *       an already defined unique identifier.
  *
  * \param pEvent pointer to the event for which EventId shall be set

@@ -5761,7 +5761,7 @@ void SOPC_Clear_Array(int32_t* noOfElts, void** eltsArray, size_t sizeOfElt, SOP
  * \brief Check if a range is valid on an array.
  * \note:
  * - Arrays always start at index 0
- * - ::SOPC_Dimension objects are always valid, because ::SOPC_Variant_HasRange rejects a start greater than the end
+ * - #SOPC_Dimension objects are always valid, because #SOPC_Variant_HasRange rejects a start greater than the end
  *
  * \param arrayLength The array length
  * \param dimension   A (non-NULL) dimension. Contains the range to check.
@@ -5921,7 +5921,7 @@ typedef struct _SOPC_FlattenedRange
 
 /**
  * Flattened ranges provides <N> ranges in the flattened 1-dimension array.
- * It is the flattened representation in a 1-dimension array of the ::SOPC_NumericRange in a matrix.
+ * It is the flattened representation in a 1-dimension array of the #SOPC_NumericRange in a matrix.
  */
 typedef struct _SOPC_FlattenedRanges
 {
@@ -6467,14 +6467,14 @@ static void copy_range_string(SOPC_String* const dst,
 
 /**
  * \brief Replaces a static (DoNotClear) variant by an allocated copy before a partial write.
- *        The copy makes ::SOPC_Variant_Clear free the variant content after the partial write.
+ *        The copy makes #SOPC_Variant_Clear free the variant content after the partial write.
  *        It also prevents a write into static strings, because they can be read-only literals.
  *        If the function copies the variant, the variant content pointers change,
  *        so the caller must read them again after the call.
  *
  * \param[in, out] variant  The variant to write partially
  *
- * \return SOPC_STATUS_OK, or the ::SOPC_Variant_Copy error status (\p variant not modified)
+ * \return SOPC_STATUS_OK, or the #SOPC_Variant_Copy error status (\p variant not modified)
  */
 static SOPC_ReturnStatus make_variant_clearable(SOPC_Variant* variant)
 {
@@ -6495,13 +6495,13 @@ static SOPC_ReturnStatus make_variant_clearable(SOPC_Variant* variant)
 /**
  * \brief Replaces a static (DoNotClear) string by an allocated copy before a partial write,
  *        because the variant does not own the bytes of a static string and these bytes can be read-only literals.
- *        A variant which is not static can contain such a string, so ::make_variant_clearable is not enough.
+ *        A variant which is not static can contain such a string, so #make_variant_clearable is not enough.
  *        If the function copies the string, the string content pointer changes,
  *        so the caller must read it again after the call.
  *
  * \param[in, out] str  The string to write partially
  *
- * \return SOPC_STATUS_OK, or the ::SOPC_String_Copy error status (\p str not modified)
+ * \return SOPC_STATUS_OK, or the #SOPC_String_Copy error status (\p str not modified)
  */
 static SOPC_ReturnStatus make_string_clearable(SOPC_String* str)
 {

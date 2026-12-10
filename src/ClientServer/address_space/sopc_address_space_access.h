@@ -398,7 +398,7 @@ SOPC_StatusCode SOPC_AddressSpaceAccess_TranslateBrowsePath(const SOPC_AddressSp
  * @param addSpaceAccess        The addressSpace access used to browse
  * @param nodeId                The nodeId of the node to browse.
  * @param browseDirection       The browse direction to use \p browseDirection shall be in range of
- *                              ::OpcUa_BrowseDirection.
+ *                              #OpcUa_BrowseDirection.
  * @param referenceTypeId       The nodeId of the reference type to follow. if referenceTypeId is NULL,
  *                              then all references will be returned without filter
  * @param includeSubtypes       Indicates whether subtypes of the referenceType should be included in the browse.

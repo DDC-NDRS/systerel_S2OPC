@@ -71,27 +71,27 @@ typedef void SOPC_EventHandler_Callback(SOPC_EventHandler* handler,
                                         uintptr_t params,
                                         uintptr_t auxParam);
 
-/** \brief Number of categories of pending events counted by a looper, see ::SOPC_EventHandler_CreateWithCategory */
+/** \brief Number of categories of pending events counted by a looper, see #SOPC_EventHandler_CreateWithCategory */
 #define SOPC_EVENT_HANDLER_NB_CATEGORIES 4
 
-/** \brief Category of an event which is not counted, see ::SOPC_EventHandler_CategoryFct */
+/** \brief Category of an event which is not counted, see #SOPC_EventHandler_CategoryFct */
 #define SOPC_EVENT_HANDLER_NO_CATEGORY (-1)
 
 /**
  * \brief Function prototype returning the category of an event posted to an event handler: the looper counts the
- *        pending events of each category (see ::SOPC_EventHandler_Get_PendingCountByCategory).
+ *        pending events of each category (see #SOPC_EventHandler_Get_PendingCountByCategory).
  *
  * Called by the posting thread with the parameters of the posted event: it shall be short and shall not call any
  * event handler function.
  *
- * \return The category of the event in [0, ::SOPC_EVENT_HANDLER_NB_CATEGORIES[, or ::SOPC_EVENT_HANDLER_NO_CATEGORY
+ * \return The category of the event in [0, #SOPC_EVENT_HANDLER_NB_CATEGORIES[, or #SOPC_EVENT_HANDLER_NO_CATEGORY
  *         if the event is not counted.
  */
 typedef int32_t SOPC_EventHandler_CategoryFct(int32_t event, uint32_t eltId, uintptr_t params, uintptr_t auxParam);
 
 /**
  * \brief Function prototype freeing the parameters of an event posted to an event handler and never treated
- *        (see ::SOPC_Looper_Delete).
+ *        (see #SOPC_Looper_Delete).
  */
 typedef void SOPC_EventHandler_FreeEventFct(int32_t event, uint32_t eltId, uintptr_t params, uintptr_t auxParam);
 
@@ -128,7 +128,7 @@ SOPC_EventHandler* SOPC_EventHandler_CreateWithCategory(SOPC_Looper* looper,
  *        any handler of the looper) and not dequeued yet, an event being dequeued before its treatment.
  *
  * \param handler   an event handler of the looper
- * \param category  the category in [0, ::SOPC_EVENT_HANDLER_NB_CATEGORIES[
+ * \param category  the category in [0, #SOPC_EVENT_HANDLER_NB_CATEGORIES[
  *
  * \return The number of pending events of \p category, 0 on invalid parameter.
  */
@@ -138,7 +138,7 @@ uint32_t SOPC_EventHandler_Get_PendingCountByCategory(SOPC_EventHandler* handler
  * \brief Sets the function freeing the parameters of the events posted to \p handler and never treated.
  *
  * \param handler  the event handler
- * \param freeFct  the function called by ::SOPC_Looper_Delete for each untreated event of \p handler
+ * \param freeFct  the function called by #SOPC_Looper_Delete for each untreated event of \p handler
  *
  * \note Shall be called before any event is posted to \p handler.
  */
@@ -155,8 +155,8 @@ void SOPC_EventHandler_SetFreeEventFct(SOPC_EventHandler* handler, SOPC_EventHan
  *
  * \return \c SOPC_STATUS_OK on success, or an error code on failure.
  *
- * \note An event posted after ::SOPC_Looper_Stop is accepted but never treated: its parameters are freed by
- *       ::SOPC_Looper_Delete if a free function is set (see ::SOPC_EventHandler_SetFreeEventFct).
+ * \note An event posted after #SOPC_Looper_Stop is accepted but never treated: its parameters are freed by
+ *       #SOPC_Looper_Delete if a free function is set (see #SOPC_EventHandler_SetFreeEventFct).
  */
 SOPC_ReturnStatus SOPC_EventHandler_Post(SOPC_EventHandler* handler,
                                          int32_t event,
@@ -174,8 +174,8 @@ uint32_t SOPC_EventHandler_Get_QueueSize(SOPC_EventHandler* handler);
 /**
  * \brief Returns the time reference at which the event currently processed by \p handler was posted.
  *
- * The post time is recorded (monotonic ::SOPC_TimeReference) when the event is posted with
- * ::SOPC_EventHandler_Post or ::SOPC_EventHandler_PostAsNext. It allows the callback to know
+ * The post time is recorded (monotonic #SOPC_TimeReference) when the event is posted with
+ * #SOPC_EventHandler_Post or #SOPC_EventHandler_PostAsNext. It allows the callback to know
  * how long the event waited in the queue before being processed.
  *
  * \param handler  the event handler
@@ -218,8 +218,8 @@ SOPC_Looper* SOPC_Looper_Create(const char* threadName);
  * \brief Creates a new looper and attaches it to a new thread with optional priority and CPU affinity.
  *
  * \param threadName      name of the thread
- * \param threadPriority  thread priority (0 means default priority, see ::SOPC_Thread_CreatePrioritized)
- * \param cpuAffinity     CPU affinity (-1 means unset, see ::SOPC_Thread_CreatePrioritized)
+ * \param threadPriority  thread priority (0 means default priority, see #SOPC_Thread_CreatePrioritized)
+ * \param cpuAffinity     CPU affinity (-1 means unset, see #SOPC_Thread_CreatePrioritized)
  *
  * \return The created looper, or \c NULL in case of error.
  */
@@ -232,20 +232,20 @@ SOPC_Looper* SOPC_Looper_CreatePrioritized(const char* threadName, int threadPri
  *
  * The events posted before this call are treated, then the thread of the looper is joined.
  * Its event handlers remain valid: an event posted afterwards is accepted but never treated (see
- * ::SOPC_Looper_Delete).
+ * #SOPC_Looper_Delete).
  * Calling it on a stopped looper has no effect.
  *
- * \note Not thread-safe with ::SOPC_Looper_Stop and ::SOPC_Looper_Delete on the same looper.
+ * \note Not thread-safe with #SOPC_Looper_Stop and #SOPC_Looper_Delete on the same looper.
  */
 void SOPC_Looper_Stop(SOPC_Looper* looper);
 
 /**
- * \brief Stops a looper if not already done (see ::SOPC_Looper_Stop) and releases all resources allocated to it.
+ * \brief Stops a looper if not already done (see #SOPC_Looper_Stop) and releases all resources allocated to it.
  *
  * \param looper  the looper
  *
  * The events posted after the stop are freed without being treated, with their parameters when the handler has a free
- * function (see ::SOPC_EventHandler_SetFreeEventFct). Their number is logged as a warning.
+ * function (see #SOPC_EventHandler_SetFreeEventFct). Their number is logged as a warning.
  *
  * \warning All event handlers are deallocated by this function: no thread shall use them anymore.
  */

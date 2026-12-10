@@ -19,17 +19,17 @@
 
 /**
  * \file util_write_value_pool.h
- * \brief Shared static pool of ::OpcUa_WriteValue shells for ::SOPC_WriteDataChanged.
+ * \brief Shared static pool of #OpcUa_WriteValue shells for #SOPC_WriteDataChanged.
  *
  * Producers of data-changed events allocate old/new WriteValue shells here;
- * the Services layer frees them via ::SOPC_WriteValuePool_ClearAndFree after
- * processing ::SE_TO_SE_SERVER_DATA_CHANGED. Only the WriteValue struct is
+ * the Services layer frees them via #SOPC_WriteValuePool_ClearAndFree after
+ * processing #SE_TO_SE_SERVER_DATA_CHANGED. Only the WriteValue struct is
  * pooled; Variant/NodeId payloads remain heap-owned and are released by Clear.
  *
  * Not thread-safe: intended for the single Services thread (same as other
  * static pools in this layer). Do not allocate shells that are freed on the
  * Application looper (address-space write notifications); those must stay on
- * the heap (::SOPC_Malloc).
+ * the heap (#SOPC_Malloc).
  */
 
 #ifndef UTIL_WRITE_VALUE_POOL_H_
@@ -45,19 +45,19 @@
 void SOPC_WriteValuePool_Initialize(void);
 
 /**
- * \brief Allocates one ::OpcUa_WriteValue from the pool, initialized as by ::OpcUa_WriteValue_Initialize.
+ * \brief Allocates one #OpcUa_WriteValue from the pool, initialized as by #OpcUa_WriteValue_Initialize.
  * \return An initialized WriteValue, or NULL on fallback OOM.
  */
 OpcUa_WriteValue* SOPC_WriteValuePool_Alloc(void);
 
 /**
  * \brief Clears (only frees allocated memory in) the WriteValue then returns its shell to the pool (or heap).
- * \param wv  WriteValue from ::SOPC_WriteValuePool_Alloc; NULL is a no-op.
+ * \param wv  WriteValue from #SOPC_WriteValuePool_Alloc; NULL is a no-op.
  */
 void SOPC_WriteValuePool_ClearAndFree(OpcUa_WriteValue* wv);
 
 /**
- * \brief Cumulative ::SOPC_Malloc fallback count since Initialize (never decremented).
+ * \brief Cumulative #SOPC_Malloc fallback count since Initialize (never decremented).
  * \return Fallback allocation event count for sizing/observability.
  */
 size_t SOPC_WriteValuePool_GetNbFallbackAllocsStat(void);

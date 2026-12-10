@@ -37,7 +37,7 @@
 #include "sopc_user_app_itf.h"
 
 /**
- * \brief Resolves thread properties configured through ::SOPC_CommonHelper_SetThreadConfiguration.
+ * \brief Resolves thread properties configured through #SOPC_CommonHelper_SetThreadConfiguration.
  *
  * \param threadComponent the thread component
  * \param priority        output priority (0 if not configured)
@@ -61,7 +61,7 @@ SOPC_Looper* SOPC_Helper_CreateLooperForComponent(const char* threadName,
 /**
  * \brief Defines a function to be called for client side communication events.
  *        It should be called by a client wrapper to be record/unrecord its events callback
- *        (automatically done by ::SOPC_ClientHelper_Initialize)
+ *        (automatically done by #SOPC_ClientHelper_Initialize)
  *
  * \note The callback definition and use is protected by a mutex
  * \note When the callback is reset (NULL), this function waits for the end of the callback calls in progress,
@@ -81,7 +81,7 @@ SOPC_ReturnStatus SOPC_CommonHelper_SetClientComEvent(SOPC_ComEvent_Fct* clientC
 /**
  * \brief Defines a function to be called for server side communication events.
  *        It should be called by a server wrapper to be record/unrecord its events callback
- *        (automatically done by ::SOPC_ServerConfigHelper_Initialize)
+ *        (automatically done by #SOPC_ServerConfigHelper_Initialize)
  *
  * \note The callback definition and use is protected by a mutex
  *

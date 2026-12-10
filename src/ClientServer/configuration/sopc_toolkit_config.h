@@ -42,7 +42,7 @@
 /**
  *  \brief  Initialize the toolkit configuration, libraries and threads
  *
- * \note This function and ::SOPC_Toolkit_Clear function are not thread-safe and shall be called in the same
+ * \note This function and #SOPC_Toolkit_Clear function are not thread-safe and shall be called in the same
  * thread.
  *
  *  \param pAppFct  Pointer to applicative code function in charge of toolkit communication events
@@ -78,14 +78,14 @@ bool SOPC_ToolkitServer_IsConfigured(void);
 /**
  *  \brief  Clear the stack configuration
  *
- * \note This function and ::SOPC_Toolkit_Initialize function are not thread-safe and shall be called in the same
+ * \note This function and #SOPC_Toolkit_Initialize function are not thread-safe and shall be called in the same
  * thread.
  */
 void SOPC_Toolkit_Clear(void);
 
 /**
  *  \brief Set the given Address Space for the current toolkit server
- *  (::SOPC_Toolkit_Initialize required and prior to ::SOPC_ToolkitServer_Configured call).
+ *  (#SOPC_Toolkit_Initialize required and prior to #SOPC_ToolkitServer_Configured call).
  *  Note: only one address space can be set, further call will be refused.
  *
  *  \param addressSpace  The address space definition
@@ -100,7 +100,7 @@ SOPC_ReturnStatus SOPC_ToolkitServer_SetAddressSpaceConfig(SOPC_AddressSpace* ad
  *  \brief Set the given Address Space notification
  *         or server internal state notification events callback
  *         for the current toolkit server
- *         (::SOPC_Toolkit_Initialize required and prior to ::SOPC_ToolkitServer_Configured call).
+ *         (#SOPC_Toolkit_Initialize required and prior to #SOPC_ToolkitServer_Configured call).
  *
  *  Note: only one callback can be set, further call will be refused.
  *
@@ -119,7 +119,7 @@ typedef uint32_t SOPC_SecureChannelConfigIdx;
 
 /**
  *  \brief Record the given secure channel configuration for endpoint connection in returned index
- *  (::SOPC_Toolkit_Initialize required and prior to ::SOPC_ToolkitServer_Configured call).
+ *  (#SOPC_Toolkit_Initialize required and prior to #SOPC_ToolkitServer_Configured call).
  *
  *  \return secure channel configuration index if configuration succeeded,
  *  0 if toolkit is not initialized, already
@@ -134,7 +134,7 @@ typedef uint32_t SOPC_EndpointConfigIdx;
 
 /**
  *  \brief Record the given endpoint configuration in given index
- *  (::SOPC_Toolkit_Initialize required and prior to ::SOPC_ToolkitServer_Configured call).
+ *  (#SOPC_Toolkit_Initialize required and prior to #SOPC_ToolkitServer_Configured call).
  *
  *  Note1: it is forbidden to have 2 configurations with same endpointURL
  *  Note2: if security policy None is not activated, less than SOPC_MAX_SECU_POLICIES_CFG
@@ -152,7 +152,7 @@ typedef uint32_t SOPC_ReverseEndpointConfigIdx;
 
 /**
  *  \brief Record the given client reverse endpoint configuration in returned index
- *  (::SOPC_Toolkit_Initialize required).
+ *  (#SOPC_Toolkit_Initialize required).
  *
  *  \param reverseEndpointURL  The client endpointURL for reverse connections from server(s)
  *
@@ -173,15 +173,15 @@ SOPC_Toolkit_Build_Info SOPC_ToolkitConfig_GetBuildInfo(void);
 
 /**
  *  \brief  Close all Secure Channels established as client
- *          and clear associated configurations added by ::SOPC_ToolkitClient_AddSecureChannelConfig.
- *          All previous index returned by ::SOPC_ToolkitClient_AddSecureChannelConfig
+ *          and clear associated configurations added by #SOPC_ToolkitClient_AddSecureChannelConfig.
+ *          All previous index returned by #SOPC_ToolkitClient_AddSecureChannelConfig
  *          are invalid after calling this function.
  *
  *  \note Any client active session should be closed prior to calling this function.
  *
  *  \note It should be used to ensure configuration previously added with
- *        ::SOPC_ToolkitClient_AddSecureChannelConfig are not used anymore by toolkit.
- *        Other alternative to ensure that is call to ::SOPC_Toolkit_Clear.
+ *        #SOPC_ToolkitClient_AddSecureChannelConfig are not used anymore by toolkit.
+ *        Other alternative to ensure that is call to #SOPC_Toolkit_Clear.
  */
 void SOPC_ToolkitClient_ClearAllSCs(void);
 

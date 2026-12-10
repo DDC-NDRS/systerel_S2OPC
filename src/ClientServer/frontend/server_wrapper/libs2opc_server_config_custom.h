@@ -40,7 +40,7 @@
  * \brief Defines server locales ids supported from an array of locale strings.
  *
  * \warning The application name shall be defined for each supported locale defined here
- *          (use ::SOPC_ServerConfigHelper_AddApplicationNameLocale when more than one locale supported)
+ *          (use #SOPC_ServerConfigHelper_AddApplicationNameLocale when more than one locale supported)
  *
  * \param nbLocales  The number of locales defined in the array. It might be 0 if no locale defined (only default exist)
  * \param localeIds  The array of locales. Array and its content is copied by function.
@@ -67,9 +67,9 @@ SOPC_ReturnStatus SOPC_ServerConfigHelper_SetLocaleIds(size_t nbLocales, const c
  *         or SOPC_STATUS_INVALID_STATE if the configuration is not possible
  *         (toolkit not initialized, application description already set, server already started).
  *
- * \note Supported locales shall be defined using ::SOPC_ServerConfigHelper_SetLocaleIds prior to this function call.
+ * \note Supported locales shall be defined using #SOPC_ServerConfigHelper_SetLocaleIds prior to this function call.
  * \note If several locales are supported by server, application name shall be defined for each supported locale.
- *       Use ::SOPC_ServerConfigHelper_AddApplicationNameLocale to add all application name necessary.
+ *       Use #SOPC_ServerConfigHelper_AddApplicationNameLocale to add all application name necessary.
  * \note With OpcUa_ApplicationType_DiscoveryServer, RegisterServer2 requests from clients are only accepted on a
  *       secure channel with a security policy other than None, and only for the ServerUri matching the
  *       ApplicationUri of the client certificate (OPC UA Part 4 v1.05.07 5.5.5.1 and 5.5.6).
@@ -94,9 +94,9 @@ SOPC_ReturnStatus SOPC_ServerConfigHelper_SetApplicationDescription(const char* 
  *         or SOPC_STATUS_INVALID_STATE if the configuration is not possible
  *         (toolkit not initialized, server already started).
  *
- * \note Supported locales shall be defined using ::SOPC_ServerConfigHelper_SetLocaleIds prior to this function call.
+ * \note Supported locales shall be defined using #SOPC_ServerConfigHelper_SetLocaleIds prior to this function call.
  * \note This function shall not be called before defining default name and locale with
- * ::SOPC_ServerConfigHelper_SetApplicationDescription
+ * #SOPC_ServerConfigHelper_SetApplicationDescription
  */
 SOPC_ReturnStatus SOPC_ServerConfigHelper_AddApplicationNameLocale(const char* additionalAppName,
                                                                    const char* additionalAppNameLocale);
@@ -105,8 +105,8 @@ SOPC_ReturnStatus SOPC_ServerConfigHelper_AddApplicationNameLocale(const char* a
  * \brief Defines the PKI provider that will be in charge of validating certificates received by server.
  *
  * \param pki  The PKI provider to be used.
- *             It will be automatically deallocated using ::SOPC_PKIProvider_Free on call to
- *             ::SOPC_ServerConfigHelper_Clear.
+ *             It will be automatically deallocated using #SOPC_PKIProvider_Free on call to
+ *             #SOPC_ServerConfigHelper_Clear.
  *
  * \return SOPC_STATUS_OK in case of success, otherwise SOPC_STATUS_INVALID_PARAMETERS
  *         if \p pki is invalid
@@ -155,7 +155,7 @@ SOPC_ReturnStatus SOPC_ServerConfigHelper_SetKeyCertPairFromBytes(size_t certifi
 
 /**
  * \brief Creates a new endpoint configuration in server to be completed by using the functions below
- * (::SOPC_EndpointConfig_AddSecurityConfig, etc.)
+ * (#SOPC_EndpointConfig_AddSecurityConfig, etc.)
  *
  * \param url           URL of the endpoint: \verbatim opc.tcp://<host>:<port>[/<name>] \endverbatim
  * \param hasDiscovery  If set activate discovery endpoint facility on same endpoint URL.
@@ -163,7 +163,7 @@ SOPC_ReturnStatus SOPC_ServerConfigHelper_SetKeyCertPairFromBytes(size_t certifi
  *                      if endpoint only allow secure connections (Sign or SignAndEncrypt)
  *
  * \return SOPC_Endpoint_Config pointer to configuration structure to be filled
- *         with ::SOPC_EndpointConfig_AddSecurityConfig.
+ *         with #SOPC_EndpointConfig_AddSecurityConfig.
  *         Otherwise Returns NULL if no more configuration slots are available
  *         (see SOPC_MAX_ENDPOINT_DESCRIPTION_CONFIGURATIONS).
  *
@@ -181,13 +181,13 @@ typedef SOPC_SecurityPolicy SOPC_SecurityConfig;
 /**
  * \brief Adds a security policy to the endpoint configuration
  *
- * \param destEndpoint Pointer to endpoint created with ::SOPC_ServerConfigHelper_CreateEndpoint
- * \param uri          Security policy ::SOPC_SecurityPolicy_URI supported by \p destEndpoint
+ * \param destEndpoint Pointer to endpoint created with #SOPC_ServerConfigHelper_CreateEndpoint
+ * \param uri          Security policy #SOPC_SecurityPolicy_URI supported by \p destEndpoint
  *
  * \return A pointer to the new security configuration supported
- *         or NULL if ::SOPC_MAX_SECU_POLICIES_CFG are already defined.
- *         The new security policy shall be completed using ::SOPC_SecurityConfig_SetSecurityModes and
- *         ::SOPC_SecurityConfig_AddUserTokenPolicy.
+ *         or NULL if #SOPC_MAX_SECU_POLICIES_CFG are already defined.
+ *         The new security policy shall be completed using #SOPC_SecurityConfig_SetSecurityModes and
+ *         #SOPC_SecurityConfig_AddUserTokenPolicy.
  *
  * \note   The returned pointer points to static memory and should not be freed or reused once configuration completed.
  */
@@ -195,7 +195,7 @@ SOPC_SecurityConfig* SOPC_EndpointConfig_AddSecurityConfig(SOPC_Endpoint_Config*
                                                            SOPC_SecurityPolicy_URI uri);
 
 /**
- * \brief Enumerated mask values authorized for use with ::SOPC_SecurityConfig_SetSecurityModes.
+ * \brief Enumerated mask values authorized for use with #SOPC_SecurityConfig_SetSecurityModes.
  *        Those values are masks which means they might be used with OR bitwise operation to
  *        activate several security modes.
  */
@@ -210,8 +210,8 @@ typedef enum
 /**
  * \brief Sets a security mode mask to the security configuration
  *
- * \param destSecuConfig Pointer to security configuration added with ::SOPC_EndpointConfig_AddSecurityConfig
- * \param modes          Mask of security modes to be supported using a bitwise OR of ::SOPC_SecurityModeMask
+ * \param destSecuConfig Pointer to security configuration added with #SOPC_EndpointConfig_AddSecurityConfig
+ * \param modes          Mask of security modes to be supported using a bitwise OR of #SOPC_SecurityModeMask
  *
  * \return SOPC_STATUS_OK in case of success, otherwise SOPC_STATUS_INVALID_PARAMETERS
  *         if \p destSecuConfig or \p modes are invalid (0 or NULL)
@@ -222,24 +222,24 @@ SOPC_ReturnStatus SOPC_SecurityConfig_SetSecurityModes(SOPC_SecurityConfig* dest
                                                        SOPC_SecurityModeMask modes);
 
 /**
- * \brief User token policy type to be used with ::SOPC_SecurityConfig_AddUserTokenPolicy
+ * \brief User token policy type to be used with #SOPC_SecurityConfig_AddUserTokenPolicy
  */
 typedef OpcUa_UserTokenPolicy SOPC_UserTokenPolicy;
 
 /**
  * \brief Adds a user token policy to the security policy
  *
- * \param destSecuConfig   Pointer to security policy added with ::SOPC_EndpointConfig_AddSecurityConfig
+ * \param destSecuConfig   Pointer to security policy added with #SOPC_EndpointConfig_AddSecurityConfig
  * \param userTokenPolicy  User token policy to use for this security policy.
- *                         ::SOPC_UserTokenPolicy_Anonymous, ::SOPC_UserTokenPolicy_UserName_DefaultSecurityPolicy or
- *                         ::SOPC_UserTokenPolicy_UserName_NoneSecurityPolicy supported
+ *                         #SOPC_UserTokenPolicy_Anonymous, #SOPC_UserTokenPolicy_UserName_DefaultSecurityPolicy or
+ *                         #SOPC_UserTokenPolicy_UserName_NoneSecurityPolicy supported
  *
  * \return SOPC_STATUS_OK in case of success, otherwise SOPC_STATUS_INVALID_PARAMETERS
  *         if \p destSecuConfig or \p modes are invalid (NULL),
- *         or SOPC_STATUS_OUT_OF_MEMORY if already ::SOPC_MAX_SECU_POLICIES_CFG
+ *         or SOPC_STATUS_OUT_OF_MEMORY if already #SOPC_MAX_SECU_POLICIES_CFG
  *         user token policies defined in this security policy
  *
- * \note ::SOPC_UserTokenPolicy_UserName_NoneSecurityPolicy shall never be used
+ * \note #SOPC_UserTokenPolicy_UserName_NoneSecurityPolicy shall never be used
  *       in conjunction with None or Sign only security mode to avoid possible user credential leaks.
  */
 SOPC_ReturnStatus SOPC_SecurityConfig_AddUserTokenPolicy(SOPC_SecurityConfig* destSecuConfig,
@@ -248,12 +248,12 @@ SOPC_ReturnStatus SOPC_SecurityConfig_AddUserTokenPolicy(SOPC_SecurityConfig* de
 /**
  * \brief Adds a reverse connection configuration for a client to the server endpoint configuration
  *
- * \param destEndpoint       Pointer to endpoint created with ::SOPC_ServerConfigHelper_CreateEndpoint
+ * \param destEndpoint       Pointer to endpoint created with #SOPC_ServerConfigHelper_CreateEndpoint
  * \param clientAppUri       The client ApplicationUri. It might be empty since it is not checked for now.
  * \param clientEndpointUrl  The client endpoint URL to connect to establish the reverse connection.
  *
  * \return True if the client to connect configuration was added successfully
- *         or false if ::SOPC_MAX_REVERSE_CLIENT_CONNECTIONS are already defined or invalid parameters are provided.
+ *         or false if #SOPC_MAX_REVERSE_CLIENT_CONNECTIONS are already defined or invalid parameters are provided.
  */
 bool SOPC_EndpointConfig_AddClientToConnect(SOPC_Endpoint_Config* destEndpoint,
                                             const char* clientAppUri,
@@ -263,10 +263,10 @@ bool SOPC_EndpointConfig_AddClientToConnect(SOPC_Endpoint_Config* destEndpoint,
  *        in case only reverse connections shall be possible.
  *        It will fail if no reverse connection is configured.
  *
- * \param destEndpoint  Pointer to endpoint created with ::SOPC_ServerConfigHelper_CreateEndpoint
+ * \param destEndpoint  Pointer to endpoint created with #SOPC_ServerConfigHelper_CreateEndpoint
  *
  * \return True if the server endpoint is correctly configured to not listen for incoming connections from client.
- *         False in case no reverse connection configuration was defined with ::SOPC_EndpointConfig_AddClientToConnect
+ *         False in case no reverse connection configuration was defined with #SOPC_EndpointConfig_AddClientToConnect
  *         or invalid parameter is provided.
  */
 bool SOPC_EndpointConfig_StopListening(SOPC_Endpoint_Config* destEndpoint);
@@ -277,7 +277,7 @@ bool SOPC_EndpointConfig_StopListening(SOPC_Endpoint_Config* destEndpoint);
  * \brief Configures the server with the given address space
  *
  * \param addressSpaceConfig  the address space definition, in case of successful operation
- *                            it is then deallocated on call to ::SOPC_ServerConfigHelper_Clear
+ *                            it is then deallocated on call to #SOPC_ServerConfigHelper_Clear
  *
  *  \return SOPC_STATUS_OK if configuration succeeded,
  *          SOPC_STATUS_INVALID_STATE if the configuration is not possible

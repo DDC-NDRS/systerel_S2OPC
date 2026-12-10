@@ -70,7 +70,7 @@ SOPC_ReturnStatus SOPC_CertificateGroup_Initialize(void);
  * \param pCertPath Path to the certificate that belongs to the CertificateGroup object
                    (NULL if \p certType is \c SOPC_TRUSTLIST_GROUP_USR or if the platform has no file system).
  * \param[out] ppConfig A newly created configuration. You should delete it with
- *                      ::SOPC_CertificateGroup_DeleteConfiguration .
+ *                      #SOPC_CertificateGroup_DeleteConfiguration .
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -90,7 +90,7 @@ SOPC_ReturnStatus SOPC_CertificateGroup_GetDefaultConfiguration(const SOPC_Trust
  * \param maxTrustListSize Define the maximum size in byte of the TrustList that belongs to the
  *                         CertificateGroup object.
  * \param[out] ppConfig A newly created configuration. You should delete it with
- *                      ::SOPC_CertificateGroup_DeleteConfiguration .
+ *                      #SOPC_CertificateGroup_DeleteConfiguration .
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -109,11 +109,11 @@ void SOPC_CertificateGroup_DeleteConfiguration(SOPC_CertificateGroup_Config** pp
 /**
  * \brief Adding a CertificateGroup object to the API from the address space information.
  *
- * \note This function shall be call after ::SOPC_CertificateGroup_Initialize and ::SOPC_TrustList_Initialize .
+ * \note This function shall be call after #SOPC_CertificateGroup_Initialize and #SOPC_TrustList_Initialize .
  *       This function shall be call before the server is started.
  *
  * \param pCfg  Pointer to the structure which gather the configuration data of the CertificateGroup object
- * \param pMcm  A valid pointer to a ::SOPC_MethodCallManager.
+ * \param pMcm  A valid pointer to a #SOPC_MethodCallManager.
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -122,7 +122,7 @@ SOPC_ReturnStatus SOPC_CertificateGroup_Configure(const SOPC_CertificateGroup_Co
 
 /**
  * \brief Clear the Certificate Group API.
- *        Call to ::SOPC_CertificateGroup_Clear shall be done after a call to ::SOPC_CommonHelper_Clear .
+ *        Call to #SOPC_CertificateGroup_Clear shall be done after a call to #SOPC_CommonHelper_Clear .
  */
 void SOPC_CertificateGroup_Clear(void);
 

@@ -66,7 +66,7 @@ typedef enum
     SOPC_SERVER_STATE_STOPPED,
 } SOPC_HelperServer_State;
 
-// The server helper dedicated configuration in addition to configuration ::SOPC_S2OPC_Config
+// The server helper dedicated configuration in addition to configuration #SOPC_S2OPC_Config
 typedef struct SOPC_ServerHelper_Config
 {
     // Flag atomically set when the structure is initialized during call to SOPC_ServerConfigHelper_Initialize
@@ -94,12 +94,12 @@ typedef struct SOPC_ServerHelper_Config
     SOPC_GetServerKeyPassword_Fct*
         getServerKeyPassword; /* If it is defined and if the serverKey is encrypted,
                                  then the callback is called during call to
-                                 ::SOPC_ServerConfigHelper_SetKeyCertPairFromPath
-                                 or ::SOPC_ServerConfigHelper_ConfigureFromXML.
+                                 #SOPC_ServerConfigHelper_SetKeyCertPairFromPath
+                                 or #SOPC_ServerConfigHelper_ConfigureFromXML.
                                  The callback allows to retrieve the password for decryption */
     // Asynchronous local service response management
     SOPC_SLinkedList* localServiceListReqCtxList; /* List of yet-to-be-answered local requests, value is a
-                                                  ::SOPC_HelperConfigInternal_Ctx* */
+                                                  #SOPC_HelperConfigInternal_Ctx* */
 
     // Synchronous local service response management
     SOPC_Condition syncLocalServiceCond;
@@ -233,10 +233,10 @@ void SOPC_ServerInternal_KeyCertPairUpdateCb(uintptr_t updateParam);
 void SOPC_ServerInternal_PKIProviderUpdateCb(uintptr_t updateParam);
 
 // Local service asynchronous internal version:
-// it differs from ::SOPC_ServerHelper_LocalServiceAsyncCustom
-// in that the provided context in \p asyncRespCb call is internal ::SOPC_HelperConfigInternal_Ctx instead of \p userCtx
+// it differs from #SOPC_ServerHelper_LocalServiceAsyncCustom
+// in that the provided context in \p asyncRespCb call is internal #SOPC_HelperConfigInternal_Ctx instead of \p userCtx
 // When \p isPrio is true, the request is treated before the already pending ones
-// (see ::SOPC_ServerHelper_LocalServicePrioAsyncCustom).
+// (see #SOPC_ServerHelper_LocalServicePrioAsyncCustom).
 bool SOPC_ServerInternal_LocalServiceAsync(SOPC_LocalServiceAsyncResp_Fct* asyncRespCb,
                                            void* request,
                                            uintptr_t userCtx,

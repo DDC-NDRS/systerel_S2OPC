@@ -23,7 +23,7 @@
  *
  * This interface provides utilities to instantiate alarm and condition instances using the following principles:
  * - A&C instances are expected to be present in address space as nodes
- * - This module stores the values of associated variables into ::SOPC_Event provided instance at creation
+ * - This module stores the values of associated variables into #SOPC_Event provided instance at creation
  *   and manage its consistency with matching address space nodes content.
  * - A&C instances states might be changed using this module API or A&C instances method call (e.g. AddCom., Ack.,
  * Conf., etc.)
@@ -46,11 +46,11 @@
  * - AckedState:
  *   - init: State value is set accordingly to State/Id value if value is not NULL
  *   - Acknowledgeable: when AckedState value is True (or NULL), the State is locked for Acknowledge operation
- *                      until ::SOPC_AlarmCondition_SetAcknowledgeable is called to unlock it (AckedState=False).
+ *                      until #SOPC_AlarmCondition_SetAcknowledgeable is called to unlock it (AckedState=False).
  *                      It might be set again to un-acknowledgeable state (AckedState=True) with same function, in
  *                      this particular case no event is triggered automatically (but it might be triggered manually).
  *   - Acknowledge: when AckedState=False it is possible to acknowledge and make transition to AckedState=True
- *                  using the server API ::SOPC_AlarmCondition_Acknowledge or for a client using the Acknowledge()
+ *                  using the server API #SOPC_AlarmCondition_Acknowledge or for a client using the Acknowledge()
  *                  method call (if executable for client user).
  *   - AutoAcknowledgeable: when ActiveState is defined, it is possible to make state acknowledgeable automatically
  *                          on ActiveState transition to TRUE, thus ActiveState=TRUE and AckedState=FALSE
@@ -59,11 +59,11 @@
  * - ConfirmedState:
  *   - init: State value is set accordingly to State/Id value if value is not NULL
  *   - Confirmable: when ConfirmedState value is True (or NULL), the State is locked for Confirm operation
- *                  until ::SOPC_AlarmCondition_SetConfirmable is called to unlock it (ConfirmedState=False).
+ *                  until #SOPC_AlarmCondition_SetConfirmable is called to unlock it (ConfirmedState=False).
  *                  It might be set again to un-confirmable state (ConfirmedState=True) with same function,
  *                  in this particular case no event is triggered automatically (but it might be triggered manually).
  *   - Confirm:     when ConfirmedState=False it is possible to acknowledge and make transition to ConfirmedState=True
- *                  using the server API ::SOPC_AlarmCondition_Confirm or for a client using the Confirm()
+ *                  using the server API #SOPC_AlarmCondition_Confirm or for a client using the Confirm()
  *                  method call (if available/executable for client user).
  *   - AutoConfirmable: it is possible to manage state confirmable automatically on AckedState transitions:
  *                      - On Acknowledgeable operation transition to acknowledgeable,
@@ -73,7 +73,7 @@
  *                      - On Acknowledge transition, AckedState=TRUE and ConfirmedState=FALSE are
  *                        set and notified in same event.
  *
- * - ActiveState: no specific behavior defined except when ::SOPC_AlarmCondition_SetAutoAcknowledgeable is set
+ * - ActiveState: no specific behavior defined except when #SOPC_AlarmCondition_SetAutoAcknowledgeable is set
  *                (see AckedState:AutoAcknowledgeable description).
  *
  * - Retain property: except for the particular case of Disable transition where it is set to FALSE,
@@ -81,26 +81,26 @@
  *
  * Specific constraints on Acknowledge()/Confirm()/AddComment() method calls:
  * - Acknowledge()/Confirm():
- *   accept the latest ::S2OPC_SERVER_ALARM_MAX_EVENT_IDS_RECORDED eventIds
+ *   accept the latest #S2OPC_SERVER_ALARM_MAX_EVENT_IDS_RECORDED eventIds
  *   since the latest State transition to FALSE, otherwise OpcUa_BadEventIdUnknown is returned.
  * - AddComment():
- *   accept the latest ::S2OPC_SERVER_ALARM_MAX_EVENT_IDS_RECORDED eventIds, otherwise
+ *   accept the latest #S2OPC_SERVER_ALARM_MAX_EVENT_IDS_RECORDED eventIds, otherwise
  *   OpcUa_BadEventIdUnknown is returned.
  *
  * Details on variables management:
  * - ConditionVariable:
  *   - Quality/Comment: specific setters are defined and trigger event as specified
- *   - LastSeverity: specific setter ::SOPC_AlarmCondition_SetSeverity shall be used to change Severity,
+ *   - LastSeverity: specific setter #SOPC_AlarmCondition_SetSeverity shall be used to change Severity,
  *                   it manages automatically LastSeverity when Severity change and triggers event
- *   - Others: ::SOPC_AlarmCondition_SetConditionVariable or ::SOPC_AlarmCondition_SetConditionVariableFromStrPath
+ *   - Others: #SOPC_AlarmCondition_SetConditionVariable or #SOPC_AlarmCondition_SetConditionVariableFromStrPath
  *             setters shall be used to manage the SourceTimestamp property and eventually trigger an event on change.
  *
  * \warning Application shall never access or modify Alarm & Conditions instances variables using other means than API
  *          of this module (no read/write local services on its nodes) and shall forbid any possible client modification
  *          (AccessLevel shall be RO).
  *
- * In order to use this module ::SOPC_ServerAlarmConditionMgr_Initialize shall be called during server configuration
- * phase and prior to any other call. The ::SOPC_ServerAlarmConditionMgr_Clear shall be called when server stopped.
+ * In order to use this module #SOPC_ServerAlarmConditionMgr_Initialize shall be called during server configuration
+ * phase and prior to any other call. The #SOPC_ServerAlarmConditionMgr_Clear shall be called when server stopped.
  */
 
 #ifndef LIBS2OPC_SERVER_ALARM_CONDITION_H_
@@ -122,7 +122,7 @@
  * before the server is started.
  *
  * \param mcm Pointer to the method call manager that will be used for alarm condition method calls.
- *            This must be the one configured for the server using ::SOPC_ServerConfigHelper_SetMethodCallManager.
+ *            This must be the one configured for the server using #SOPC_ServerConfigHelper_SetMethodCallManager.
  *
  * \return SOPC_STATUS_OK if initialization was successful,
  *         SOPC_STATUS_INVALID_PARAMETERS if mcm is NULL,
@@ -140,14 +140,14 @@ SOPC_ReturnStatus SOPC_ServerAlarmConditionMgr_Initialize(SOPC_MethodCallManager
  *
  * \warning The server shall be stopped otherwise this call is ignored
  * \warning No other Alarm & Conditions function shall be called concurrently to this call
- *          (from another application thread or from a ::SOPC_AlarmCondition_StateChanged_Fct callback).
- * \warning Any previously created alarm condition instance using ::SOPC_AlarmCondition_CreateFromEvent
+ *          (from another application thread or from a #SOPC_AlarmCondition_StateChanged_Fct callback).
+ * \warning Any previously created alarm condition instance using #SOPC_AlarmCondition_CreateFromEvent
  *          shall not be used after this call, those are deallocated and become invalid.
  */
 void SOPC_ServerAlarmConditionMgr_Clear(void);
 
 /**
- * \brief type representing an instantiated ::SOPC_AlarmCondition
+ * \brief type representing an instantiated #SOPC_AlarmCondition
  */
 typedef struct _SOPC_AlarmCondition SOPC_AlarmCondition;
 
@@ -156,7 +156,7 @@ typedef struct _SOPC_AlarmCondition SOPC_AlarmCondition;
  *        and an Event instance representing the initial AlarmCondition fields content.
  *        After instance creation, the condition node is automatically browsed to retrieve all NodeIds
  *        of the event fields and event fields values are written in the associated nodes.
- *        Those value might be modified later using the ::SOPC_AlarmCondition returned object
+ *        Those value might be modified later using the #SOPC_AlarmCondition returned object
  *        and associated nodes will then be modified consequently.
  *
  * \param notifierNode       the NodeId of the node notifying the condition events triggered
@@ -177,7 +177,7 @@ typedef struct _SOPC_AlarmCondition SOPC_AlarmCondition;
  *                                        (EnabledState/Id, Retain, Quality, LastSeverity),
  *         SOPC_STATUS_OUT_OF_MEMORY in case allocation failed.
  *
- * \warning The server shall be started, thus ::SOPC_ServerHelper_StartServer or ::SOPC_ServerHelper_Serve
+ * \warning The server shall be started, thus #SOPC_ServerHelper_StartServer or #SOPC_ServerHelper_Serve
  *          shall have been called
  *
  * \note Some AlarmCondition fields are automatically initialized by this function when not set in event:
@@ -209,7 +209,7 @@ SOPC_ReturnStatus SOPC_AlarmCondition_CreateFromEvent(const SOPC_NodeId* notifie
  * \param pAlarmCondition the AlarmCondition instance to update
  * \param enabled the state value to set
  * \param setRetain also sets the Retain value to TRUE when \p enabled is set,
- *                  if ::SOPC_AlarmCondition_SetAutoRetain has been configured it SHALL be FALSE.
+ *                  if #SOPC_AlarmCondition_SetAutoRetain has been configured it SHALL be FALSE.
  * \param optComment the comment to set prior to transition (NULL otherwise)
  *
  * \return SOPC_STATUS_OK if transition occurred successfully,
@@ -248,7 +248,7 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetAutoAcknowledgeable(SOPC_AlarmCondition
 
 /**
  * \brief Makes the AckedState activation possible (or impossible)
- *        for Acknowledge() method calls (if available) or ::SOPC_AlarmCondition_Acknowledge.
+ *        for Acknowledge() method calls (if available) or #SOPC_AlarmCondition_Acknowledge.
  *
  *        When it is un-acknowledgeable the AckedState is TRUE and when it is acknowledgeable it is FALSE.
  *
@@ -256,17 +256,17 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetAutoAcknowledgeable(SOPC_AlarmCondition
  *
  *        An event is triggered on success if \p acknowledgeable is set.
  *
- * \warning if ::SOPC_AlarmCondition_SetAutoAcknowledgeable has been configured this function SHALL NOT be called
+ * \warning if #SOPC_AlarmCondition_SetAutoAcknowledgeable has been configured this function SHALL NOT be called
  *          with \p acknowledgeable set as it is automatically done on alarm activation.
  *          If it is the case SOPC_INVALID_PARAMETERS is returned.
  *
  * \warning The list of EventId accepted by Acknowledge() method call is reset each time
  *          \p acknowledgeable is set and is limited to the
- *          ::S2OPC_SERVER_ALARM_MAX_EVENT_IDS_RECORDED latest events.
+ *          #S2OPC_SERVER_ALARM_MAX_EVENT_IDS_RECORDED latest events.
  *
  * \note It is always possible to set the state as un-acknowledgeable even when EnabledState is FALSE
  *
- * \note if ::SOPC_AlarmCondition_SetAutoConfirmable has been configured,
+ * \note if #SOPC_AlarmCondition_SetAutoConfirmable has been configured,
  *       the ConfirmedState is automatically set to TRUE (un-confirmable) on successful call.
  *
  * \param pAlarmCondition the AlarmCondition instance to update
@@ -287,7 +287,7 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetAcknowledgeable(SOPC_AlarmCondition* pA
  *        Both State/Id and State values are updated and Comment is updated when provided.
  *        An event is triggered on success.
  *
- * \warning if ::SOPC_AlarmCondition_SetAutoConfirmable has been configured on the given
+ * \warning if #SOPC_AlarmCondition_SetAutoConfirmable has been configured on the given
  *          AlarmCondition instance, the ConfirmedState is automatically set to FALSE (confirmable)
  *          in case of success.
  *
@@ -316,7 +316,7 @@ bool SOPC_AlarmCondition_GetAckedState(SOPC_AlarmCondition* pAlarmCondition);
  *        when a successful Acknowledge transition of AckedState to TRUE
  *        occurs for the given AlarmCondition instance.
  *        It is also set automatically to ConfirmedState to TRUE (un-confirmable)
- *        when ::SOPC_AlarmCondition_SetAcknowledgeable (for both values cases).
+ *        when #SOPC_AlarmCondition_SetAcknowledgeable (for both values cases).
  *
  * \note When this option is activated, the ConfirmedState=FALSE (resp. TRUE)
  *       and AckedState=TRUE (resp. FALSE) state changes are notified
@@ -333,7 +333,7 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetAutoConfirmable(SOPC_AlarmCondition* pA
 
 /**
  * \brief Makes the ConfirmedState activation possible (or impossible) for
- *        Confirm() method calls (if available) or ::SOPC_AlarmCondition_Confirm.
+ *        Confirm() method calls (if available) or #SOPC_AlarmCondition_Confirm.
  *
  *        When it is un-confirmable the ConfirmedState is TRUE and when it is confirmable it is FALSE.
  *
@@ -341,13 +341,13 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetAutoConfirmable(SOPC_AlarmCondition* pA
  *
  *        An event is triggered on success if \p confirmable is set.
  *
- * \warning if ::SOPC_AlarmCondition_SetAutoConfirmable has been configured this function SHALL NOT be called
+ * \warning if #SOPC_AlarmCondition_SetAutoConfirmable has been configured this function SHALL NOT be called
  *          when alarm is enabled as it is automatically managed.
  *          If it is the case SOPC_INVALID_PARAMETERS is returned except when alarm is disabled.
  *
  * \warning The list of EventId accepted by Confirm() method call is reset each time
  *          \p confirmable is set and is limited to the
- *          ::S2OPC_SERVER_ALARM_MAX_EVENT_IDS_RECORDED latest events.
+ *          #S2OPC_SERVER_ALARM_MAX_EVENT_IDS_RECORDED latest events.
  *
  * \note It is always possible to set the state as un-confirmable even when EnabledState is FALSE
  *
@@ -399,7 +399,7 @@ bool SOPC_AlarmCondition_GetConfirmedState(SOPC_AlarmCondition* pAlarmCondition)
  * \param active          the state value to set
  * \param optComment      the comment to set prior to transition (NULL otherwise)
  *
- * \note if ::SOPC_AlarmCondition_SetAutoAcknowledgeable has been configured on the given
+ * \note if #SOPC_AlarmCondition_SetAutoAcknowledgeable has been configured on the given
  *       AlarmCondition instance, the AckedState is automatically set to FALSE (acknowledgeable)
  *       when ActiveState is set to TRUE.
  *
@@ -431,12 +431,12 @@ bool SOPC_AlarmCondition_GetActiveState(SOPC_AlarmCondition* pAlarmCondition);
  *         alarm inactive + without acknowledge nor confirmation needed).
  *        Some constraints shall be respected to set Retain to FALSE automatically (see warning section).
  *
- * \warning ::SOPC_AlarmCondition_SetAutoAcknowledgeable shall be set for an AcknowledgeableConditionType and
- *          ::SOPC_AlarmCondition_SetAutoConfirmable shall be set if it is confirmable.
+ * \warning #SOPC_AlarmCondition_SetAutoAcknowledgeable shall be set for an AcknowledgeableConditionType and
+ *          #SOPC_AlarmCondition_SetAutoConfirmable shall be set if it is confirmable.
  *          In case neither has been set, Retain is set to FALSE as soon as the alarm becomes inactive.
  *
  * \note The Retain state is ALWAYS set to FALSE automatically when the AlarmCondition is Disabled
- *       even when ::SOPC_AlarmCondition_SetAutoRetain has not been set.
+ *       even when #SOPC_AlarmCondition_SetAutoRetain has not been set.
  *
  * \note If the alarm does not have ActiveState variable, the state is ignored for Retain automatic management.
  *
@@ -454,7 +454,7 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetAutoRetain(SOPC_AlarmCondition* pAlarmC
  *
  * \warning Retain variable is ALWAYS automatically set to FALSE when an alarm is Disabled,
  *          this is mandatory in OPC UA specification and does not depend on use of
- *          ::SOPC_AlarmCondition_SetAutoRetain.
+ *          #SOPC_AlarmCondition_SetAutoRetain.
  *
  * \param pAlarmCondition the AlarmCondition instance to update
  * \param retain the Retain value to set
@@ -625,7 +625,7 @@ SOPC_Variant* SOPC_AlarmCondition_GetVariable(SOPC_AlarmCondition* pAlarmConditi
 
 /**
  * \brief Triggers an event on the alarm:
- * - Checks the EnabledState is Enabled, otherwise fails with ::OpcUa_BadConditionDisabled
+ * - Checks the EnabledState is Enabled, otherwise fails with #OpcUa_BadConditionDisabled
  * - Sets the newly created EventId in Condition
  * - Triggers an event for the condition on configured AlarmCondition notifier (and Server) node
  *
@@ -639,9 +639,9 @@ SOPC_ReturnStatus SOPC_AlarmCondition_TriggerEvent(SOPC_AlarmCondition* pAlarmCo
  * \brief Callback type for state changed event
  *
  * The callback is called from the Alarm & Conditions dedicated thread, without any internal lock held:
- * - it may call the Alarm & Conditions functions on \p alarmCond, including ::SOPC_AlarmCondition_Delete.
+ * - it may call the Alarm & Conditions functions on \p alarmCond, including #SOPC_AlarmCondition_Delete.
  *   The instance memory remains valid until the callback returns, but \p alarmCond shall not be used
- *   after its own call to ::SOPC_AlarmCondition_Delete.
+ *   after its own call to #SOPC_AlarmCondition_Delete.
  * - it shall not block for a long time since it delays the treatment of other Alarm & Conditions events
  *   (method calls state changes, other state changed callbacks).
  * - it might be called once for an instance deleted concurrently by another thread
@@ -672,7 +672,7 @@ typedef void SOPC_AlarmCondition_StateChanged_Fct(uintptr_t userCbCtx,
  *
  * \note Only one callback can be set for a given state of an instance: it cannot be replaced
  *       and a second call fails with SOPC_STATUS_INVALID_STATE.
- * \note See ::SOPC_AlarmCondition_StateChanged_Fct for the constraints on the callback.
+ * \note See #SOPC_AlarmCondition_StateChanged_Fct for the constraints on the callback.
  *
  * \return SOPC_STATUS_OK if the callback was successfully registered,
  *         SOPC_STATUS_INVALID_PARAMETERS if any argument is invalid (NULL instance or callback),
@@ -696,7 +696,7 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetEnabledStateCallback(SOPC_AlarmConditio
  *
  * \note Only one callback can be set for a given state of an instance: it cannot be replaced
  *       and a second call fails with SOPC_STATUS_INVALID_STATE.
- * \note See ::SOPC_AlarmCondition_StateChanged_Fct for the constraints on the callback.
+ * \note See #SOPC_AlarmCondition_StateChanged_Fct for the constraints on the callback.
  *
  * \return SOPC_STATUS_OK if the callback was successfully registered,
  *         SOPC_STATUS_INVALID_PARAMETERS if any argument is invalid (NULL instance or callback),
@@ -720,7 +720,7 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetAckedStateCallback(SOPC_AlarmCondition*
  *
  * \note Only one callback can be set for a given state of an instance: it cannot be replaced
  *       and a second call fails with SOPC_STATUS_INVALID_STATE.
- * \note See ::SOPC_AlarmCondition_StateChanged_Fct for the constraints on the callback.
+ * \note See #SOPC_AlarmCondition_StateChanged_Fct for the constraints on the callback.
  *
  * \return SOPC_STATUS_OK if the callback was successfully registered,
  *         SOPC_STATUS_INVALID_PARAMETERS if any argument is invalid (NULL instance or callback),
@@ -745,12 +745,12 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetConfirmedStateCallback(SOPC_AlarmCondit
  *
  * \param[in,out] ppAlarmCondition Address of the instance pointer; set to NULL on success
  *
- * \warning The server shall be started, thus ::SOPC_ServerHelper_StartServer or ::SOPC_ServerHelper_Serve
+ * \warning The server shall be started, thus #SOPC_ServerHelper_StartServer or #SOPC_ServerHelper_Serve
  *          shall have been called
  * \warning The instance shall not be used after a successful call, using a copy of the deleted instance
  *          pointer (including a second call to this function with it) leads to undefined behavior.
  *
- * \note After deletion, ::SOPC_AlarmCondition_CreateFromEvent may be called again for the same
+ * \note After deletion, #SOPC_AlarmCondition_CreateFromEvent may be called again for the same
  *       condition NodeId as at the original creation.
  *
  * \return SOPC_STATUS_OK if the instance was deleted,

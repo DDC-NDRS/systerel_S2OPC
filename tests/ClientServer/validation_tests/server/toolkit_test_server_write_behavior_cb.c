@@ -20,7 +20,7 @@
 /** \file
  *
  * \brief Tests the server internal write behavior callback API
- *        (::SOPC_ServerInternal_RegisterWriteBehaviorCb and ::SOPC_ServerInternal_GetRegisteredWriteBehaviorCb):
+ *        (#SOPC_ServerInternal_RegisterWriteBehaviorCb and #SOPC_ServerInternal_GetRegisteredWriteBehaviorCb):
  *        registration only in configuring state, lookup only in started (or stopping) state
  *        and callback call on local write of the node Value attribute.
  */

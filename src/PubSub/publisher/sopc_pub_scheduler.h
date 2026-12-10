@@ -40,7 +40,7 @@ bool SOPC_PubScheduler_Start(SOPC_PubSubConfiguration* config,
 
 /**
  * @brief Launch sending process in acyclic mode. Content of the message can be modified in callback \p
- * SOPC_GetSourceVariables_Func set in function ::SOPC_PubSourceVariableConfig_Create. To select the content to be sent
+ * SOPC_GetSourceVariables_Func set in function #SOPC_PubSourceVariableConfig_Create. To select the content to be sent
  * \p publisherId and \p writerGroupId shall match the Publisher Id and WriterGroup Id of network message set in
  * configuration
  *

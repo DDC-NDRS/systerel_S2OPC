@@ -54,7 +54,7 @@ SOPC_ReturnStatus SOPC_PushServerConfig_Initialize(void);
  * \param pPKIUsr             A valid pointer to the PKI of the users TrustList (NULL if not used).
  * \param maxTrustListSize    Define the maximum size in byte of the TrustList.
  * \param[out] ppConfig       A newly created configuration. You should delete it with
- *                            ::SOPC_PushServerConfig_DeleteConfiguration .
+ *                            #SOPC_PushServerConfig_DeleteConfiguration .
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -73,7 +73,7 @@ SOPC_ReturnStatus SOPC_PushServerConfig_GetDefaultConfiguration(SOPC_PKIProvider
  * \param appCertType         The application certificate type.
  * \param maxTrustListSize    Define the maximum size in byte of the TrustList.
  * \param[out] ppConfig       A newly created configuration. You should delete it with
- *                            ::SOPC_PushServerConfig_DeleteConfiguration .
+ *                            #SOPC_PushServerConfig_DeleteConfiguration .
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -92,11 +92,11 @@ void SOPC_PushServerConfig_DeleteConfiguration(SOPC_PushServerConfig_Config** pp
 /**
  * \brief Adding a ServerConfiguration object to the API.
  *
- * \note This function shall be call after ::SOPC_PushServerConfig_Initialize.
+ * \note This function shall be call after #SOPC_PushServerConfig_Initialize.
  *       This function shall be call before the server is started.
  *
  * \param pCfg        Pointer to the structure which gather the configuration data of the ServerConfiguration object.
- * \param pMcm        A valid pointer to a ::SOPC_MethodCallManager.
+ * \param pMcm        A valid pointer to a #SOPC_MethodCallManager.
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -105,7 +105,7 @@ SOPC_ReturnStatus SOPC_PushServerConfig_Configure(const SOPC_PushServerConfig_Co
 
 /**
  * \brief Clear the whole API (CertificateGroup and TrustList).
- *        Call to ::SOPC_PushServerConfig_Clear shall be done after a call to ::SOPC_CommonHelper_Clear .
+ *        Call to #SOPC_PushServerConfig_Clear shall be done after a call to #SOPC_CommonHelper_Clear .
  */
 void SOPC_PushServerConfig_Clear(void);
 

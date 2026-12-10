@@ -60,8 +60,8 @@ SOPC_ReturnStatus SOPC_KeyManager_SerializedAsymmetricKey_CreateFromData(const u
  * \param path     path to the file
  * \param[out] key the created serialized key
  *
- * \deprecated  Use ::SOPC_KeyManager_SerializedAsymmetricKey_CreateFromFile_WithPwd instead to decode the key,
- *              or ::SOPC_SecretBuffer_NewFromFile to keep the raw file content (e.g. an encrypted PEM).
+ * \deprecated  Use #SOPC_KeyManager_SerializedAsymmetricKey_CreateFromFile_WithPwd instead to decode the key,
+ *              or #SOPC_SecretBuffer_NewFromFile to keep the raw file content (e.g. an encrypted PEM).
  *
  * \return \c SOPC_STATUS_OK on success, or an error code in case of failure.
  */
@@ -91,7 +91,7 @@ SOPC_ReturnStatus SOPC_KeyManager_SerializedAsymmetricKey_CreateFromFile_WithPwd
                                                                                  uint32_t lenPassword);
 
 /**
- * \brief Creates a serialized asymmetric key from an ::SOPC_AsymmetricKey structure.
+ * \brief Creates a serialized asymmetric key from an #SOPC_AsymmetricKey structure.
  *
  * \param pKey      A valid pointer to the asymmetric key (public/private) to serialize.
  * \param is_public Whether the key is public or private.

@@ -132,7 +132,7 @@ static bool SOPC_Services_UpdateQueueBusyState(SOPC_Services_BusyState* state,
 #define SOPC_SERVICES_PENDING_LOCAL_REQUESTS 0
 #define SOPC_SERVICES_PENDING_EXTERNAL_REQUESTS 1
 
-/** \brief ::SOPC_EventHandler_CategoryFct of the Services events: local service requests are counted */
+/** \brief #SOPC_EventHandler_CategoryFct of the Services events: local service requests are counted */
 static int32_t SOPC_Services_ServicesEventCategory(int32_t event, uint32_t eltId, uintptr_t params, uintptr_t auxParam)
 {
     SOPC_UNUSED_ARG(eltId);
@@ -142,7 +142,7 @@ static int32_t SOPC_Services_ServicesEventCategory(int32_t event, uint32_t eltId
                                                                             : SOPC_EVENT_HANDLER_NO_CATEGORY;
 }
 
-/** \brief ::SOPC_EventHandler_CategoryFct of the SecureChannels events: requests received on server side are counted */
+/** \brief #SOPC_EventHandler_CategoryFct of the SecureChannels events: requests received on server side are counted */
 static int32_t SOPC_Services_SecureChannelsEventCategory(int32_t event,
                                                          uint32_t eltId,
                                                          uintptr_t params,
@@ -158,7 +158,7 @@ static int32_t SOPC_Services_SecureChannelsEventCategory(int32_t event,
 /**
  * \brief Updates and returns whether the Services looper queue is considered busy for local (application-originated)
  *        service requests, measured by the number of pending local service requests (prioritized ones included).
- *        Enter busy at ::SOPC_SERVICES_QUEUE_BUSY_HIGH_LOCAL, leave at ::SOPC_SERVICES_QUEUE_BUSY_LOW_LOCAL.
+ *        Enter busy at #SOPC_SERVICES_QUEUE_BUSY_HIGH_LOCAL, leave at #SOPC_SERVICES_QUEUE_BUSY_LOW_LOCAL.
  */
 static bool SOPC_Services_IsQueueBusyLocal(void)
 {
@@ -171,7 +171,7 @@ static bool SOPC_Services_IsQueueBusyLocal(void)
 /**
  * \brief Updates and returns whether the Services looper queue is considered busy for external (OPC UA client)
  *        service requests, measured by the number of pending requests received on server side. Enter busy at
- *        ::SOPC_SERVICES_QUEUE_BUSY_HIGH_EXTERNAL, leave at ::SOPC_SERVICES_QUEUE_BUSY_LOW_EXTERNAL.
+ *        #SOPC_SERVICES_QUEUE_BUSY_HIGH_EXTERNAL, leave at #SOPC_SERVICES_QUEUE_BUSY_LOW_EXTERNAL.
  */
 static bool SOPC_Services_IsQueueBusyExternal(void)
 {
@@ -524,7 +524,7 @@ static void SOPC_Array_Free_NodeChanged(void* data)
     SOPC_Free(nodeChanged->nodeId);
 }
 
-// Frees the parameters of a services event filtered or never treated (see ::SOPC_EventHandler_FreeEventFct)
+// Frees the parameters of a services event filtered or never treated (see #SOPC_EventHandler_FreeEventFct)
 static void SOPC_Services_FreeServicesEvent(int32_t event, uint32_t id, uintptr_t params, uintptr_t auxParam)
 {
     SOPC_UNUSED_ARG(id);
@@ -610,7 +610,7 @@ static void SOPC_Services_FreeServicesEvent(int32_t event, uint32_t id, uintptr_
     }
 }
 
-// Frees the parameters of a secure channels event never treated (see ::SOPC_EventHandler_FreeEventFct)
+// Frees the parameters of a secure channels event never treated (see #SOPC_EventHandler_FreeEventFct)
 static void SOPC_Services_FreeSecureChannelsEvent(int32_t event, uint32_t id, uintptr_t params, uintptr_t auxParam)
 {
     SOPC_UNUSED_ARG(id);

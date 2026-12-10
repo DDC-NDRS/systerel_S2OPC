@@ -40,7 +40,7 @@
 #define SOPC_SWAP_2_DWORDS(x) (((x) &0x00000000FFFFFFFF) << 32 | ((x) &0xFFFFFFFF00000000) >> 32)
 
 /**
- * \brief Check that machine endianness configured (:SOPC_IS_LITTLE_ENDIAN and ::SOPC_IS_DOUBLE_MIDDLE_ENDIAN)
+ * \brief Check that machine endianness configured (:SOPC_IS_LITTLE_ENDIAN and #SOPC_IS_DOUBLE_MIDDLE_ENDIAN)
  *  matches actual CPU behavior.
  */
 void SOPC_Helper_Endianness_Check(void);

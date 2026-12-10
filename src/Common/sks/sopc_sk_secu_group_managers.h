@@ -19,16 +19,16 @@
 
 /**
  * \file
- * \brief SK security group managers stores the ::SOPC_SKManager to use to retrieve the keys for different
+ * \brief SK security group managers stores the #SOPC_SKManager to use to retrieve the keys for different
  * security groups
  *
- * The initialization ::SOPC_SK_SecurityGroup_Managers_Init shall be called prior to any other function of this module
- * and the clear ::SOPC_SK_SecurityGroup_Managers_Clear when this module need to be reset or is not used anymore.
+ * The initialization #SOPC_SK_SecurityGroup_Managers_Init shall be called prior to any other function of this module
+ * and the clear #SOPC_SK_SecurityGroup_Managers_Clear when this module need to be reset or is not used anymore.
  *
- * To define a security group manager, ::SOPC_SK_SecurityGroup_Managers_Init and ::SOPC_SK_SecurityGroup_SetSkManager
+ * To define a security group manager, #SOPC_SK_SecurityGroup_Managers_Init and #SOPC_SK_SecurityGroup_SetSkManager
  * shall be called.
  *
- * The Publisher and Subscriber schedulers will then automatically call ::SOPC_PubSubSKS_GetUpdateSecurityKeys.
+ * The Publisher and Subscriber schedulers will then automatically call #SOPC_PubSubSKS_GetUpdateSecurityKeys.
  */
 
 #ifndef SOPC_SK_SECU_GROUP_MANAGERS_H_
@@ -70,7 +70,7 @@ bool SOPC_SK_SecurityGroup_SetSkManager(SOPC_SKManager* skm);
 SOPC_SKManager* SOPC_SK_SecurityGroup_GetSkManager(const char* securityGroupid);
 
 /**
- * \brief Function type to provide for calling ::SOPC_SecurityGroup_ForEach
+ * \brief Function type to provide for calling #SOPC_SecurityGroup_ForEach
  * \param securityGroupId  The security group identifier string
  * \param manager         Associated SK Manager
  * \param userData        User data passed to ForEach function

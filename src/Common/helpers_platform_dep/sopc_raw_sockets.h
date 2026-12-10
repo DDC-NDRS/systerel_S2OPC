@@ -146,7 +146,7 @@ void SOPC_Socket_AddrInfoDelete(SOPC_Socket_AddressInfo** addrs);
  *  \param sock    The socket connected to a peer
  *
  *  \return        The newly allocated peer socket address or NULL in case of error.
- *                 Caller is responsible to free the result using ::SOPC_SocketAddress_Delete.
+ *                 Caller is responsible to free the result using #SOPC_SocketAddress_Delete.
  */
 SOPC_Socket_Address* SOPC_Socket_GetPeerAddress(SOPC_Socket sock);
 
@@ -156,7 +156,7 @@ SOPC_Socket_Address* SOPC_Socket_GetPeerAddress(SOPC_Socket sock);
  * \param addr  The socket address information to copy into socket address structure
  *
  * \return      The newly allocated socket address created from the \p addr or NULL in case of failures.
- *              Caller is responsible to free the result using ::SOPC_SocketAddress_Delete.
+ *              Caller is responsible to free the result using #SOPC_SocketAddress_Delete.
  */
 SOPC_Socket_Address* SOPC_Socket_CopyAddress(SOPC_Socket_AddressInfo* addr);
 
@@ -176,7 +176,7 @@ SOPC_Socket_Address* SOPC_Socket_CopyAddress(SOPC_Socket_AddressInfo* addr);
 SOPC_ReturnStatus SOPC_SocketAddress_GetNameInfo(const SOPC_Socket_Address* addr, char** host, char** service);
 
 /**
- *  \brief Deallocate a socket address obtained with ::SOPC_Socket_GetPeerAddress or ::SOPC_Socket_CopyAddress
+ *  \brief Deallocate a socket address obtained with #SOPC_Socket_GetPeerAddress or #SOPC_Socket_CopyAddress
  *
  *  \param addr (In/Out) An address information to deallocate.
  *                       Pointer set to NULL after operation.

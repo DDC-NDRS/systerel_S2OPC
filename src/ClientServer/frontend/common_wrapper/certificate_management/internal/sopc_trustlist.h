@@ -166,7 +166,7 @@ struct SOPC_TrustList_Config
  * \param callContextPtr The method call context to set if \p bCheckActivityTimeout is TRUE (NULL if not used)
  * \param[out] bFound Define whatever the TrustList is found that belongs to \p objectId .
  *
- * \return Return a valid ::SOPC_TrustListContext or NULL if error.
+ * \return Return a valid #SOPC_TrustListContext or NULL if error.
  */
 SOPC_TrustListContext* TrustList_GetFromNodeId(const SOPC_NodeId* pObjectId,
                                                bool bCheckActivityTimeout,
@@ -183,7 +183,7 @@ void TrustList_RemoveFromNodeId(const SOPC_NodeId* pObjectId);
  * \brief Start the activity timeout.
  *
  * \note If the period \c SOPC_TRUSTLIST_ACTIVITY_TIMEOUT_MS has elapsed then the trustlist is closed when calling
- *       ::TrustList_GetFromNodeId )
+ *       #TrustList_GetFromNodeId )
  *
  * \param pContext The TrustList context.
  *
@@ -195,7 +195,7 @@ void TrustList_StartActivityTimeout(SOPC_TrustListContext* pContext);
  * \brief Reset the activity timeout.
  *
  * \note If the period \c SOPC_TRUSTLIST_ACTIVITY_TIMEOUT_MS has elapsed then the trustlist is closed when calling
- *       ::TrustList_GetFromNodeId )
+ *       #TrustList_GetFromNodeId )
  *
  * \param pContext The TrustList context.
  *

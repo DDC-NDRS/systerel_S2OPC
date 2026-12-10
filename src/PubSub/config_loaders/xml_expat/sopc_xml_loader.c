@@ -49,7 +49,7 @@
  *  This module provides an XML parsing for PubSub configurations.
  *  The input XML file is supposed to be previously checked towards 's2opc_pubsub_config.xsd'
  *    however, the code is robust to invalid XML or non-validatings schemas.
- *  It is possible to debug file parsing by defining the flag ::XML_CONFIG_LOADER_LOG
+ *  It is possible to debug file parsing by defining the flag #XML_CONFIG_LOADER_LOG
  */
 
 // Default behavior is to show WML parsing errors

@@ -41,7 +41,7 @@
 
 /**
  *  \brief Return the endpoint configuration for the given index or null if not defined.
- * (::SOPC_ToolkitServer_Configured required)
+ * (#SOPC_ToolkitServer_Configured required)
  *
  *  \param epConfigIdx  The endpoint configuration index requested
  *
@@ -52,7 +52,7 @@ SOPC_Endpoint_Config* SOPC_ToolkitServer_GetEndpointConfig(SOPC_EndpointConfigId
 
 /**
  *  \brief (SERVER SIDE ONLY) Record the given secure channel configuration in returned index
- *  (::SOPC_Toolkit_Initialize required and prior to ::SOPC_ToolkitServer_Configured call)
+ *  (#SOPC_Toolkit_Initialize required and prior to #SOPC_ToolkitServer_Configured call)
  * Note: the set of indexes of secure channel configuration for client and server are disjoint
  *
  *  \return secure channel configuration index if configuration succeeded,
@@ -74,7 +74,7 @@ bool SOPC_ToolkitServer_RemoveSecureChannelConfig(uint32_t serverScConfigIdx);
 
 /**
  *  \brief (SERVER SIDE ONLY) Return the secure channel configuration for the given index or null if not defined.
- * (::SOPC_ToolkitServer_Configured required)
+ * (#SOPC_ToolkitServer_Configured required)
  * Note: the set of indexes of secure channel configuration for client and server are disjoint
  *
  *  \param serverScConfigIdx  The secure channel configuration index requested
@@ -108,7 +108,7 @@ const char* SOPC_ToolkitClient_GetReverseEndpointURL(SOPC_ReverseEndpointConfigI
 
 /**
  *  \brief Sets the given Address Space for the current toolkit server
- *  (::SOPC_Toolkit_Initialize required and prior to ::SOPC_ToolkitServer_Configured call).
+ *  (#SOPC_Toolkit_Initialize required and prior to #SOPC_ToolkitServer_Configured call).
  *  Note: only one address space can be set, further call will be refused.
  *
  *  \param addressSpace  The address space definition
@@ -153,8 +153,8 @@ SOPC_ReturnStatus SOPC_ToolkitServer_UnConfigure(void);
 
 /**
  *  \brief Removes all the endpoint configurations previously defined on server side
- *  (::SOPC_Toolkit_Initialize required and prior to ::SOPC_ToolkitServer_Configured call
- *   or after ::SOPC_ToolkitServer_UnConfigure).
+ *  (#SOPC_Toolkit_Initialize required and prior to #SOPC_ToolkitServer_Configured call
+ *   or after #SOPC_ToolkitServer_UnConfigure).
  *
  *  \return SOPC_STATUS_OK if endpoint configurations removal succeeded,
  *  SOPC_STATUS_INVALID_STATE if toolkit is not initialized or already configured.
@@ -177,7 +177,7 @@ SOPC_AddressSpaceNotif_Fct* SOPC_ToolkitServer_GetAddSpaceNotifCb(void);
 
 /**
  * \brief Internal thread components whose properties are propagated from the Client/Server wrapper.
- *        Ordinal values match ::SOPC_CommonHelper_ThreadComponentEnum for these components.
+ *        Ordinal values match #SOPC_CommonHelper_ThreadComponentEnum for these components.
  */
 typedef enum SOPC_Toolkit_ThreadComponent
 {

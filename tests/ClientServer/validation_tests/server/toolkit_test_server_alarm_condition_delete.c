@@ -20,7 +20,7 @@
 /**
  * \file
  *
- * \brief Validates ::SOPC_AlarmCondition_Delete and A&C instance lifecycle robustness:
+ * \brief Validates #SOPC_AlarmCondition_Delete and A&C instance lifecycle robustness:
  *        - nominal lifecycle: Create, TriggerEvent, Delete, recreate
  *        - duplicate creation on the same condition node is refused
  *        - Create then immediate Delete while async responses are in flight

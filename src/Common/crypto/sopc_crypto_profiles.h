@@ -85,7 +85,7 @@ typedef struct SOPC_SecurityPolicy_Config
 
 /** Get the configuration of the given security policy
  This function never returns NULL, and a caller does not need to check this result.
- In case of invalid arguments the returned value will point to the configuration of ::SOPC_SecurityPolicy_Invalid_ID*/
+ In case of invalid arguments the returned value will point to the configuration of #SOPC_SecurityPolicy_Invalid_ID*/
 const SOPC_SecurityPolicy_Config* SOPC_SecurityPolicy_Config_Get(SOPC_SecurityPolicy_ID policyId);
 
 // API

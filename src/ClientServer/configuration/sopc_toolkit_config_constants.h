@@ -114,7 +114,7 @@
 #endif
 
 /** @brief Server side: margin in milliseconds subtracted from the request TimeoutHint when checking it
- *  (see ::SOPC_SERVER_CHECK_REQUEST_TIMEOUT_HINT): a request is considered expired when
+ *  (see #SOPC_SERVER_CHECK_REQUEST_TIMEOUT_HINT): a request is considered expired when
  *  (elapsed time since reception + margin) > TimeoutHint.
  *  Default is 0: OPC UA Part 4 states that the server should wait at minimum the TimeoutHint after it received
  *  the request before cancelling it. A non-zero margin anticipates the expiration to take into account the time
@@ -128,7 +128,7 @@
  * (elapsed time between socket connection and OPN response message)
  *
  * \note For a server reverse connection, the wait for the Hello message after the ReverseHello was sent
- *       is bounded by ::SOPC_REVERSE_CONNECTION_WAIT_HELLO_TIMEOUT_MS instead.
+ *       is bounded by #SOPC_REVERSE_CONNECTION_WAIT_HELLO_TIMEOUT_MS instead.
  *       This timeout applies again from the Hello reception to the OPN response.
  *
  * \note For a client reverse connection, this timeout first bounds the wait for the ReverseHello
@@ -207,7 +207,7 @@
 #endif
 
 /** @brief Period of time in seconds during which new sessions creation will be blocked on the secure channel
- *         when ::SOPC_MAX_SESSION_AUTH_ATTEMPTS user authentication failure attempts occurred.
+ *         when #SOPC_MAX_SESSION_AUTH_ATTEMPTS user authentication failure attempts occurred.
  */
 #ifndef SOPC_CREATE_SESSION_LOCK_DELAY_SECS
 #define SOPC_CREATE_SESSION_LOCK_DELAY_SECS 60
@@ -255,16 +255,16 @@
 #endif
 
 /** @brief Minimum publish interval of a subscription in milliseconds.
- *         Shall be a multiple of ::SOPC_TIMER_RESOLUTION_MS: the requested publish interval is revised within
- *         [::SOPC_MIN_SUBSCRIPTION_INTERVAL_DURATION, ::SOPC_MAX_SUBSCRIPTION_INTERVAL_DURATION] to the nearest
- *         multiple of ::SOPC_TIMER_RESOLUTION_MS (upper one on tie).
+ *         Shall be a multiple of #SOPC_TIMER_RESOLUTION_MS: the requested publish interval is revised within
+ *         [#SOPC_MIN_SUBSCRIPTION_INTERVAL_DURATION, #SOPC_MAX_SUBSCRIPTION_INTERVAL_DURATION] to the nearest
+ *         multiple of #SOPC_TIMER_RESOLUTION_MS (upper one on tie).
  */
 #ifndef SOPC_MIN_SUBSCRIPTION_INTERVAL_DURATION
 #define SOPC_MIN_SUBSCRIPTION_INTERVAL_DURATION 100 /* 100 ms */
 #endif
 
 /** @brief Maximum publish interval of a subscription in milliseconds.
- *         Shall be a multiple of ::SOPC_TIMER_RESOLUTION_MS (see ::SOPC_MIN_SUBSCRIPTION_INTERVAL_DURATION).
+ *         Shall be a multiple of #SOPC_TIMER_RESOLUTION_MS (see #SOPC_MIN_SUBSCRIPTION_INTERVAL_DURATION).
  */
 #ifndef SOPC_MAX_SUBSCRIPTION_INTERVAL_DURATION
 #define SOPC_MAX_SUBSCRIPTION_INTERVAL_DURATION 3600000 /* 1 hour */
@@ -302,8 +302,8 @@
  *  A MonitoredItem creation beyond this limit fails with OpcUa_BadTooManyMonitoredItems.
  *  0 means no limit (only the available memory limits the number of MonitoredItems).
  *  Default value is the maximum number of subscriptions times the maximum number of MonitoredItems per subscription.
- *  Note: memory used by a MonitoredItem depends on its queue size, see ::SOPC_MAX_NOTIFICATION_QUEUE_SIZE
- *  and ::SOPC_MAX_EVENT_NOTIFICATION_QUEUE_SIZE.
+ *  Note: memory used by a MonitoredItem depends on its queue size, see #SOPC_MAX_NOTIFICATION_QUEUE_SIZE
+ *  and #SOPC_MAX_EVENT_NOTIFICATION_QUEUE_SIZE.
  */
 #ifndef SOPC_MAX_MONITORED_ITEMS
 #define SOPC_MAX_MONITORED_ITEMS (SOPC_MAX_SUBSCRIPTIONS * SOPC_MAX_MONITORED_ITEMS_PER_SUBSCRIPTION)
@@ -352,8 +352,8 @@
 
 /** @brief Size of the notification elements static memory pool.
  *   Note 1: if the number of simultaneous notification elements is less than this value
- *           no dynamic allocation is done, otherwise it fallback on classic ::SOPC_Malloc.
- *   Note 2: 0 means no static pool: notification elements are always allocated with ::SOPC_Malloc.
+ *           no dynamic allocation is done, otherwise it fallback on classic #SOPC_Malloc.
+ *   Note 2: 0 means no static pool: notification elements are always allocated with #SOPC_Malloc.
  */
 #ifndef SOPC_NOTIF_ELTS_STATIC_MEM_POOL_SIZE
 #define SOPC_NOTIF_ELTS_STATIC_MEM_POOL_SIZE 5000
@@ -368,8 +368,8 @@
  *           Default value is empirical but manage to treat 2500 simultaneous write operations
  *           and 5000 notifications elts (2 monitored items on the 2500 changes)
  *   Note 2: if the number of simultaneous notification elements is less than this value
- *           no dynamic allocation is done, otherwise it fallback on classic ::SOPC_Malloc.
- *   Note 3: 0 means no static pool: write values are always allocated with ::SOPC_Malloc.
+ *           no dynamic allocation is done, otherwise it fallback on classic #SOPC_Malloc.
+ *   Note 3: 0 means no static pool: write values are always allocated with #SOPC_Malloc.
  */
 #ifndef SOPC_WRITE_VALUES_POOL_SIZE
 #define SOPC_WRITE_VALUES_POOL_SIZE (2 * SOPC_NOTIF_ELTS_STATIC_MEM_POOL_SIZE)

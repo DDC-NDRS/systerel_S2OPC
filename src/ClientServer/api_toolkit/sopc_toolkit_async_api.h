@@ -45,7 +45,7 @@
  *   otherwise the listener could be considered as opened.
  *
  * \param endpointConfigIdx  Endpoint description configuration index provided by
- *                           ::SOPC_ToolkitServer_AddEndpointConfig()
+ *                           #SOPC_ToolkitServer_AddEndpointConfig()
  *
  */
 void SOPC_ToolkitServer_AsyncOpenEndpoint(SOPC_EndpointConfigIdx endpointConfigIdx);
@@ -53,11 +53,11 @@ void SOPC_ToolkitServer_AsyncOpenEndpoint(SOPC_EndpointConfigIdx endpointConfigI
 /**
  * \brief Requests to close a connection listener for the given endpoint description configuration.
  *
- *   In any case the SE_CLOSED_ENDPOINT event will be triggered to ::SOPC_ComEvent_Fct(),
+ *   In any case the SE_CLOSED_ENDPOINT event will be triggered to #SOPC_ComEvent_Fct(),
  *   once triggered if the listener was opened it could be now considered closed.
  *
  * \param endpointConfigIdx  Endpoint description configuration index provided to
- *                           ::SOPC_ToolkitServer_AsyncOpenEndpoint()
+ *                           #SOPC_ToolkitServer_AsyncOpenEndpoint()
  *
  */
 void SOPC_ToolkitServer_AsyncCloseEndpoint(SOPC_EndpointConfigIdx endpointConfigIdx);
@@ -137,7 +137,7 @@ void SOPC_ToolkitServer_AsyncReEvalUserCertSessions(void);
  * \param exceptSessionId  Session Id of the session to keep open, or 0 to close all sessions.
  *                         It might have been obtained during a method call with SOPC_CallContext_GetSessionId()
  *                         or during session creation/activation with
- *                         ::AS_SESSION_CREATION/::AS_SESSION_ACTIVATION event.
+ *                         #AS_SESSION_CREATION/#AS_SESSION_ACTIVATION event.
  * \param isShutdown       Internal use only for server shutdown, it shall be FALSE otherwise.
  */
 void SOPC_ToolkitServer_AsyncCloseSessions(SOPC_SessionId exceptSessionId, bool isShutdown);
@@ -146,11 +146,11 @@ typedef struct SOPC_EndpointConnectionCfg
 {
     SOPC_ReverseEndpointConfigIdx
         reverseEndpointConfigIdx; /*<< Index of the Reverse Endpoint configuration to listen for server connection
-                                       returned by ::SOPC_ToolkitClient_AddReverseEndpointConfig().
+                                       returned by #SOPC_ToolkitClient_AddReverseEndpointConfig().
                                        It shall be 0 for a classic connection and > 0 for a reverse connection. */
     SOPC_SecureChannelConfigIdx
         secureChannelConfigIdx; /*<< Index of the Secure Channel configuration for endpoint connection
-                                     returned by ::SOPC_ToolkitClient_AddSecureChannelConfig().
+                                     returned by #SOPC_ToolkitClient_AddSecureChannelConfig().
                                      It shall not be 0. */
 } SOPC_EndpointConnectionCfg;
 
@@ -158,7 +158,7 @@ typedef struct SOPC_EndpointConnectionCfg
  * \brief Creates an endpoint connection configuration for a classic connection (initiated by client)
  *
  * \param secureChannelConfigIdx  Index of the Secure Channel configuration for endpoint connection
- *                                     returned by ::SOPC_ToolkitClient_AddSecureChannelConfig()
+ *                                     returned by #SOPC_ToolkitClient_AddSecureChannelConfig()
  */
 SOPC_EndpointConnectionCfg SOPC_EndpointConnectionCfg_CreateClassic(SOPC_SecureChannelConfigIdx secureChannelConfigIdx);
 
@@ -166,9 +166,9 @@ SOPC_EndpointConnectionCfg SOPC_EndpointConnectionCfg_CreateClassic(SOPC_SecureC
  * \brief Creates an endpoint connection configuration for a reverse connection (initiated by server)
  *
  * \param reverseEndpointConfigIdx     Index of the Reverse Endpoint configuration to listen for server connection
- *                                     returned by ::SOPC_ToolkitClient_AddReverseEndpointConfig()
+ *                                     returned by #SOPC_ToolkitClient_AddReverseEndpointConfig()
  * \param secureChannelConfigIdx  Index of the Secure Channel configuration for endpoint connection returned by
- * ::SOPC_ToolkitClient_AddSecureChannelConfig()
+ * #SOPC_ToolkitClient_AddSecureChannelConfig()
  */
 SOPC_EndpointConnectionCfg SOPC_EndpointConnectionCfg_CreateReverse(
     SOPC_ReverseEndpointConfigIdx reverseEndpointConfigIdx,
@@ -183,12 +183,12 @@ SOPC_EndpointConnectionCfg SOPC_EndpointConnectionCfg_CreateReverse(
  *   - When session is created, request activation of the session
  *   - When session is activated, notify session is active
  *
- *   In case of failure SE_SESSION_ACTIVATION_FAILURE event will be triggered to ::SOPC_ComEvent_Fct(),
+ *   In case of failure SE_SESSION_ACTIVATION_FAILURE event will be triggered to #SOPC_ComEvent_Fct(),
  *   otherwise SE_ACTIVATED_SESSION event will be triggered when session is activated provided the session Id
  *   for other operations on session.
  *
- *   See helper functions ::SOPC_ToolkitClient_AsyncActivateSession_Anonymous(),
- *   ::SOPC_ToolkitClient_AsyncActivateSession_UsernamePassword().
+ *   See helper functions #SOPC_ToolkitClient_AsyncActivateSession_Anonymous(),
+ *   #SOPC_ToolkitClient_AsyncActivateSession_UsernamePassword().
  *
  * \param endpointConnectionCfg  Endpoint connection configuration.
  * \param sessionName            (Optional) Human readable string that identifies the session (NULL terminated C string)
@@ -262,7 +262,7 @@ SOPC_ReturnStatus SOPC_ToolkitClient_AsyncActivateSession_UsernamePassword(
     int32_t length_password);
 
 /**
- * \brief Requests to activate a session with a x509IdentityToken. See ::SOPC_ToolkitClient_AsyncActivateSession().
+ * \brief Requests to activate a session with a x509IdentityToken. See #SOPC_ToolkitClient_AsyncActivateSession().
  *
  *
  * \param endpointConnectionCfg  Endpoint connection configuration.
@@ -275,7 +275,7 @@ SOPC_ReturnStatus SOPC_ToolkitClient_AsyncActivateSession_UsernamePassword(
  * \param pKey              A valid pointer to the private key of the X509IdentityToken.
  *                         This object should never be freed by the caller of this function, let the toolkit do it.
  *
- * \return SOPC_STATUS_OK when ::SOPC_ToolkitClient_AsyncActivateSession() is called successfully.
+ * \return SOPC_STATUS_OK when #SOPC_ToolkitClient_AsyncActivateSession() is called successfully.
  */
 SOPC_ReturnStatus SOPC_ToolkitClient_AsyncActivateSession_Certificate(SOPC_EndpointConnectionCfg endpointConnectionCfg,
                                                                       const char* sessionName,
@@ -287,7 +287,7 @@ SOPC_ReturnStatus SOPC_ToolkitClient_AsyncActivateSession_Certificate(SOPC_Endpo
 /**
  * \brief Request to send a service request on given active session.
  *
- *   In case of service response received, the SE_RCV_SESSION_RESPONSE event will be triggered to ::SOPC_ComEvent_Fct().
+ *   In case of service response received, the SE_RCV_SESSION_RESPONSE event will be triggered to #SOPC_ComEvent_Fct().
  *
  * \param sessionId      Session Id (provided by event SE_ACTIVATED_SESSION) on which the service request shall be sent
  * \param requestStruct  OPC UA message payload structure pointer (OpcUa_<MessageStruct>*). Deallocated by toolkit.
@@ -334,14 +334,14 @@ SOPC_ReturnStatus SOPC_ToolkitClient_AsyncSendDiscoveryRequest(SOPC_EndpointConn
  *   When the channel is closed, the SE_CLOSED_CHANNEL event will be triggered to SOPC_ComEvent_Fct().
  *
  * \param endpointConnectionCfg  Endpoint connection configuration to be closed
- * \param closeCtx               A context value, it will be provided with ::SE_CLOSED_CHANNEL event.
+ * \param closeCtx               A context value, it will be provided with #SE_CLOSED_CHANNEL event.
  */
 void SOPC_ToolkitClient_AsyncCloseChannel(SOPC_EndpointConnectionCfg endpointConnectionCfg, uintptr_t closeCtx);
 
 /**
  * \brief Requests to open a connection listener for the given reverse endpoint description configuration as a client.
  *
- *   In case of failure the SE_CLOSED_ENDPOINT event will be triggered to ::SOPC_ComEvent_Fct,
+ *   In case of failure the SE_CLOSED_ENDPOINT event will be triggered to #SOPC_ComEvent_Fct,
  *   otherwise the listener must be considered as opened.
  *
  * \param reverseEndpointConfigIdx  Endpoint description configuration index provided by
@@ -353,7 +353,7 @@ void SOPC_ToolkitClient_AsyncOpenReverseEndpoint(SOPC_ReverseEndpointConfigIdx r
 /**
  * \brief Requests to close a connection listener for the given endpoint description configuration.
  *
- *   In any case the SE_CLOSED_ENDPOINT event will be triggered to ::SOPC_ComEvent_Fct,
+ *   In any case the SE_CLOSED_ENDPOINT event will be triggered to #SOPC_ComEvent_Fct,
  *   once triggered if the listener was opened it must be considered closed.
  *
  * \param reverseEndpointConfigIdx  Endpoint description configuration index provided to

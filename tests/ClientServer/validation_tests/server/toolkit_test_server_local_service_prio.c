@@ -19,7 +19,7 @@
 
 /** \file
  *
- * \brief Checks that ::SOPC_ServerHelper_LocalServicePrioAsyncCustom request is treated
+ * \brief Checks that #SOPC_ServerHelper_LocalServicePrioAsyncCustom request is treated
  *        before already pending local service requests.
  *
  * To be deterministic, the local service requests are sent from a method call callback,

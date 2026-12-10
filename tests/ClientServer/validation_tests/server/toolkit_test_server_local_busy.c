@@ -21,7 +21,7 @@
  * \file toolkit_test_server_local_busy.c
  *
  * \brief Validation test: local service requests are refused with OpcUa_BadServerTooBusy when the number of local
- *        requests pending in the Services queue reaches ::SOPC_SERVICES_QUEUE_BUSY_HIGH_LOCAL.
+ *        requests pending in the Services queue reaches #SOPC_SERVICES_QUEUE_BUSY_HIGH_LOCAL.
  *
  * Scenarios:
  * - hysteresis (deterministic): the Services thread is blocked by an event treated hook while a batch of local Writes

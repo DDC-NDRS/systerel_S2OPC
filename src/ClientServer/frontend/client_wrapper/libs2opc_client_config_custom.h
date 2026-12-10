@@ -75,8 +75,8 @@ SOPC_ReturnStatus SOPC_ClientConfigHelper_SetApplicationDescription(const char* 
  * \brief Defines the PKI provider that will be in charge of validating certificates received by client.
  *
  * \param pki  The PKI provider to be used.
- *             It will be automatically deallocated using ::SOPC_PKIProvider_Free on call to
- *             ::SOPC_ClientConfigHelper_Clear.
+ *             It will be automatically deallocated using #SOPC_PKIProvider_Free on call to
+ *             #SOPC_ClientConfigHelper_Clear.
  *
  * \return SOPC_STATUS_OK in case of success, otherwise SOPC_STATUS_INVALID_PARAMETERS
  *         if \p pki is invalid
@@ -126,11 +126,11 @@ SOPC_ReturnStatus SOPC_ClientConfigHelper_SetKeyCertPairFromBytes(size_t certifi
 /**
  * \brief Creates a new secure channel configuration in client
  *        that shall be completed by using the functions below
- *        (::SOPC_SecureConnectionConfig_SetServerCertificateFromPath or
- *         ::SOPC_SecureConnectionConfig_SetServerCertificateFromBytes, etc.)
+ *        (#SOPC_SecureConnectionConfig_SetServerCertificateFromPath or
+ *         #SOPC_SecureConnectionConfig_SetServerCertificateFromBytes, etc.)
  *
  * \param userDefinedId  A user defined identifier to retrieve the secure connection configuration
- *                       using ::SOPC_ClientConfigHelper_GetConfigFromId.
+ *                       using #SOPC_ClientConfigHelper_GetConfigFromId.
  * \param endpointUrl    URL of the endpoint: \verbatim opc.tcp://<host>:<port>[/<name>] \endverbatim
  * \param secuMode       Security mode required for this SecureConnection: None, Sign or SignAndEncrypt.
  *                       If value different from None, SOPC_SecureConnectionConfig_SetServerCertificate* shall be
@@ -138,15 +138,15 @@ SOPC_ReturnStatus SOPC_ClientConfigHelper_SetKeyCertPairFromBytes(size_t certifi
  * \param secuPolicy     Security policy URI required for this SecureConnection.
  *                       If value different from None, SOPC_SecureConnectionConfig_SetServerCertificate* shall be
  *                       called.
- * \note Returned ::SOPC_SecureConnection_Config is owned by library and shall not be freed.
+ * \note Returned #SOPC_SecureConnection_Config is owned by library and shall not be freed.
  *
- * \note A single connection can be established with ::SOPC_ClientHelper_Connect using the returned configuration.
+ * \note A single connection can be established with #SOPC_ClientHelper_Connect using the returned configuration.
  *
  * \return SOPC_SecureConnectionConfig pointer to configuration structure to be filled
  *         with SOPC_SecureConnectionConfig_Set* functions
- *         (::SOPC_SecureConnectionConfig_SetServerCertificateFromPath, etc.).
+ *         (#SOPC_SecureConnectionConfig_SetServerCertificateFromPath, etc.).
  *         Otherwise Returns NULL if no more configuration slots are available (see
- *         ::SOPC_MAX_CLIENT_SECURE_CONNECTIONS_CONFIG).
+ *         #SOPC_MAX_CLIENT_SECURE_CONNECTIONS_CONFIG).
  */
 SOPC_SecureConnection_Config* SOPC_ClientConfigHelper_CreateSecureConnection(const char* userDefinedId,
                                                                              const char* endpointUrl,
@@ -270,9 +270,9 @@ SOPC_ReturnStatus SOPC_SecureConnectionConfig_SetAnonymous(SOPC_SecureConnection
  * \param secConnConfig  The secure connection configuration to set
  * \param userPolicyId   The user policy Id to be used in server for username/password
  * \param userName       The username to be used for authentication or NULL to be retrieved from the callback defined
- *                       with ::SOPC_ClientConfigHelper_SetUserNamePasswordCallback.
+ *                       with #SOPC_ClientConfigHelper_SetUserNamePasswordCallback.
  * \param password       The password to be used for authentication or NULL to be retrieved from the callback defined
- *                       with ::SOPC_ClientConfigHelper_SetUserNamePasswordCallback.
+ *                       with #SOPC_ClientConfigHelper_SetUserNamePasswordCallback.
  *                       Note: the password should not be hardcoded string in the code.
  *
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of NULL parameters,
@@ -329,12 +329,12 @@ SOPC_ReturnStatus SOPC_SecureConnectionConfig_SetUserX509FromBytes(SOPC_SecureCo
                                                                    const unsigned char* userPrivateKey);
 
 /**
- * \brief Sets the callback to be called if the server certificate held by ::SOPC_CertHolder is updated at runtime using
- *        ::SOPC_KeyCertPair_UpdateFromBytes (manually called by application code).
+ * \brief Sets the callback to be called if the server certificate held by #SOPC_CertHolder is updated at runtime using
+ *        #SOPC_KeyCertPair_UpdateFromBytes (manually called by application code).
  *        The callback content shall implement the consequence of an update on the secure connection at runtime.
  *
  * \warning It is mandatory to set this callback to allow possible call to the certificate update function
- *          ::SOPC_KeyCertPair_UpdateFromBytes.
+ *          #SOPC_KeyCertPair_UpdateFromBytes.
  *
  * \param secConnConfig      The secure connection configuration to set
  * \param serverCertUpdateCb The callback to be called in case of update of server certificate configuration at runtime

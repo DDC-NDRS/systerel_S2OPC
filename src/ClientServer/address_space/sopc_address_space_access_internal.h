@@ -54,7 +54,7 @@ typedef struct SOPC_AddressSpaceAccessOperations
 SOPC_AddressSpaceAccess* SOPC_AddressSpaceAccess_Create(SOPC_AddressSpace* addSpaceRef, bool recordOperations);
 
 /* \brief Get the operations that occurred during AddressSpaceAccess lifetime if recordOperations was set.
- *        It shall be called just prior to ::SOPC_AddressSpaceAccess_Delete and no further operations shall be done.
+ *        It shall be called just prior to #SOPC_AddressSpaceAccess_Delete and no further operations shall be done.
  *
  * \warning It is responsibility of caller to deallocate content and list once called.
  *
@@ -65,7 +65,7 @@ SOPC_AddressSpaceAccess* SOPC_AddressSpaceAccess_Create(SOPC_AddressSpace* addSp
 SOPC_AddressSpaceAccessOperations* SOPC_AddressSpaceAccess_GetOperations(SOPC_AddressSpaceAccess* addSpaceAccess);
 
 /**
- * \brief Delete an AddressSpaceAccess previously created with ::SOPC_AddressSpaceAccess_Create
+ * \brief Delete an AddressSpaceAccess previously created with #SOPC_AddressSpaceAccess_Create
  * \param addSpaceAccess    Pointer to the allocated AddressSpaceAccess to delete.
  *                          The remaining recorded operations are deleted.
  *                          Content will be set to NULL after call.

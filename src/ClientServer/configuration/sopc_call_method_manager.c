@@ -28,24 +28,24 @@
 /* Tombstone key required for SOPC_Dict_Remove (NodeId keys are pointers, never equal to UINTPTR_MAX) */
 static const uintptr_t METHOD_DICT_TOMBSTONE = UINTPTR_MAX;
 
-/** Type of the function to get a C function associated to a ::SOPC_NodeId of a Method */
+/** Type of the function to get a C function associated to a #SOPC_NodeId of a Method */
 typedef SOPC_MethodCallFunc* SOPC_MethodCallManager_Get_Func(SOPC_MethodCallManager* mcm, const SOPC_NodeId* methodId);
 
-/** Type of the function to free ::SOPC_MethodCallManager internal data */
+/** Type of the function to free #SOPC_MethodCallManager internal data */
 typedef void SOPC_MethodCallManager_Free_Func(void* data);
 
 /**
- * \brief The ::SOPC_MethodCallManager structure contains the data necessary for a MCM instance.
+ * \brief The #SOPC_MethodCallManager structure contains the data necessary for a MCM instance.
  */
 struct SOPC_MethodCallManager
 {
     /**
-     * \brief the mutex used to make the ::SOPC_MethodCallManager instance thread-safe
+     * \brief the mutex used to make the #SOPC_MethodCallManager instance thread-safe
      */
     SOPC_Mutex mut;
 
     /**
-     * \brief dictionary containing NodeId to ::SOPC_MethodCallEntry
+     * \brief dictionary containing NodeId to #SOPC_MethodCallEntry
      */
     SOPC_Dict* nodeIdToMethod;
 };

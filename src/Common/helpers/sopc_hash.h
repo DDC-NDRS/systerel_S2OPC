@@ -33,7 +33,7 @@
 /**
  * \brief Hashes some data using DJB hash.
  * \deprecated Deprecated, planned for removal in toolkit version >= 2.1.0.
- *             Use ::SOPC_FNV1aHash instead.
+ *             Use #SOPC_FNV1aHash instead.
  * \param data  The data to hash.
  * \param len   The length of the data, in bytes.
  * \return The resulting hash.
@@ -43,7 +43,7 @@ SOPC_DEPRECATED("Use SOPC_FNV1aHash instead") uint64_t SOPC_DJBHash(const uint8_
 /**
  * \brief Appends some data to a DJB hash.
  * \deprecated Deprecated, planned for removal in toolkit version >= 2.1.0.
- *             Use ::SOPC_FNV1aHash_Step instead.
+ *             Use #SOPC_FNV1aHash_Step instead.
  * \param current  The current value of the hash.
  * \param data     The data to hash.
  * \param len      The length of the data, in bytes.

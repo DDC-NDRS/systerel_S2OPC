@@ -53,7 +53,7 @@ typedef SOPC_CircularQueue SOPC_CircularQueueAutoGrow;
  * \brief Create a new queue with the given initial capacity.
  *
  * \param initialCapacity  Initial capacity; must be > 0. Grown automatically
- *                         (doubling) by ::SOPC_CircularQueueAutoGrow_Append.
+ *                         (doubling) by #SOPC_CircularQueueAutoGrow_Append.
  * \return                 Newly allocated queue, or NULL on failure / invalid capacity.
  */
 SOPC_CircularQueueAutoGrow* SOPC_CircularQueueAutoGrow_Create(size_t initialCapacity);
@@ -88,8 +88,8 @@ uintptr_t SOPC_CircularQueueAutoGrow_RemoveValue(SOPC_CircularQueueAutoGrow* que
 /**
  * \brief Get an iterator positioned at the head (oldest element) of the queue.
  *
- * Do not call ::SOPC_CircularQueueAutoGrow_Append or
- * ::SOPC_CircularQueueAutoGrow_RemoveValue while an iterator obtained before
+ * Do not call #SOPC_CircularQueueAutoGrow_Append or
+ * #SOPC_CircularQueueAutoGrow_RemoveValue while an iterator obtained before
  * that call is still in use (same restriction as SOPC_CircularQueue's own
  * iterator: the snapshot is only valid as long as the queue is not
  * grown or mutated).

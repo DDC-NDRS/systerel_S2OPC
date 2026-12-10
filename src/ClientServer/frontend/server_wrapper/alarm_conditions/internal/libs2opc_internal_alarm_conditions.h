@@ -46,7 +46,7 @@
  * Right side locks are leaf locks: no other A&C lock is taken while holding one of them (the method call manager
  * does not call methods with its mutex locked).
  * Mutexes are recursive: re-locking a mutex already held by the current thread is allowed, but an A&C instance
- * (and its mutex) is never freed while the current thread holds its mutex (see ::SOPC_InternalAlarmCondition_Release).
+ * (and its mutex) is never freed while the current thread holds its mutex (see #SOPC_InternalAlarmCondition_Release).
  */
 struct _SOPC_AlarmConditionConfig
 {
@@ -78,9 +78,9 @@ extern struct _SOPC_AlarmConditionConfig sopc_alarmConditionConfig;
  * Lifetime: the instance is reference counted (refCount). The registration in g_alarmConditionsDict
  * holds one reference, each asynchronous context using the instance (local service TBP / Write context,
  * looper event for method call or state changed callback) holds another one.
- * ::SOPC_InternalServerAlarmCondition_Delete unregisters the instance and sets deleted, the memory is
+ * #SOPC_InternalServerAlarmCondition_Delete unregisters the instance and sets deleted, the memory is
  * freed when the last reference is released. Asynchronous treatments shall check deleted with ac->mut
- * locked before using the instance (see ::SOPC_InternalAlarmCondition_LockIfNotDeleted).
+ * locked before using the instance (see #SOPC_InternalAlarmCondition_LockIfNotDeleted).
  */
 struct _SOPC_AlarmCondition
 {
@@ -179,7 +179,7 @@ bool SOPC_InternalAlarmConditionMgr_IsInit(void);
  *
  * Only takes the leaf mutex g_looperMutex: may be called while holding g_mutex or an ac->mut.
  *
- * \param event     The ::SOPC_ServerAlarmCondLibEvent value
+ * \param event     The #SOPC_ServerAlarmCondLibEvent value
  * \param eltId     Event element identifier
  * \param params    Event parameter, ownership transferred to the looper on success only
  * \param auxParam  Event auxiliary parameter, ownership transferred to the looper on success only
@@ -215,7 +215,7 @@ void SOPC_InternalAlarmCondition_SetAutoRetain(SOPC_AlarmCondition* ac);
  * Internal functions to manage A&C instances using mutex lock
  */
 
-// Set A&C enabled state: see ::SOPC_AlarmCondition_SetEnabledState (additional triggerCb parameter only)
+// Set A&C enabled state: see #SOPC_AlarmCondition_SetEnabledState (additional triggerCb parameter only)
 // - if triggerCb is true, the state changed callback is triggered
 SOPC_ReturnStatus SOPC_InternalAlarmCondition_SetEnabledState(SOPC_AlarmCondition* pAlarmCondition,
                                                               bool enabled,
@@ -278,7 +278,7 @@ SOPC_ReturnStatus SOPC_InternalAlarmCondition_SetComment(SOPC_AlarmCondition* pA
  * With g_mutex locked: checks the instance is registered in g_alarmConditionsDict (pointer identity match),
  * sets Retain to False with the associated event if the instance is enabled and retained, marks it as deleted,
  * removes its ConditionRefresh event and unregisters it, which releases the registration reference.
- * Memory is freed when the last reference is released (see ::_SOPC_AlarmCondition).
+ * Memory is freed when the last reference is released (see #_SOPC_AlarmCondition).
  *
  * \param[in, out] ppAlarmCond Address of the AC pointer; set to NULL on success
  *
@@ -294,7 +294,7 @@ SOPC_ReturnStatus SOPC_InternalServerAlarmCondition_Delete(SOPC_AlarmCondition**
  * \param conditionNode  Condition NodeId of the instance
  *
  * \return the instance, or NULL if no instance is registered for \p conditionNode.
- *         The reference shall be released with ::SOPC_InternalAlarmCondition_Release.
+ *         The reference shall be released with #SOPC_InternalAlarmCondition_Release.
  */
 SOPC_AlarmCondition* SOPC_InternalAlarmCondition_Acquire(const SOPC_NodeId* conditionNode);
 
@@ -338,7 +338,7 @@ bool SOPC_InternalAlarmCondition_LockIfNotDeleted(SOPC_AlarmCondition* ac);
 // - ConfirmedState: set it to the Id boolean value (if not NULL)
 // - ActiveState: set it to the Id boolean value (if not NULL)
 // - ClientUserId: set it to the ClientUserId empty string value if NULL
-// Note: Set state fields uses ::SOPC_InternalAlarmCondition_SetBoolState without update of node (not known yet)
+// Note: Set state fields uses #SOPC_InternalAlarmCondition_SetBoolState without update of node (not known yet)
 SOPC_ReturnStatus SOPC_InternalAlarmConditionNoLock_InitFields(SOPC_AlarmCondition* ac);
 
 // Get A&C variables node ids using TBPToNodeIds and then write address space variables values

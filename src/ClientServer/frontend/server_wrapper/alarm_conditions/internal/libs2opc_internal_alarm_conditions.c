@@ -105,7 +105,7 @@ static void SOPC_InternalLocalService_Ctx_SetOwnedVarPathArr(SOPC_InternalLocalS
  * The copy is only used for error logging when the Write response is treated:
  * on allocation failure the entry stays NULL.
  *
- * \param[in, out] ctx  Write async context set with ::SOPC_InternalLocalService_Ctx_SetOwnedVarPathArr
+ * \param[in, out] ctx  Write async context set with #SOPC_InternalLocalService_Ctx_SetOwnedVarPathArr
  * \param index         Index of the request item, lower than ctx->nbOwnedVarPaths
  * \param varPath       Variable path to copy
  */
@@ -119,7 +119,7 @@ static void SOPC_InternalLocalService_Ctx_SetOwnedVarPath(SOPC_InternalLocalServ
 }
 
 /**
- * \brief Binds \p ctx to \p ac and takes a reference on \p ac, released by ::SOPC_InternalLocalService_Ctx_Delete.
+ * \brief Binds \p ctx to \p ac and takes a reference on \p ac, released by #SOPC_InternalLocalService_Ctx_Delete.
  *
  * \param[in, out] ctx Async context to update
  * \param ac Alarm condition instance referenced by the pending local service, the caller holds a valid
@@ -276,7 +276,7 @@ static void SOPC_RefreshEvent_Free(uintptr_t data)
 /**
  * \brief Frees alarm condition resources.
  *
- * Only called on last reference release (see ::SOPC_InternalAlarmCondition_Release):
+ * Only called on last reference release (see #SOPC_InternalAlarmCondition_Release):
  * no other thread may access the instance anymore, no lock is taken.
  *
  * \param[in, out] ppAlarmCond Address of the AC pointer; set to NULL on return when non-NULL input.
@@ -577,11 +577,11 @@ static void SOPC_ServerAlarmCondition_LocalServiceAsyncResp_Fct(SOPC_EncodeableT
 }
 
 /**
- * \brief Clears \p mut if it is initialized, no-op if it is ::SOPC_INVALID_MUTEX.
+ * \brief Clears \p mut if it is initialized, no-op if it is #SOPC_INVALID_MUTEX.
  *
  * Allows a single cleanup path whatever the step at which manager initialization failed.
  *
- * \param[in, out] mut Mutex to clear; ::SOPC_INVALID_MUTEX on return (reset by ::SOPC_Mutex_Clear)
+ * \param[in, out] mut Mutex to clear; #SOPC_INVALID_MUTEX on return (reset by #SOPC_Mutex_Clear)
  */
 static void SOPC_InternalAlarmConditionMgr_ClearMutex(SOPC_Mutex* mut)
 {

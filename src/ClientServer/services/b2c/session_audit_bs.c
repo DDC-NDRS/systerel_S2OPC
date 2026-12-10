@@ -192,7 +192,7 @@ static const SOPC_NodeId auditSessionEvent_Type = SOPC_NS0_NUMERIC_NODEID(OpcUaI
  * Associate SessionId to session index (B model id).
  *
  * Note: this is a temporary solution as the session does not store this NodeId which is defined only in
- * ::msg_session_bs__write_create_session_msg_session_token, once node is actually generated it should be stored in the
+ * #msg_session_bs__write_create_session_msg_session_token, once node is actually generated it should be stored in the
  * session parameters and retrieved from it when needed.
  */
 static SOPC_NodeId session_Nids[SOPC_MAX_SESSIONS];

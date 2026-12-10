@@ -57,13 +57,13 @@
 #include "sopc_event.h"
 
 /**
- * \brief type representing an instantiated ::SOPC_MonitoredAlarm (ConditionType or subtype)
+ * \brief type representing an instantiated #SOPC_MonitoredAlarm (ConditionType or subtype)
  */
 typedef struct _SOPC_MonitoredAlarm SOPC_MonitoredAlarm;
 
 /**
  * \brief type representing a group of monitored alarms created with
- *        ::SOPC_MonitoredAlarm_CreateAlarmsGroup
+ *        #SOPC_MonitoredAlarm_CreateAlarmsGroup
  *
  * \note It corresponds to a unique monitored item in the subscription
  */
@@ -199,7 +199,7 @@ SOPC_StatusCode SOPC_MonitoredAlarmCall_Refresh(const SOPC_MonitoredAlarmsGroup*
  *        This function makes synchronous call to the server method Enable / Disable with specified ConditionId.
  *        It should be used when a condition or alarm is disabled
  *        in order to enable it and receive the first event notification that
- *        will provide an ::SOPC_MonitoredAlarm instance.
+ *        will provide an #SOPC_MonitoredAlarm instance.
  * \param group the alarm group the future (existing) alarm will be (is) associated with.
  * \param conditionId the ConditionId of the alarm to enable / disable.
  * \param enable true for enabling, false for disabling.

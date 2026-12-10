@@ -34,7 +34,7 @@
  * Limitation: IP are limited to IPv4 for now (detection function missing)
  *
  * \param address             Cstring address with format opc.udp://<IP>:<PORT>
- * \param[out] multicastAddr  the multicast address. Must be cleared by caller with ::SOPC_Socket_AddrInfoDelete
+ * \param[out] multicastAddr  the multicast address. Must be cleared by caller with #SOPC_Socket_AddrInfoDelete
  *                            after use.
  *
  * \return true in case of success, false otherwise

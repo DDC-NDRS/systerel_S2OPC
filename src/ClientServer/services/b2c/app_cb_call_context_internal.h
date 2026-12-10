@@ -29,8 +29,8 @@ struct SOPC_CallContext
     bool isCopy;
     int32_t* refCopyCount; // Number of references to this copy (only allocated if isCopy set to true)
 
-    uint32_t secureChannelConfigIdx; // Only valid for client side (type ::SOPC_SecureChannelConfigIdx)
-    uint32_t endpointConfigIdx;      // Only valid for server side (type ::SOPC_EndpointConfigIdx)
+    uint32_t secureChannelConfigIdx; // Only valid for client side (type #SOPC_SecureChannelConfigIdx)
+    uint32_t endpointConfigIdx;      // Only valid for server side (type #SOPC_EndpointConfigIdx)
     OpcUa_MessageSecurityMode msgSecurityMode;
     const char* secuPolicyUri;
     char* clientPeerInfo;
@@ -41,7 +41,7 @@ struct SOPC_CallContext
     const SOPC_User* user;
     SOPC_ExtensionObject* failedActivationUserToken;
 
-    /* Specific use of call context that is never copied (in ::SOPC_CallContext_CreateCurrentCopy) */
+    /* Specific use of call context that is never copied (in #SOPC_CallContext_CreateCurrentCopy) */
     SOPC_AddressSpaceAccess* addressSpaceForMethodCall;
     uintptr_t auxParam; // Used to store initial auxParam in application events (it will be replaced by call context)
 };

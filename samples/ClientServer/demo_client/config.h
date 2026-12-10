@@ -114,7 +114,7 @@ void Config_DeleteSCConfig(SOPC_SecureChannel_Config** ppscConfig);
  * \param[out] userX509cert  A reference to the pointer in which the serialized certificate will be set
  * \param[out] userX509key   A reference to the pointer in which the serialized key will be set.
  *                           If the key is expected to be encrypted the password will be asked interactively
- *                           unless ::Config_Client_SetUserKeyPassword_Fct has been called to do otherwise.
+ *                           unless #Config_Client_SetUserKeyPassword_Fct has been called to do otherwise.
  *
  * \return true in case of success and false otherwise
  */

@@ -19,13 +19,13 @@
 
 /**
  * \file
- * \brief PubSub Security Keys Service configuration: define the ::SOPC_SKManager instance(s) to use to retrieve
+ * \brief PubSub Security Keys Service configuration: define the #SOPC_SKManager instance(s) to use to retrieve
  *        the keys.
  *
- * To define a security keys manager(s) ::SOPC_PubSubSKS_Init and ::SOPC_PubSubSKS_AddSkManager shall be called.
- * Each security group in configuration shall have its own ::SOPC_SKManager.
+ * To define a security keys manager(s) #SOPC_PubSubSKS_Init and #SOPC_PubSubSKS_AddSkManager shall be called.
+ * Each security group in configuration shall have its own #SOPC_SKManager.
  *
- * The Publisher and Subscriber schedulers will then automatically call ::SOPC_PubSubSKS_GetUpdateSecurityKeys.
+ * The Publisher and Subscriber schedulers will then automatically call #SOPC_PubSubSKS_GetUpdateSecurityKeys.
  */
 
 #ifndef SOPC_PUBSUB_SKS_H_
@@ -71,9 +71,9 @@ void SOPC_PubSubSKS_Init(void);
 
 /**
  * \brief Clear the PubSubSKS and SKManager(s).
- *        It shall be called after clearing the ::SOPC_SKscheduler managing the managers if used.
+ *        It shall be called after clearing the #SOPC_SKscheduler managing the managers if used.
  *
- * \warning When a ::SOPC_SKscheduler is used, the scheduler shall be cleared using ::SOPC_SKscheduler_StopAndClear
+ * \warning When a #SOPC_SKscheduler is used, the scheduler shall be cleared using #SOPC_SKscheduler_StopAndClear
  * before calling this function.
  */
 void SOPC_PubSubSKS_Clear(void);
@@ -95,7 +95,7 @@ bool SOPC_PubSubSKS_CreateManagersFromConfig(const SOPC_PubSubConfiguration* pub
  *        If the security group id is already used, the previous SK Manager is discarded and cleared. The security group
  *        id is defined in the manager and shall not be NULL.
  *
- * \note When using ::SOPC_PubSubSKS_CreateManagersFromConfig, this function should not be needed.
+ * \note When using #SOPC_PubSubSKS_CreateManagersFromConfig, this function should not be needed.
  *
  * \param skm the Security Keys Manager to use to get keys.
  *
@@ -104,14 +104,14 @@ bool SOPC_PubSubSKS_CreateManagersFromConfig(const SOPC_PubSubConfiguration* pub
 bool SOPC_PubSubSKS_AddSkManager(SOPC_SKManager* skm);
 
 /**
- * \deprecated This function has been renamed ::SOPC_PubSubSKS_GetUpdateSecurityKeys.
+ * \deprecated This function has been renamed #SOPC_PubSubSKS_GetUpdateSecurityKeys.
  *             It is deprecated since version 1.7.2 and will be removed in version 1.7.3.
  *
  * \brief Return security key from a security group id.
  *        This function is automatically called by Publisher and Subscriber schedulers.
  *
  * \param securityGroupId a Group Id with security
- * \param tokenId token id of the requested keys. Current token is requested with ::SOPC_PUBSUB_SKS_CURRENT_TOKENID
+ * \param tokenId token id of the requested keys. Current token is requested with #SOPC_PUBSUB_SKS_CURRENT_TOKENID
  * \return tokenid and group keys
  *
  */
@@ -121,7 +121,7 @@ SOPC_PubSubSKS_Keys* SOPC_PubSubSKS_GetSecurityKeys(const char* securityGroupId,
 /**  \brief Update security keys if required security group is available otherwise keep security group.
  *
  * \param securityGroupId a Group Id with security
- * \param tokenId token id of the requested keys. Current token is requested with ::SOPC_PUBSUB_SKS_CURRENT_TOKENID
+ * \param tokenId token id of the requested keys. Current token is requested with #SOPC_PUBSUB_SKS_CURRENT_TOKENID
  * \param securityGroup [in/out] Pointer to a group of keys to update if required is available. Old keys will be freed
  * by this function.
  *
@@ -142,13 +142,13 @@ SOPC_PubSub_SecurityStatus SOPC_PubSubSKS_GetUpdateSecurityKeys(const char* secu
 void SOPC_PubSubSKS_Keys_Delete(SOPC_PubSubSKS_Keys* keys);
 
 /**
- * \brief Add a task to the SK scheduler for each security group SK manager add with ::SOPC_PubSubSKS_AddSkManager.
+ * \brief Add a task to the SK scheduler for each security group SK manager add with #SOPC_PubSubSKS_AddSkManager.
  *        For each task, the scheduler will trigger the builder
  *        to update the keys from provider to manager.
  *        An initial period is provided for the first update, and subsequent updates
  *        are done at half the keys lifetime.
  *
- * \warning This function shall only be called after ::SOPC_PubSubSKS_AddSkManager has been called for all security
+ * \warning This function shall only be called after #SOPC_PubSubSKS_AddSkManager has been called for all security
  *          groups.
  *
  * \param scheduler     The scheduler to add tasks to
@@ -157,7 +157,7 @@ void SOPC_PubSubSKS_Keys_Delete(SOPC_PubSubSKS_Keys* keys);
  * \param msFirstUpdate The period used for first update in milliseconds, next updates are done at half keys lifetime.
  *
  * \return true if all tasks are added successfully, false otherwise
- *         (invalid parameters or ::SOPC_SKscheduler_AddTask failure)
+ *         (invalid parameters or #SOPC_SKscheduler_AddTask failure)
  */
 bool SOPC_PubSubSKS_AddTasks(SOPC_SKscheduler* scheduler,
                              SOPC_SKBuilder* builder,

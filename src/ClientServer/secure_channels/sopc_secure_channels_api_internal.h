@@ -39,11 +39,11 @@ typedef enum
     INT_EP_SC_REVERSE_CONNECT, /**<
                                   Server side only:
                                   Start reverse connection to a client reverse endpoint.<br/>
-                                  This event is triggered on ::EP_OPEN event treatment for each reverse connection
+                                  This event is triggered on #EP_OPEN event treatment for each reverse connection
                                   configured, <br/>
                                   when a connection is established (client shall be able to connect again) or <br/>
                                   when a connection failed on retry timeout with event
-                                  ::TIMER_SC_SERVER_REVERSE_CONN_RETRY.<br/>
+                                  #TIMER_SC_SERVER_REVERSE_CONN_RETRY.<br/>
                                   id = endpoint description configuration index<br/>
                                   auxParam = (uint16_t) client to connect configuration index in endpoint config */
     INT_SC_RCV_RHE_TRANSITION, /**<
@@ -97,7 +97,7 @@ typedef enum
                                    params = (SOPC_Buffer*) buffer positioned to message payload<br/>
                                    auxParam = (uint32_t) requestId context if request (server side
                                    / requestHandle if response (client side) */
-    INT_SC_RCV_CLO,             /**< Same as ::INT_SC_RCV_OPN for CloseSecureChannel*/
+    INT_SC_RCV_CLO,             /**< Same as #INT_SC_RCV_OPN for CloseSecureChannel*/
     INT_SC_RCV_RHE,             /**<
                                   ReverseHello message was received on the secure channel with given connection
                                   index and byte buffer containing unencrypted message payload.<br/>
@@ -108,10 +108,10 @@ typedef enum
                                     An OPC UA message has been received in one or several chunks on the secure
                                     channel with given connection index and byte buffer containing unencrypted
                                     message payload.<br/>
-                                    Same parameters as ::INT_SC_RCV_OPN */
+                                    Same parameters as #INT_SC_RCV_OPN */
     INT_SC_RCV_MSG_CHUNK_ABORT, /**<
                                     Notifies OPC UA message of type ABORT received.<br/>
-                                    Same parameters as ::INT_SC_RCV_OPN */
+                                    Same parameters as #INT_SC_RCV_OPN */
     INT_SC_RCV_FAILURE,         /**<
                                    Reception of a message on the secure channel with given connection index failed.
                                    Closes the secure channel connection.<br/>
@@ -126,18 +126,18 @@ typedef enum
     INT_SC_SENT_ABORT_FAILURE,  /**<
                                    Notifies encoding into chunks of an OPC UA ABORT message failed during multi-chunk
                                     generation, signature, encryption on transmission.<br/>
-                                    Same parameters as ::INT_SC_SND_FATAL_FAILURE */
+                                    Same parameters as #INT_SC_SND_FATAL_FAILURE */
     /* SC connection manager -> OPC UA chunks message manager */
     INT_SC_SND_HEL,        /**<
                               Provides an OPC UA TCP "Hello" message payload to send for the given connection index.<br/>
                               id = secure channel connection index<br/>
                               params = (SOPC_Buffer*) buffer positioned to message payload */
     INT_SC_SND_ACK,        /**<
-                              Same as ::INT_SC_SND_HEL for "Hello" message*/
+                              Same as #INT_SC_SND_HEL for "Hello" message*/
     INT_SC_SND_ERR,        /**<
-                              Same as ::INT_SC_SND_HEL for "Error" message*/
+                              Same as #INT_SC_SND_HEL for "Error" message*/
     INT_SC_SND_RHE,        /**<
-                              Same as ::INT_SC_SND_HEL for "Reverse Hello" message*/
+                              Same as #INT_SC_SND_HEL for "Reverse Hello" message*/
     INT_SC_SND_OPN,        /**<
                               Provides OPC UA OpenSecureChannel message payload to send for the given connection
                               index.<br/>
@@ -152,7 +152,7 @@ typedef enum
     INT_SC_SND_MSG_CHUNKS, /**<
                               Provides OPC UA unencrypted message to send on the secure channel with given connection
                               index.<br/>
-                              Same parameters as ::INT_SC_SND_OPN */
+                              Same parameters as #INT_SC_SND_OPN */
 
     /* SC connection manager -> SC connection manager */
     INT_SC_CLOSE /**<
@@ -174,13 +174,13 @@ typedef enum
                                               params = connection timer generation counter */
     TIMER_SC_SERVER_REVERSE_CONN_RETRY,  /**< This event is triggered on connection retry timeout
                                               after a reverse connection failure.<br/>
-                                              A new reverse connection event ::INT_EP_SC_REVERSE_CONNECT will be
+                                              A new reverse connection event #INT_EP_SC_REVERSE_CONNECT will be
                                               triggered on event treatment.<br/>
                                               id = endpoint configuration index<br/>
                                               params = reverse connection index in endpoint
                                           */
     TIMER_SC_SERVER_REVERSE_HEL_WAIT,    /**< Server reverse connection: if no Hello message is received during
-                                              ::SOPC_REVERSE_CONNECTION_WAIT_HELLO_TIMEOUT_MS after ReverseHello
+                                              #SOPC_REVERSE_CONNECTION_WAIT_HELLO_TIMEOUT_MS after ReverseHello
                                               was sent, the connection is closed.<br/>
                                               params = connection timer generation counter<br/>
                                               id = secure channel connection index */

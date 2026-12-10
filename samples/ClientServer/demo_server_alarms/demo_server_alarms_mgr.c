@@ -92,7 +92,7 @@ static const SOPC_Variant messageActiveFalse = SOPC_VARIANT_STRING("Aa + FALSE")
 static const SOPC_Variant messageAckedTrue = SOPC_VARIANT_STRING("Ak + TRUE");
 static const SOPC_Variant messageAckedFalse = SOPC_VARIANT_STRING("Ak + FALSE");
 
-// Initialize context of the managed ::SOPC_EquipmentWithAlarm
+// Initialize context of the managed #SOPC_EquipmentWithAlarm
 static SOPC_ReturnStatus SOPC_EquipmentsWithAlarm_CreateCtx(size_t* nbEqt, SOPC_EquipmentWithAlarm** eqtArr)
 {
     SOPC_ASSERT(NULL != nbEqt);

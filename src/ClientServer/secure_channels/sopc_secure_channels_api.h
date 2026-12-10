@@ -170,12 +170,12 @@ void SOPC_SecureChannels_SetEventHandler(SOPC_EventHandler* handler);
 /**
  * \brief Stops the secure channels thread without releasing its resources.
  *
- * Events posted afterwards are accepted but never treated, they are freed by ::SOPC_SecureChannels_Clear.
+ * Events posted afterwards are accepted but never treated, they are freed by #SOPC_SecureChannels_Clear.
  */
 void SOPC_SecureChannels_PreClear(void);
 
 /**
- * \brief Stops the secure channels thread if not already done (see ::SOPC_SecureChannels_PreClear) and releases
+ * \brief Stops the secure channels thread if not already done (see #SOPC_SecureChannels_PreClear) and releases
  *        its resources.
  *
  * \warning No other thread shall use the secure channels API anymore.

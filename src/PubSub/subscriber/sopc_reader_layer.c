@@ -68,9 +68,9 @@ static const SOPC_DataSetReader* SOPC_Sub_GetReader(const SOPC_ReaderGroup* grou
  * \param dsm The received DataSetMesasge
  * \param uadp_conf The received message configuration
  * \param reader DataSetReader associated to this dsm
- * \param targetVariable ::SOPC_TargetVariableCtx to provide to user
+ * \param targetVariable #SOPC_TargetVariableCtx to provide to user
  *
- * \return ::SOPC_STATUS_OK if success, ::SOPC_STATUS_ENCODING otherwise
+ * \return #SOPC_STATUS_OK if success, #SOPC_STATUS_ENCODING otherwise
  */
 static SOPC_ReturnStatus SOPC_Sub_ReceiveDsm(SOPC_Dataset_LL_DataSetMessage* dsm,
                                              SOPC_SubTargetVariableConfig* config,

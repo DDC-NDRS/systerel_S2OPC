@@ -80,7 +80,7 @@ bool SOPC_Common_SetEncodingConstants(SOPC_Common_EncodingConstants config);
 /**
  * \brief Retrieve the S2OPC encoding constants "initialized" state
  *
- * \return True if the encoding constants are already initialized (when ::SOPC_Common_SetEncodingConstants is called))
+ * \return True if the encoding constants are already initialized (when #SOPC_Common_SetEncodingConstants is called))
  *
  */
 bool SOPC_Common_EncodingConstantsGetInitialized(void);
@@ -154,8 +154,8 @@ bool SOPC_Common_EncodingConstantsGetInitialized(void);
 
 /** \brief Maximum number of elements in Async Queue, also used to define limit of service event queue.
  *  \warning By default This value is also used to derive the busy watermarks of the Services event queue,
- *           see ::SOPC_SERVICES_QUEUE_BUSY_HIGH_LOCAL, ::SOPC_SERVICES_QUEUE_BUSY_LOW_LOCAL,
- *           ::SOPC_SERVICES_QUEUE_BUSY_HIGH_EXTERNAL and ::SOPC_SERVICES_QUEUE_BUSY_LOW_EXTERNAL.
+ *           see #SOPC_SERVICES_QUEUE_BUSY_HIGH_LOCAL, #SOPC_SERVICES_QUEUE_BUSY_LOW_LOCAL,
+ *           #SOPC_SERVICES_QUEUE_BUSY_HIGH_EXTERNAL and #SOPC_SERVICES_QUEUE_BUSY_LOW_EXTERNAL.
  */
 #ifndef SOPC_MAX_NB_ELEMENTS_ASYNC_QUEUE
 #define SOPC_MAX_NB_ELEMENTS_ASYNC_QUEUE 500
@@ -166,10 +166,10 @@ bool SOPC_Common_EncodingConstantsGetInitialized(void);
 #endif
 
 /** \brief Action triggered when the Maximum number of elements in Async Queue exceeds
- *  ::SOPC_MAX_NB_ELEMENTS_ASYNC_QUEUE .
+ *  #SOPC_MAX_NB_ELEMENTS_ASYNC_QUEUE .
  *  - true : a warning is logged but events are still stored (no actual limit).
  *  - false: the events are lost. The behavior is undefined in case of overflow.
- *  The application should consider using ::SOPC_CommonMonitoring_GetQueueSize to avoid reaching
+ *  The application should consider using #SOPC_CommonMonitoring_GetQueueSize to avoid reaching
  *  such a condition and avoid queues congestion.
  **/
 #ifndef SOPC_MAX_NB_ELEMENTS_ASYNC_QUEUE_WARNING_ONLY
@@ -246,7 +246,7 @@ bool SOPC_Common_EncodingConstantsGetInitialized(void);
 
 /** \brief Define Double Middle-endian option (Used on some old ARM CPUs)
  * In that case, the double are little-endian but with 4-bytes words reversed.
- * If Set to 1, it overrides ::SOPC_IS_LITTLE_ENDIAN for double encoding, whatever its value*/
+ * If Set to 1, it overrides #SOPC_IS_LITTLE_ENDIAN for double encoding, whatever its value*/
 #ifndef SOPC_IS_DOUBLE_MIDDLE_ENDIAN
 #define SOPC_IS_DOUBLE_MIDDLE_ENDIAN 0
 #endif /* SOPC_IS_DOUBLE_MIDDLE_ENDIAN */

@@ -63,7 +63,7 @@ static struct
 
 /**
  * \brief Treat reception message event on configured socket and trigger evaluation timeout callback when next potential
- * timeout happened. The function loop until ::SOPC_SocketsNetworkEventMgr_LoopThreadStop is called.
+ * timeout happened. The function loop until #SOPC_SocketsNetworkEventMgr_LoopThreadStop is called.
  */
 static void* SOPC_Sub_SocketsMgr_ThreadLoop(void* nullData)
 {

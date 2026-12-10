@@ -222,7 +222,7 @@ void SOPC_HelperInternal_RuntimeVariableSetResponseCb(SOPC_EncodeableType* encTy
 {
     SOPC_HelperConfigInternal_Ctx* helperCtx = (SOPC_HelperConfigInternal_Ctx*) context;
 
-    //  In case a ::SOPC_ServerConfigHelper_Clear call is ongoing,
+    //  In case a #SOPC_ServerConfigHelper_Clear call is ongoing,
     //  NULL is provided only to be able to clear the context
     if (NULL == encType)
     {
@@ -697,10 +697,10 @@ void SOPC_ServerInternal_ClosedEndpoint(uint32_t epConfigIdx, SOPC_ReturnStatus 
     }
 }
 
-// server stop function used when server running with ::SOPC_ServerHelper_Serve
+// server stop function used when server running with #SOPC_ServerHelper_Serve
 static void SOPC_HelperInternal_SyncServerAsyncStop(bool allEndpointsAlreadyClosed)
 {
-    // use condition variable and let ::SOPC_ServerHelper_Serve manage shutdown
+    // use condition variable and let #SOPC_ServerHelper_Serve manage shutdown
     SOPC_ReturnStatus status = SOPC_Mutex_Lock(&sopc_server_helper_config.syncServeStopData.serverStoppedMutex);
     SOPC_ASSERT(SOPC_STATUS_OK == status);
     if (allEndpointsAlreadyClosed)
@@ -765,7 +765,7 @@ static void event_ForEachVar_Fct(const char* qnPath,
 }
 
 /**
- * Allocates a ::SOPC_Buffer and fills it with a JSON-like rendering.
+ * Allocates a #SOPC_Buffer and fills it with a JSON-like rendering.
  * Returns NULL in case of error. Otherwise, the buffer will always be NULL-terminated.
  * The caller must clear the returned buffer with SOPC_Buffer_Delete after use.
  */
@@ -835,13 +835,13 @@ SOPC_ReturnStatus SOPC_ServerHelper_StopServer(void)
     SOPC_ReturnStatus status = SOPC_STATUS_OK;
     if (NULL == sopc_server_helper_config.userStoppedCb)
     {
-        // Since server is running synchronously with ::SOPC_ServerHelper_Serve,
+        // Since server is running synchronously with #SOPC_ServerHelper_Serve,
         // stop request is asynchronous here and synchronous in Serve function
         SOPC_HelperInternal_SyncServerAsyncStop(false);
     }
     else
     {
-        // Since server was started using ::SOPC_ServerHelper_StartServer we shall shutdown in synchronous way here
+        // Since server was started using #SOPC_ServerHelper_StartServer we shall shutdown in synchronous way here
         SOPC_ServerInternal_SynchShutdown();
     }
 

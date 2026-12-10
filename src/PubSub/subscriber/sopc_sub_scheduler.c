@@ -188,12 +188,12 @@ static bool SOPC_SubScheduler_Is_Writer_SN_Newer(const SOPC_Conf_PublisherId* pu
                                                  const uint16_t receivedSN);
 
 /**
- * @brief Retrieve the ::SOPC_TargetVariableCtx associated to a tuple (PublisherId, WriterGroupId, DataSetWriterId)
+ * @brief Retrieve the #SOPC_TargetVariableCtx associated to a tuple (PublisherId, WriterGroupId, DataSetWriterId)
  *
  * @param pubId PublisherId of the received message
  * @param groupId WriterGroupId of the received message
  * @param writerId  DataSetWriterId of the received message
- * @return a well initialized ::SOPC_TargetVariableCtx object if the tuple (PublisherId, WriterGroupId, DataSetWriterId)
+ * @return a well initialized #SOPC_TargetVariableCtx object if the tuple (PublisherId, WriterGroupId, DataSetWriterId)
  * is found. NULL otherwise
  */
 static SOPC_TargetVariableCtx* SOPC_GetTargetVariableCtx(const SOPC_Conf_PublisherId* pubId,

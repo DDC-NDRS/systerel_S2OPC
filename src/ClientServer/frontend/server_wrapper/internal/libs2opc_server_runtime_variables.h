@@ -74,16 +74,16 @@ typedef struct SOPC_Server_RuntimeVariables
 } SOPC_Server_RuntimeVariables;
 
 /**
- * \brief Builds (without custom ::OpcUa_BuildInfo) the structure containing the values for runtime variables in the
+ * \brief Builds (without custom #OpcUa_BuildInfo) the structure containing the values for runtime variables in the
  *        address space
  *
  * Information on software are extracted from server configuration. Manufacturer and build date and version are those of
- * S2OPC by default. Otherwise ::SOPC_RuntimeVariables_Build should be used with custom ::OpcUa_BuildInfo.
+ * S2OPC by default. Otherwise #SOPC_RuntimeVariables_Build should be used with custom #OpcUa_BuildInfo.
  *
  * \param build_info        Toolkit build information structure
  * \param server_config     Server configuration data
  * \param runtimeVariables  Runtime variables structure to fill, its diagnostics field is not modified
- *                          (owned by the diagnostics module, see ::SOPC_ServerInternal_DiagnosticsConfigure)
+ *                          (owned by the diagnostics module, see #SOPC_ServerInternal_DiagnosticsConfigure)
  */
 void SOPC_RuntimeVariables_BuildDefault(SOPC_Toolkit_Build_Info build_info,
                                         SOPC_Server_Config* server_config,
@@ -92,12 +92,12 @@ void SOPC_RuntimeVariables_BuildDefault(SOPC_Toolkit_Build_Info build_info,
 /**
  * \brief Builds the structure containing the values for runtime variables in the address space.
  *
- * Use the custom ::OpcUa_BuildInfo structure content provided, content is copied.
+ * Use the custom #OpcUa_BuildInfo structure content provided, content is copied.
  *
  * \param build_info        Server custom build information
  * \param server_config     Server configuration data
  * \param runtimeVariables  Runtime variables structure to fill, its diagnostics field is not modified
- *                          (owned by the diagnostics module, see ::SOPC_ServerInternal_DiagnosticsConfigure)
+ *                          (owned by the diagnostics module, see #SOPC_ServerInternal_DiagnosticsConfigure)
  *
  * \warning Coherence between build information and server configuration (application description, etc.) is not enforced
  *
@@ -112,12 +112,12 @@ void SOPC_RuntimeVariables_Build(OpcUa_BuildInfo* build_info,
  * \param vars                 Values of the runtime variables.
  * \param withDiagnostics      Whether the ServerDiagnostics variables (including EnabledFlag) are written.
  *                             They shall only be read when the services thread cannot modify them
- *                             (see ::SOPC_ServerInternal_DiagnosticsStart).
+ *                             (see #SOPC_ServerInternal_DiagnosticsStart).
  *
  * \return the WriteRequest to use with local services in case of success, NULL in case of failure.
  *
  * This function gathers all the runtime values passed as parameters into a
- * single write request that should be used with ::SOPC_ToolkitServer_AsyncLocalServiceRequest
+ * single write request that should be used with #SOPC_ToolkitServer_AsyncLocalServiceRequest
  * to update the runtime variables of the server.
  */
 OpcUa_WriteRequest* SOPC_RuntimeVariables_BuildWriteRequest(SOPC_Server_RuntimeVariables* vars, bool withDiagnostics);
@@ -129,7 +129,7 @@ OpcUa_WriteRequest* SOPC_RuntimeVariables_BuildWriteRequest(SOPC_Server_RuntimeV
  * \return the WriteRequest to use with local services in case of success, NULL in case of failure.
  *
  * This function gathers all the server status values passed as parameters into a
- * single write request that should be used with ::SOPC_ToolkitServer_AsyncLocalServiceRequest
+ * single write request that should be used with #SOPC_ToolkitServer_AsyncLocalServiceRequest
  * to update the runtime variables of the server.
  */
 OpcUa_WriteRequest* SOPC_RuntimeVariables_BuildUpdateServerStatusWriteRequest(SOPC_Server_RuntimeVariables* vars);
@@ -142,7 +142,7 @@ OpcUa_WriteRequest* SOPC_RuntimeVariables_BuildUpdateServerStatusWriteRequest(SO
  * \return the WriteRequest to use with local services in case of success, NULL in case of failure.
  *
  * This function gathers all the server diagnostics values passed as parameters into a
- * single write request that should be used with ::SOPC_ToolkitServer_AsyncLocalServiceRequest
+ * single write request that should be used with #SOPC_ToolkitServer_AsyncLocalServiceRequest
  * to update the runtime variables of the server diagnostics.
  */
 OpcUa_WriteRequest* SOPC_RuntimeVariables_BuildUpdateServerDiagnosticsWriteRequest(
@@ -155,7 +155,7 @@ OpcUa_WriteRequest* SOPC_RuntimeVariables_BuildUpdateServerDiagnosticsWriteReque
  * \return the WriteRequest to use with local services in case of success, NULL in case of failure.
  *
  * This function gathers the 2 variables nodes containing the server status current time (ServerStatus and CurrentTime)
- * into a single write request that should be used with ::SOPC_ToolkitServer_AsyncLocalServiceRequest
+ * into a single write request that should be used with #SOPC_ToolkitServer_AsyncLocalServiceRequest
  * to update the runtime variables of the server.
  */
 OpcUa_WriteRequest* SOPC_RuntimeVariables_UpdateCurrentTimeWriteRequest(SOPC_Server_RuntimeVariables* vars);

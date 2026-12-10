@@ -85,7 +85,7 @@
  *
  * \param directoryStorePath The directory path where certificates are stored.
  * \param[out] ppPKI A valid pointer to the newly created PKIProvider. You should free such provider with
- *                   ::SOPC_PKIProvider_Free().
+ *                   #SOPC_PKIProvider_Free().
  *
  * \return  SOPC_STATUS_OK when successful, SOPC_STATUS_INVALID_PARAMETERS when parameters are NULL,
  *          and SOPC_STATUS_NOK when there was an error.
@@ -116,7 +116,7 @@ SOPC_ReturnStatus SOPC_PKIProvider_CreateFromStore(const char* directoryStorePat
  * \param pIssuerCerts A valid pointer to the issuer certificate list. NULL if not used.
  * \param pIssuerCrl A valid pointer to the issuer CRL list. NULL if not used.
  * \param[out] ppPKI A valid pointer to the newly created PKIProvider. You should free such provider with
- *                   ::SOPC_PKIProvider_Free().
+ *                   #SOPC_PKIProvider_Free().
  *
  * \return  SOPC_STATUS_OK when successful, SOPC_STATUS_INVALID_PARAMETERS when parameters are NULL,
  *          and SOPC_STATUS_NOK when there was an error.
@@ -138,12 +138,12 @@ SOPC_ReturnStatus SOPC_PKIProvider_CreateFromList(SOPC_CertificateList* pTrusted
  *
  *        KeyUsage, extendedKeyUsage, URI and HostName of subjectAltName are not configured here then
  *        these properties have to be defined manually or though specific functions eg
- *        ::SOPC_PKIProvider_LeafProfileSetUsageFromType , ::SOPC_PKIProvider_LeafProfileSetURI
- *        and ::SOPC_PKIProvider_LeafProfileSetURL
+ *        #SOPC_PKIProvider_LeafProfileSetUsageFromType , #SOPC_PKIProvider_LeafProfileSetURI
+ *        and #SOPC_PKIProvider_LeafProfileSetURL
  *
  * \param securityPolicyUri The URI describing the security policy. If NULL then an empty profile is created.
  * \param[out] ppProfile The newly created leaf profile. You should delete it with
- * ::SOPC_PKIProvider_DeleteLeafProfile .
+ * #SOPC_PKIProvider_DeleteLeafProfile .
  *
  * \note If the profile is empty ( \p securityPolicyUri is NULL) then the functions that use this profile will not run
  * any checks.
@@ -229,11 +229,11 @@ void SOPC_PKIProvider_DeleteLeafProfile(SOPC_PKI_LeafProfile** ppProfile);
  *        Leaf profile and chain profile are created according the security policy.
  *        KeyUsage, extendedKeyUsage, URI and HostName of subjectAltName are not configured here then
  *        these properties have to be defined manually or though specific functions eg
- *        ::SOPC_PKIProvider_ProfileSetUsageFromType , ::SOPC_PKIProvider_ProfileSetURI
- *        and ::SOPC_PKIProvider_ProfileSetURL
+ *        #SOPC_PKIProvider_ProfileSetUsageFromType , #SOPC_PKIProvider_ProfileSetURI
+ *        and #SOPC_PKIProvider_ProfileSetURL
  *
  * \param securityPolicyUri The URI describing the security policy. Shall not be NULL.
- * \param[out] ppProfile The newly created profile. You should delete it with ::SOPC_PKIProvider_DeleteProfile .
+ * \param[out] ppProfile The newly created profile. You should delete it with #SOPC_PKIProvider_DeleteProfile .
  *
  * \return SOPC_STATUS_OK when successful.
  */
@@ -242,7 +242,7 @@ SOPC_ReturnStatus SOPC_PKIProvider_CreateProfile(const char* securityPolicyUri, 
 /**
  * \brief Create a minimal PKI profile for user validation process.
  *
- * \param ppProfile The newly created profile. You should delete it with ::SOPC_PKIProvider_DeleteProfile .
+ * \param ppProfile The newly created profile. You should delete it with #SOPC_PKIProvider_DeleteProfile .
  *
  * \return SOPC_STATUS_OK when successful.
  */
@@ -252,7 +252,7 @@ SOPC_ReturnStatus SOPC_PKIProvider_CreateMinimalUserProfile(SOPC_PKI_Profile** p
  * \brief Set the properties to the PKI profile from the PKI type.
  *
  *        For users : the backward interoperability is disabled and the leaf profile will not be applied during
- *        ::SOPC_PKIProvider_ValidateCertificate.
+ *        #SOPC_PKIProvider_ValidateCertificate.
  *        For clients : the keyUsage is expected to be filled with digitalSignature,
  *        nonRepudiation, keyEncipherment and dataEncipherment. The extendedKeyUsage is filled with serverAuth. Finally
  *        the backward interoperability is enabled.
@@ -298,7 +298,7 @@ SOPC_ReturnStatus SOPC_PKIProvider_ProfileSetURL(SOPC_PKI_Profile* pProfile, con
  */
 void SOPC_PKIProvider_DeleteProfile(SOPC_PKI_Profile** ppProfile);
 
-/** \brief Redefines the directory store where the certificates will be stored with ::SOPC_PKIProvider_WriteToStore
+/** \brief Redefines the directory store where the certificates will be stored with #SOPC_PKIProvider_WriteToStore
  *
  * \param directoryStorePath The directory path where the certificates will be stored.
  * \param pPKI A valid pointer to the PKIProvider.
@@ -325,7 +325,7 @@ SOPC_ReturnStatus SOPC_PKIProvider_SetStorePath(const char* directoryStorePath, 
  *       The certificate is internally stored if it is rejected.
  *
  * \warning In case of user PKI, the leaf profile part of \p pProfile is not applied to the certificate.
- *          The user leaf properties should be checked separately with ::SOPC_PKIProvider_CheckLeafCertificate .
+ *          The user leaf properties should be checked separately with #SOPC_PKIProvider_CheckLeafCertificate .
  *
  * \return SOPC_STATUS_OK when the certificate is successfully validated, and
  *         SOPC_STATUS_INVALID_PARAMETERS or SOPC_STATUS_NOK.
@@ -349,8 +349,8 @@ SOPC_ReturnStatus SOPC_PKIProvider_ValidateCertificate(SOPC_PKIProvider* pPKI,
  * \param pPKI A valid pointer to the PKIProvider.
  * \param bEraseExistingFiles whether the existing files of the updatedTrustList folder shall be deleted.
  *
- * \warning If the \p pPKI is built from lists ( ::SOPC_PKIProvider_CreateFromList ) then
- *          you shall define the directory store path with ::SOPC_PKIProvider_SetStorePath .
+ * \warning If the \p pPKI is built from lists ( #SOPC_PKIProvider_CreateFromList ) then
+ *          you shall define the directory store path with #SOPC_PKIProvider_SetStorePath .
  *
  * \return SOPC_STATUS_OK when successful.
  */
@@ -394,8 +394,8 @@ SOPC_ReturnStatus SOPC_PKIProvider_WriteOrAppendToList(SOPC_PKIProvider* pPKI,
  *       This function removes the existing files.
  *
  *
- * \warning If the \p pPKI is built from lists ( ::SOPC_PKIProvider_CreateFromList ) then
- *          you shall define the directory store path with ::SOPC_PKIProvider_SetStorePath .
+ * \warning If the \p pPKI is built from lists ( #SOPC_PKIProvider_CreateFromList ) then
+ *          you shall define the directory store path with #SOPC_PKIProvider_SetStorePath .
  *
  * \return SOPC_STATUS_OK when successful.
  */
@@ -424,7 +424,7 @@ SOPC_ReturnStatus SOPC_PKIProvider_CopyRejectedList(SOPC_PKIProvider* pPKI, SOPC
  *                             \p pTrustedCerts , \p pTrustedCrl , \p pIssuerCerts  and \p pIssuerCrl .
  *
  * \warning \p securityPolicyUri is not used yet and could be NULL.
- * \warning A callback shall have been defined using ::SOPC_PKIProvider_SetUpdateCb otherwise update is not authorized.
+ * \warning A callback shall have been defined using #SOPC_PKIProvider_SetUpdateCb otherwise update is not authorized.
  *
  * \return SOPC_STATUS_OK when successful (SOPC_STATUS_INVALID_STATE in case update callback is not set).
  */
@@ -440,7 +440,7 @@ SOPC_ReturnStatus SOPC_PKIProvider_UpdateFromList(SOPC_PKIProvider* pPKI,
  *          If the Certificate is a CA Certificate then all the CRLs for that CA are removed.
  *
  * \warning This function will fail if \p pThumbprint does not match the SHA1 hex digest size.
- * \warning A callback shall have been defined using ::SOPC_PKIProvider_SetUpdateCb otherwise update is not authorized.
+ * \warning A callback shall have been defined using #SOPC_PKIProvider_SetUpdateCb otherwise update is not authorized.
  *
  * \param pPKI A valid pointer to the PKIProvider.
  * \param pThumbprint The SHA1 of the certificate formatted as an hexadecimal C string (NULL terminated)
@@ -461,7 +461,7 @@ SOPC_ReturnStatus SOPC_PKIProvider_RemoveCertificate(SOPC_PKIProvider* pPKI,
  * \brief  Creates a PKI Provider without security.
  *
  * \param[out] ppPKI A valid pointer to the newly created PKIProvider. You should free such provider with
- *                   ::SOPC_PKIProvider_Free().
+ *                   #SOPC_PKIProvider_Free().
  * \warning  Using this PKI is considered harmful for the security of the connection.
  *           This PKI shall be used for tests or to set a new configuration from a TOFU state.
  *
@@ -471,12 +471,12 @@ SOPC_ReturnStatus SOPC_PKIPermissive_Create(SOPC_PKIProvider** ppPKI);
 
 /**
  * \brief Defines the callback to be called when a PKI certificates update is done with
- * ::SOPC_PKIProvider_UpdateFromList or ::SOPC_PKIProvider_RemoveCertificate.
+ * #SOPC_PKIProvider_UpdateFromList or #SOPC_PKIProvider_RemoveCertificate.
  *
  * \warning It is mandatory to define an associated behavior to allow calls to these functions.
  * \note Callback is used to re-evaluate the currently used certificates or to leave a TOFU state.
- *       (As example, ::SOPC_ToolkitClient_AsyncReEvalSecureChannels is used for the callback of the application PKI
- *        and ::SOPC_ToolkitServer_AsyncReEvalUserCertSessions is used for the callback of the user PKI)
+ *       (As example, #SOPC_ToolkitClient_AsyncReEvalSecureChannels is used for the callback of the application PKI
+ *        and #SOPC_ToolkitServer_AsyncReEvalUserCertSessions is used for the callback of the user PKI)
  * \warning The callback shall not do anything blocking and shall not modify the content of its associated \p pPKI .
  *
  * \param pPKI A valid pointer to the PKIProvider for which an update callback will be defined

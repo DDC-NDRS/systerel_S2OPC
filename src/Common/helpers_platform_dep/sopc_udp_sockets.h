@@ -131,7 +131,7 @@ SOPC_ReturnStatus SOPC_UDP_Socket_Set_MulticastTTL(SOPC_Socket sock, uint8_t TTL
 
 /**
  *  \brief Close the socket connection and/or clear the socket
- *   If the socket was automatically added to a multicast group at creation (see ::SOPC_UDP_Socket_CreateToReceive),
+ *   If the socket was automatically added to a multicast group at creation (see #SOPC_UDP_Socket_CreateToReceive),
  *   then the multicast group is dropped before closing the socket.
  *
  *  \param sock     The socket to disconnect and/or clear

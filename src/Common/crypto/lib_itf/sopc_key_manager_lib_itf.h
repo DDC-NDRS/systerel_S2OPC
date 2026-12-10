@@ -47,13 +47,13 @@
  *   \p buffer is \p lenBuf long, and describes the key in the DER of PEM format.
  *
  *   Public keys are usually extracted from Certificate, see
- *   ::SOPC_KeyManager_AsymmetricKey_CreateFromCertificate or ::SOPC_KeyManager_AsymmetricKey_CreateFromCertificate .
+ *   #SOPC_KeyManager_AsymmetricKey_CreateFromCertificate or #SOPC_KeyManager_AsymmetricKey_CreateFromCertificate .
  *
  * \param buffer    A valid pointer to the buffer containing the DER or PEM description.
  * \param lenBuf    The length in bytes of the DER/PEM description of the key.
  * \param is_public Whether the buffer holds a public or a private key.
  * \param[out] ppKey A handle to the created key.
- *                   This object must be freed with a call to ::SOPC_KeyManager_AsymmetricKey_Free .
+ *                   This object must be freed with a call to #SOPC_KeyManager_AsymmetricKey_Free .
  *
  * \note            Content of the key is unspecified when return value is not SOPC_STATUS_OK.
  *
@@ -72,12 +72,12 @@ SOPC_ReturnStatus SOPC_KeyManager_AsymmetricKey_CreateFromBuffer(const uint8_t* 
  *   \p szPath is the path to the file containing the key. It should be zero-terminated.
  *   The key may be described in the DER of PEM format.
  *
- *   Public keys are usually extracted from Certificate, see ::SOPC_KeyManager_AsymmetricKey_CreateFromCertificate or
- *   ::SOPC_KeyManager_AsymmetricKey_CreateFromCertificate .
+ *   Public keys are usually extracted from Certificate, see #SOPC_KeyManager_AsymmetricKey_CreateFromCertificate or
+ *   #SOPC_KeyManager_AsymmetricKey_CreateFromCertificate .
  *
  * \param szPath    The path to the DER/PEM file.
  * \param[out] ppKey A handle to the created key. This object must be freed with a call to
- *                   ::SOPC_KeyManager_AsymmetricKey_Free .
+ *                   #SOPC_KeyManager_AsymmetricKey_Free .
  * \param password  An optional password. The password must be a zero-terminated string with at most \p lenPassword
  *                  non null chars, and at least \p lenPassword + 1 allocated chars.
  * \param lenPassword  The length of the password.
@@ -98,7 +98,7 @@ SOPC_ReturnStatus SOPC_KeyManager_AsymmetricKey_CreateFromFile(const char* szPat
  *
  * \param RSAKeySize The RSA key length to generate.
  * \param[out] ppKey A handle to the generated key. This object must be freed with a call to
- *                   ::SOPC_KeyManager_AsymmetricKey_Free
+ *                   #SOPC_KeyManager_AsymmetricKey_Free
  *
  * \warning          On native platform with Cyclone, this function is not implemented by default.
  *                   In our Linux docker build image a placeholder is implemented in Cyclone library.
@@ -114,12 +114,12 @@ SOPC_ReturnStatus SOPC_KeyManager_AsymmetricKey_GenRSA(uint32_t RSAKeySize, SOPC
  * \brief           Returns the public key of the signed public key.
  *
  * \warning         The returned SOPC_AsymmetricKey must not be used after the Certificate is freed
- *                  by ::SOPC_KeyManager_Certificate_Free .
+ *                  by #SOPC_KeyManager_Certificate_Free .
  *
  * \param pCert     A valid pointer to the signed public key.
  * \param[out] pKey A handle to the created key structure, the SOPC_AsymmetricKey will then be rewritten to contain the
  *                  public key. This is not a deep copy, and the key is not valid anymore when the certificate is not
- *                  valid. This object must be freed with a call to ::SOPC_KeyManager_AsymmetricKey_Free which will
+ *                  valid. This object must be freed with a call to #SOPC_KeyManager_AsymmetricKey_Free which will
  *                  only deallocate the structure.
  *
  * \note            Content of the certificate is unspecified when return value is not SOPC_STATUS_OK.
@@ -132,8 +132,8 @@ SOPC_ReturnStatus SOPC_KeyManager_AsymmetricKey_CreateFromCertificate(const SOPC
 
 /**
  * \brief           Frees a previously created asymmetric key created with
- *                  ::SOPC_KeyManager_AsymmetricKey_CreateFromBuffer or
- *                  ::SOPC_KeyManager_AsymmetricKey_CreateFromFile .
+ *                  #SOPC_KeyManager_AsymmetricKey_CreateFromBuffer or
+ *                  #SOPC_KeyManager_AsymmetricKey_CreateFromFile .
  *
  * \param pKey      A valid pointer to the key to free.
  */
@@ -144,7 +144,7 @@ void SOPC_KeyManager_AsymmetricKey_Free(SOPC_AsymmetricKey* pKey);
  *
  *   The encoding process is not predictable, and a buffer of sufficient length
  *   must be provided. A rule of thumb is to provide a buffer which is at least
- *   8 times longer than the key (8 * ::SOPC_CryptoProvider_AsymmetricGetLength_KeyBytes ).
+ *   8 times longer than the key (8 * #SOPC_CryptoProvider_AsymmetricGetLength_KeyBytes ).
  *
  *   When SOPC_STATUS_NOK is returned, the function may be called again with a larger buffer.
  *
@@ -188,7 +188,7 @@ SOPC_ReturnStatus SOPC_KeyManager_AsymmetricKey_ToPEMFile(SOPC_AsymmetricKey* pK
                                                           const uint32_t pwdLen);
 
 /**
- * \brief Creates a serialized asymmetric key from an ::SOPC_AsymmetricKey structure.
+ * \brief Creates a serialized asymmetric key from an #SOPC_AsymmetricKey structure.
  *
  * \param pKey      A valid pointer to the asymmetric key (public/private) to serialize.
  * \param is_public Whether the key is public or private.
@@ -215,7 +215,7 @@ SOPC_ReturnStatus SOPC_KeyManager_SerializedAsymmetricKey_CreateFromKey(const SO
  * \param lenDER    The length in bytes of the DER description of the certificate.
  * \param[out] ppCert Creation: a valid handle which will point to the newly created Certificate.
  *                    Addition: a pointer to a pointer to a Certificate list to which add the certificate.
- *                    In either cases, this object must be freed with a call to ::SOPC_KeyManager_Certificate_Free .
+ *                    In either cases, this object must be freed with a call to #SOPC_KeyManager_Certificate_Free .
  *
  * \note            Content of the certificate is unspecified when return value is not SOPC_STATUS_OK.
  *                  However, in case of a failed addition, the whole certificate list is freed,
@@ -238,7 +238,7 @@ SOPC_ReturnStatus SOPC_KeyManager_Certificate_CreateOrAddFromDER(const uint8_t* 
  * \param szPath      The path to the DER/PEM file.
  * \param[out] ppCert Creation: a valid pointer pointing to NULL which will be set to the newly created Certificate.
  *                    Addition: a pointer to a pointer to a Certificate list to which add the certificate.
- *                    In either cases, this object must be freed with a call to ::SOPC_KeyManager_Certificate_Free
+ *                    In either cases, this object must be freed with a call to #SOPC_KeyManager_Certificate_Free
  *
  * \note            Content of the certificate is unspecified when return value is not SOPC_STATUS_OK.
  *                  However, in case of a failed addition, the whole certificate list is freed,
@@ -250,11 +250,11 @@ SOPC_ReturnStatus SOPC_KeyManager_Certificate_CreateOrAddFromDER(const uint8_t* 
 SOPC_ReturnStatus SOPC_KeyManager_Certificate_CreateOrAddFromFile(const char* szPath, SOPC_CertificateList** ppCert);
 
 /**
- * \brief           Frees a Certificate created with ::SOPC_KeyManager_Certificate_CreateOrAddFromFile or
- *                  ::SOPC_KeyManager_Certificate_CreateOrAddFromDER
+ * \brief           Frees a Certificate created with #SOPC_KeyManager_Certificate_CreateOrAddFromFile or
+ *                  #SOPC_KeyManager_Certificate_CreateOrAddFromDER
  *
  * \warning         You must not free a Certificate for which a key is still being used.
- *                  ::SOPC_KeyManager_AsymmetricKey_CreateFromCertificate .
+ *                  #SOPC_KeyManager_AsymmetricKey_CreateFromCertificate .
  *
  * \param pCert     The Certificate to free.
  */
@@ -266,7 +266,7 @@ void SOPC_KeyManager_Certificate_Free(SOPC_CertificateList* pCert);
  * \param pCert       A valid pointer to the Certificate. There must be only one certificate in the list.
  * \param[out] ppDest A valid pointer pointing to NULL which will be set to the newly created buffer storing
  *                    the DER certificate content.
- *                    The allocated buffer must be freed by the caller using ::SOPC_KeyManager_Certificate_Free.
+ *                    The allocated buffer must be freed by the caller using #SOPC_KeyManager_Certificate_Free.
  * \param[out] pLenAllocated  A valid pointer for which pointed value will be set to the length of the allocated buffer.
  *
  * \note            Content of the output is unspecified when return value is not SOPC_STATUS_OK.
@@ -298,7 +298,7 @@ SOPC_ReturnStatus SOPC_KeyManager_Certificate_ToDER_Files(SOPC_CertificateList* 
  *   The computation of the thumbprint and its size depends on the current security policy.
  *   The thumbprint is usually a SHA digest of the DER representation of the certificate.
  *
- *   The size of the thumbprint is provided by ::SOPC_CryptoProvider_CertificateGetLength_Thumbprint .
+ *   The size of the thumbprint is provided by #SOPC_CryptoProvider_CertificateGetLength_Thumbprint .
  *
  * \param pProvider An initialized cryptographic context.
  * \param pCert     A valid pointer to the signed public key to thumbprint.
@@ -485,7 +485,7 @@ SOPC_ReturnStatus SOPC_KeyManager_Certificate_IsSelfSigned(const SOPC_Certificat
  * \param pCert           A valid pointer to the certificate list to copy.
  * \param[out] ppCertCopy A valid pointer pointing to NULL which will be set
  *                        to the newly allocated certificate list copy.
- *                        Caller is responsible to call ::SOPC_KeyManager_Certificate_Free if needed.
+ *                        Caller is responsible to call #SOPC_KeyManager_Certificate_Free if needed.
  *
  * \return           SOPC_STATUS_OK when successful.
  *
@@ -496,8 +496,8 @@ SOPC_ReturnStatus SOPC_KeyManager_Certificate_Copy(const SOPC_CertificateList* p
 /**
  * \brief Attach a DER certificate list to a serialized certificate array.
  *
- * \warning  The returned ::SOPC_SerializedCertificate array content shall not be modified and shall not be used
- *           after the certificate list \p pCerts is freed by ::SOPC_KeyManager_Certificate_Free.
+ * \warning  The returned #SOPC_SerializedCertificate array content shall not be modified and shall not be used
+ *           after the certificate list \p pCerts is freed by #SOPC_KeyManager_Certificate_Free.
  *           The array shall be deallocated by caller.
  *
  * \param pCerts                 The DER certificate list to attach
@@ -525,7 +525,7 @@ SOPC_ReturnStatus SOPC_KeyManager_CertificateList_AttachToSerializedArray(const 
  * \param lenDER     The length in bytes of the DER description of the certificate.
  * \param[out] ppCRL Creation: a valid pointer pointing to NULL which will be set to the newly created CRL.
  *                   Addition: a pointer to a pointer to a CRL list to which add the CRL.
- *                   In either cases, this object must be freed with a call to ::SOPC_KeyManager_CRL_Free .
+ *                   In either cases, this object must be freed with a call to #SOPC_KeyManager_CRL_Free .
  *
  * \note            Content of the CRL is unspecified when return value is not SOPC_STATUS_OK.
  *                  However, in case of a failed addition, the whole CRL list is freed,
@@ -548,7 +548,7 @@ SOPC_ReturnStatus SOPC_KeyManager_CRL_CreateOrAddFromDER(const uint8_t* bufferDE
  * \param szPath     The path to the DER/PEM file.
  * \param[out] ppCRL Creation: a valid pointer pointing to NULL which will be set to the newly created CRL.
  *                   Addition: a pointer to a pointer to a CRL list to which add the CRL.
- *                   In either cases, this object must be freed with a call to ::SOPC_KeyManager_CRL_Free .
+ *                   In either cases, this object must be freed with a call to #SOPC_KeyManager_CRL_Free .
  *
  * \note            Content of the certificate is unspecified when return value is not SOPC_STATUS_OK.
  *                  However, in case of a failed addition, the whole CRL list is freed,
@@ -575,7 +575,7 @@ SOPC_ReturnStatus SOPC_KeyManager_CRL_ToDER_Files(SOPC_CRLList* pCrls, const cha
  *
  * \param pCrl            A valid pointer to the CRL list to copy.
  * \param[out] ppCrlCopy  A valid pointer pointing to NULL which will be set to the newly allocated CRL list copy.
- *                        Caller is responsible to call ::SOPC_KeyManager_CRL_Free if needed.
+ *                        Caller is responsible to call #SOPC_KeyManager_CRL_Free if needed.
  *
  * \return          SOPC_STATUS_OK when successful.
  *
@@ -597,8 +597,8 @@ SOPC_ReturnStatus SOPC_KeyManager_CRL_GetListLength(const SOPC_CRLList* pCrl, si
 /**
  * \brief Attach a DER CRL list to a serialized CRL array.
  *
- * \warning  The returned ::SOPC_SerializedCRL array content shall not be modified and shall not be used
- *           after the CRL list \p pCRLs is freed by ::SOPC_KeyManager_CRL_Free.
+ * \warning  The returned #SOPC_SerializedCRL array content shall not be modified and shall not be used
+ *           after the CRL list \p pCRLs is freed by #SOPC_KeyManager_CRL_Free.
  *           The array shall be deallocated by caller.
  *
  * \param pCRLs                  The DER CRL list to attach
@@ -612,8 +612,8 @@ SOPC_ReturnStatus SOPC_KeyManager_CRLList_AttachToSerializedArray(const SOPC_CRL
                                                                   uint32_t* pLenArray);
 
 /**
- * \brief           Frees a Certificate created with ::SOPC_KeyManager_CRL_CreateOrAddFromFile or
- *                  ::SOPC_KeyManager_CRL_CreateOrAddFromDER .
+ * \brief           Frees a Certificate created with #SOPC_KeyManager_CRL_CreateOrAddFromFile or
+ *                  #SOPC_KeyManager_CRL_CreateOrAddFromDER .
  *
  * \param pCRL      The CRL to free.
  */
@@ -636,7 +636,7 @@ void SOPC_KeyManager_CRL_Free(SOPC_CRLList* pCRL);
  *                     Array is not modified by the function.
  * \param arrayLength  The length of \p pDnsArray.
  * \param[out] ppCSR   A handle to the created CSR. This object must be freed
- *                     with a call to ::SOPC_KeyManager_CSR_Free .
+ *                     with a call to #SOPC_KeyManager_CSR_Free .
  *
  * \note  The keyUsage is filled with digitalSignature, nonRepudiation, keyEncipherment and dataEncipherment.
  *        The extendedKeyUsage is filled with serverAuth if \p bIsServer is true, otherwise clientAuth.
@@ -658,7 +658,7 @@ SOPC_ReturnStatus SOPC_KeyManager_CSR_Create(const char* subjectName,
  *
  * \param pCSR     A valid pointer to the CSR.
  * \param pKey     A valid pointer to the asymmetric key. The key shall be private.
- *                 The key is attached to the CSR but not freed by ::SOPC_KeyManager_CSR_Free .
+ *                 The key is attached to the CSR but not freed by #SOPC_KeyManager_CSR_Free .
  * \param[out] ppDest   A valid pointer pointing to NULL which will be set to the newly created buffer storing the DER.
  *                      The allocated buffer must be freed by the caller.
  * \param[out] pLenAllocated  A valid pointer to the length allocated by this operation.
@@ -673,7 +673,7 @@ SOPC_ReturnStatus SOPC_KeyManager_CSR_ToDER(SOPC_CSR* pCSR,
                                             uint32_t* pLenAllocated);
 
 /**
- * \brief              Frees a CSR created with ::SOPC_KeyManager_CSR_Create
+ * \brief              Frees a CSR created with #SOPC_KeyManager_CSR_Create
  *
  * \param pCSR         The CSR to free.
  */

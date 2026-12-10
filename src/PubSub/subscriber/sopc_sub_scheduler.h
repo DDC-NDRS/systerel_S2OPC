@@ -59,7 +59,7 @@ typedef void SOPC_SubscriberDataSetMessageSNGap_Func(SOPC_Conf_PublisherId pubId
                                                      uint16_t prevSN,
                                                      uint16_t receivedSN);
 
-/* Only ::pStateChangedCb callback and ::pSubDisconnectedCb can be NULL */
+/* Only #pStateChangedCb callback and #pSubDisconnectedCb can be NULL */
 bool SOPC_SubScheduler_Start(SOPC_PubSubConfiguration* config,
                              SOPC_SubTargetVariableConfig* targetConfig,
                              SOPC_SubscriberStateChanged_Func* pStateChangedCb,

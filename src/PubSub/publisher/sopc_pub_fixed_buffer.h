@@ -43,7 +43,7 @@ SOPC_ReturnStatus SOPC_DataSet_LL_NetworkMessage_Create_Preencode_Buffer(SOPC_Da
                                                                          SOPC_PubSub_SecurityType* security);
 
 /**
- * @brief Free memory allocated by ::SOPC_DataSet_LL_NetworkMessage_Create_Preencode_Buffer.
+ * @brief Free memory allocated by #SOPC_DataSet_LL_NetworkMessage_Create_Preencode_Buffer.
  *
  * @param preencode Pointer to preencode buffer context to be freed
  */

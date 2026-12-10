@@ -33,7 +33,7 @@
 /**
  * Configuration options for Auditing. Any combination of following values is possible.
  *
- * \note For now, only security-related options are supported (see ::SOPC_Audit_SupportedSecuOptions).
+ * \note For now, only security-related options are supported (see #SOPC_Audit_SupportedSecuOptions).
  */
 typedef enum SOPC_Audit_OptionMask
 {
@@ -79,7 +79,7 @@ typedef struct SOPC_Audit_Configuration
  * \param[in] optAuditConfig  audit configuration. If set to NULL, no auditing is performed.
  * \note If S2OPC_HAS_AUDITING is not defined, only non-auditing applications are supported.
  *
- * \return initialization status. Return False if the requested option does not match ::SOPC_Audit_SupportedSecuOptions
+ * \return initialization status. Return False if the requested option does not match #SOPC_Audit_SupportedSecuOptions
  */
 bool SOPC_Audit_Initialize(const SOPC_Audit_Configuration* optAuditConfig);
 

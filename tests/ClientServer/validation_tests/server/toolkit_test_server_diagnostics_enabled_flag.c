@@ -791,7 +791,7 @@ static SOPC_ReturnStatus check_inhibited_started(void)
     return status;
 }
 
-/* Shall be called after ::check_enabled_flag_started (cumulated counters equal to 2):
+/* Shall be called after #check_enabled_flag_started (cumulated counters equal to 2):
  * checks counters are reset on server stop and EnabledFlag state is kept on server restart */
 static SOPC_ReturnStatus check_reset_on_restart(SOPC_SecureConnection_Config* secureConnConfig)
 {
@@ -832,7 +832,7 @@ static SOPC_ReturnStatus check_reset_on_restart(SOPC_SecureConnection_Config* se
     return status;
 }
 
-// Server stop function used by ::check_restart_with_active_subscription, returns once server is stopped
+// Server stop function used by #check_restart_with_active_subscription, returns once server is stopped
 typedef SOPC_ReturnStatus StopServer_Fct(void);
 
 /* Closes all the server endpoints with the toolkit API (no stop request through the server wrapper API) as a listener

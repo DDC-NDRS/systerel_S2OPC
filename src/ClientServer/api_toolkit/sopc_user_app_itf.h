@@ -110,9 +110,9 @@ typedef struct SOPC_SecurityPolicy
     OpcUa_UserTokenPolicy
         userTokenPolicies[SOPC_MAX_SECU_POLICIES_CFG]; /**< The array of user security policies supported,
                                                         * it is possible to use the predefined policies provided:
-                                                        * ::SOPC_UserTokenPolicy_Anonymous,
-                                                        * ::SOPC_UserTokenPolicy_UserName_DefaultSecurityPolicy or
-                                                        * ::SOPC_UserTokenPolicy_UserName_NoneSecurityPolicy supported
+                                                        * #SOPC_UserTokenPolicy_Anonymous,
+                                                        * #SOPC_UserTokenPolicy_UserName_DefaultSecurityPolicy or
+                                                        * #SOPC_UserTokenPolicy_UserName_NoneSecurityPolicy supported
                                                         */
 } SOPC_SecurityPolicy;
 
@@ -232,12 +232,12 @@ typedef struct SOPC_SecureConnection_Config
 
     SOPC_Session_Config sessionConfig; /**< Session activation data */
 
-    uint16_t secureConnectionIdx;      /**< Index into ::SOPC_Client_Config secureConnections array */
+    uint16_t secureConnectionIdx;      /**< Index into #SOPC_Client_Config secureConnections array */
     uint32_t reverseEndpointConfigIdx; /**< (Optional) Index of the Reverse Endpoint configuration to listen for server
-                                          connection returned by ::SOPC_ToolkitClient_AddReverseEndpointConfig(). If not
+                                          connection returned by #SOPC_ToolkitClient_AddReverseEndpointConfig(). If not
                                           applicable it shall be 0. */
     uint32_t secureChannelConfigIdx; /**< Index of the Secure Channel configuration for endpoint connection returned by
-                                        ::SOPC_ToolkitClient_AddSecureChannelConfig(). It shall not be 0. */
+                                        #SOPC_ToolkitClient_AddSecureChannelConfig(). It shall not be 0. */
     bool finalized; /** < Set when the configuration of the secure connection is frozen and configuration from paths
                           has been done. */
 } SOPC_SecureConnection_Config;
@@ -314,7 +314,7 @@ struct SOPC_Client_Config
  * \param[out] outNodeClass             The NodeClass of the known node when it will be available.
  *                                      It shall always be the same for the same NodeId.
  * \param[out] outUnavailabilityStatus  The appropriate Bad StatusCode to return in the Publish response.
- *                                      ::OpcUa_BadDataUnavailable or ::OpcUa_BadWouldBlock are recommended.
+ *                                      #OpcUa_BadDataUnavailable or #OpcUa_BadWouldBlock are recommended.
  *
  * \return                              true when CreateMonitoredItem for this \p nodeId shall succeed, false otherwise.
  */
@@ -331,7 +331,7 @@ typedef bool SOPC_CreateMI_NodeAvailFunc(const SOPC_NodeId* nodeId,
  *          The application using it is fully responsible of the modification and its consequences,
  *          it shall be used with particular care and as a last resort.
  *
- * \param type         The ::SOPC_EncodeableType of the provided \p request
+ * \param type         The #SOPC_EncodeableType of the provided \p request
  * \param[out] request The service request received from a client by the server
  *                     and for which content might be overwritten.
  *                     All service requests on a session sent by a client are provided.
@@ -383,7 +383,7 @@ struct SOPC_Server_Config
     /* To be instantiated by applicative code: */
     SOPC_KeyCertPair* serverKeyCertPair;        /**< Server key and certificate to be instantiated from path or bytes */
     SOPC_PKIProvider* pki;                      /**< PKI provider to be instantiated. Possible use of
-                                                   ::SOPC_PKIProvider_CreateFromStore or ::SOPC_PKIProvider_CreateFromList. */
+                                                   #SOPC_PKIProvider_CreateFromStore or #SOPC_PKIProvider_CreateFromList. */
     SOPC_MethodCallManager* mcm;                /**< Method Call service configuration.
                                                      Can be instantiated with SOPC_MethodCallManager_Create()
                                                      or specific code by applicative code.
@@ -392,12 +392,12 @@ struct SOPC_Server_Config
                                                      when NodeId is not already part of server AddressSpace.
                                                      The callback indicates if it should be considered known by server
                                                      (and might exist later).
-                                                     See ::SOPC_CreateMI_NodeAvailFunc for details. */
+                                                     See #SOPC_CreateMI_NodeAvailFunc for details. */
 
     SOPC_OverwriteSessionRequestFunc*
         overwriteRequestFunc; /**< If defined, the callback is called by the server
                                        to overwrite the service request on session received from client.
-                                       See ::SOPC_OverwriteSessionRequestFunc for details. */
+                                       See #SOPC_OverwriteSessionRequestFunc for details. */
 
     SOPC_UserAuthentication_Manager*
         authenticationManager; /**< The user authentication manager: user authentication on session activation */
@@ -465,7 +465,7 @@ typedef enum _SOPC_App_Com_Event
                                          */
     SE_CLOSED_CHANNEL,                  /**< Client side only:<br/>
                                          *   Notifies the channel connection is closed after requesting a connection close with
-                                         *   ::APP_TO_SE_CLOSE_CONNECTION. <br/>
+                                         *   #APP_TO_SE_CLOSE_CONNECTION. <br/>
                                          *   id = secure channel config index<br/>
                                          *   params = (bool) true if connection was a client connection and is closed,
                                          *                   false if it was not a known client connection
@@ -562,7 +562,7 @@ typedef struct
 
 /**
  * \brief Initializes the content of the SOPC_S2OPC_Config.
- *        Calls both ::SOPC_ServerConfig_Initialize and ::SOPC_ClientConfig_Initialize
+ *        Calls both #SOPC_ServerConfig_Initialize and #SOPC_ClientConfig_Initialize
  *
  * \param config  The s2opc client/server configuration to initialize
  */
@@ -570,7 +570,7 @@ void SOPC_S2OPC_Config_Initialize(SOPC_S2OPC_Config* config);
 
 /**
  * \brief Clears the content of the SOPC_S2OPC_Config
- *        Calls both ::SOPC_ServerConfig_Clear and ::SOPC_ClientConfig_Clear
+ *        Calls both #SOPC_ServerConfig_Clear and #SOPC_ClientConfig_Clear
  *
  * \param config  The s2opc client/server configuration to clear
  */

@@ -107,7 +107,7 @@ void SOPC_TestBusy_Stats_OnResponse(SOPC_TestBusy_Stats* stats, bool isBusy)
     else
     {
         stats->nbOk++;
-        /* tFirstOk is set only by ::SOPC_TestBusy_WaitUntilNotBusy (sustained recovery). */
+        /* tFirstOk is set only by #SOPC_TestBusy_WaitUntilNotBusy (sustained recovery). */
     }
 }
 

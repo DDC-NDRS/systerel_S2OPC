@@ -22,13 +22,13 @@
  *
  * \brief Validation test: external (client) service requests are refused with OpcUa_BadServerTooBusy when the
  *        number of requests pending in the Services queue of the server reaches
- *        ::SOPC_SERVICES_QUEUE_BUSY_HIGH_EXTERNAL.
+ *        #SOPC_SERVICES_QUEUE_BUSY_HIGH_EXTERNAL.
  *
  * The server is a separate process (toolkit_test_server_busy_external, started by with-opc-server.py): a client
  * of the same process would send its requests through the same Services thread than the server one, the number of
  * pending received requests would then depend on the relative speed of their sending and of their treatment.
  *
- * Hysteresis (deterministic): for each batch (see ::SOPC_TEST_BUSY_EXT_NB_BATCHES), the server blocks its Services
+ * Hysteresis (deterministic): for each batch (see #SOPC_TEST_BUSY_EXT_NB_BATCHES), the server blocks its Services
  * thread, the client sends the batch, the server releases its Services thread once the batch is pending in its Services
  * queue. A batch of HIGH requests is never refused, a batch of N > HIGH requests has its N - LOW - 1 first requests
  * refused and its LOW + 1 last requests accepted. A last synchronous request checks the server is no longer busy.

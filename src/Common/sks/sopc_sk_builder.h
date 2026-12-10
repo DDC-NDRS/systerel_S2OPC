@@ -60,7 +60,7 @@ struct SOPC_SKBuilder
  *
  * \warning This builder only appends keys and never limits the number of keys stored.
  *          Thus it shall be used as inner builder of a builder that manages the maximum number of keys as
- *          ::SOPC_SKBuilder_Truncate_Create.
+ *          #SOPC_SKBuilder_Truncate_Create.
  *
  *
  * \return a SOPC_SKBuilder object or NULL if not enough memory
@@ -84,7 +84,7 @@ SOPC_SKBuilder* SOPC_SKBuilder_Truncate_Create(SOPC_SKBuilder* skb, uint32_t siz
  */
 SOPC_SKBuilder* SOPC_SKBuilder_Setter_Create(void);
 
-/** \brief The type for the callback that shall be provided to create a builder ::SOPC_SKBuilder_Callback_Create */
+/** \brief The type for the callback that shall be provided to create a builder #SOPC_SKBuilder_Callback_Create */
 typedef void (*SOPC_SKBuilder_Callback_Func)(SOPC_SKBuilder* skb, SOPC_SKManager* skm, uintptr_t userParam);
 
 /**

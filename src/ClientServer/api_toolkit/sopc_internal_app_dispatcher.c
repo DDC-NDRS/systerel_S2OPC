@@ -77,7 +77,7 @@ static void onComEvent(SOPC_EventHandler* handler, int32_t event, uint32_t id, u
         break;
     case SE_CLOSED_CHANNEL:
         // Dereference the context which is encapsulated in an allocated uintptr_t and keep it for callback call,
-        // free the pointer allocated for encapsulation. See ::SOPC_ToolkitClient_AsyncCloseChannel for allocation.
+        // free the pointer allocated for encapsulation. See #SOPC_ToolkitClient_AsyncCloseChannel for allocation.
         tmpCloseChannelCtxEncapsulationPtr = (uintptr_t*) auxParam;
         // set actual context for callback call
         auxParam = *tmpCloseChannelCtxEncapsulationPtr;
@@ -211,7 +211,7 @@ static void onAddressSpaceNotification(SOPC_EventHandler* handler,
     SOPC_CallContext_FreeCopy(cc);
 }
 
-// Frees the parameters of a communication event never treated (see ::SOPC_EventHandler_FreeEventFct)
+// Frees the parameters of a communication event never treated (see #SOPC_EventHandler_FreeEventFct)
 static void freeComEvent(int32_t event, uint32_t id, uintptr_t params, uintptr_t auxParam)
 {
     SOPC_UNUSED_ARG(id);
@@ -242,7 +242,7 @@ static void freeComEvent(int32_t event, uint32_t id, uintptr_t params, uintptr_t
     }
 }
 
-// Frees the parameters of an address space notification never treated (see ::SOPC_EventHandler_FreeEventFct)
+// Frees the parameters of an address space notification never treated (see #SOPC_EventHandler_FreeEventFct)
 static void freeAddressSpaceNotification(int32_t event, uint32_t id, uintptr_t params, uintptr_t auxParam)
 {
     SOPC_UNUSED_ARG(id);

@@ -160,7 +160,7 @@ bool SOPC_Is_UInt16_Sequence_Number_Newer(uint16_t received, uint16_t processed)
  *                 No security possible for JSON encoding.
  * \param buffer   pointer to a newly allocated buffer containing the JSON string
  *
- * \return ::SOPC_NetworkMessage_Error_Code_None if buffer is successfully encoded. Appropriate error code otherwise
+ * \return #SOPC_NetworkMessage_Error_Code_None if buffer is successfully encoded. Appropriate error code otherwise
  */
 SOPC_NetworkMessage_Error_Code SOPC_JSON_NetworkMessage_Encode(SOPC_Dataset_LL_NetworkMessage* message,
                                                                SOPC_PubSub_SecurityType* security,
@@ -173,7 +173,7 @@ SOPC_NetworkMessage_Error_Code SOPC_JSON_NetworkMessage_Encode(SOPC_Dataset_LL_N
  * @param security is the data use to set security flags. Can be NULL if security is not used
  * @param[out] buffer_header pointer to a newly allocated buffer with header flags encoded.
  * @param[out] buffer_payload pointer to a newly allocated buffer with payload data encoded.
- * @return ::SOPC_NetworkMessage_Error_Code_None if header and payload buffer are successfully encoded. Appropriate
+ * @return #SOPC_NetworkMessage_Error_Code_None if header and payload buffer are successfully encoded. Appropriate
  * error code otherwise
  */
 SOPC_NetworkMessage_Error_Code SOPC_UADP_NetworkMessage_Encode_Buffers(SOPC_Dataset_LL_NetworkMessage* nm,
@@ -212,7 +212,7 @@ void SOPC_UADP_NetworkMessage_Delete_PreencodedBuffer(SOPC_Dataset_LL_NetworkMes
 
 /**
  * \brief A callback for ReaderGroup identification. When a network message is received, this
- *      callback is expected to return a matching ::SOPC_ReaderGroup. It is used to check if the remaining
+ *      callback is expected to return a matching #SOPC_ReaderGroup. It is used to check if the remaining
  *      parts of the message has to be decoded or not.
  *
  * \param connection is the Network connection
@@ -221,7 +221,7 @@ void SOPC_UADP_NetworkMessage_Delete_PreencodedBuffer(SOPC_Dataset_LL_NetworkMes
  * \param groupVersion Group Version received
  * \param groupId Group Id received
  *
- * \return A ::SOPC_ReaderGroup matching the received message or NULL if no configured connection matches.
+ * \return A #SOPC_ReaderGroup matching the received message or NULL if no configured connection matches.
  */
 typedef const SOPC_ReaderGroup* SOPC_UADP_NetworkMessage_GetReaderGroup(const SOPC_PubSubConnection* connection,
                                                                         const SOPC_UADP_Configuration* uadp_conf,
@@ -231,14 +231,14 @@ typedef const SOPC_ReaderGroup* SOPC_UADP_NetworkMessage_GetReaderGroup(const SO
 
 /**
  * \brief A callback for DataSetReader identification. When a DataSet content is received, this
- *      callback is expected to return a matching ::SOPC_DataSetReader. It is used to check if the content of
+ *      callback is expected to return a matching #SOPC_DataSetReader. It is used to check if the content of
  *      the dataset has to be decoded or not, and to route decoding to the correct reader.
  *
  * \param group is the Reader Group on which the DataSet is received
  * \param uadp_conf Configuration of the received message
  * \param dataSetWriterId DataSetWriter Id received
  *
- * \return A ::SOPC_DataSetReader matching the received DataSet or \c NULL if no matching Reader is configured for the
+ * \return A #SOPC_DataSetReader matching the received DataSet or \c NULL if no matching Reader is configured for the
  * given group.
  */
 typedef const SOPC_DataSetReader* SOPC_UADP_NetworkMessage_GetReader(const SOPC_ReaderGroup* group,
@@ -255,10 +255,10 @@ typedef const SOPC_DataSetReader* SOPC_UADP_NetworkMessage_GetReader(const SOPC_
  * \param reader The matching reader.
  * \param targetVariable Object containing the data provided to user
  *
- * \return - ::SOPC_STATUS_OK if all variables were written
- *         - ::SOPC_STATUS_ENCODING_ERROR if the received DataSetMessage does not match expected \a reader
+ * \return - #SOPC_STATUS_OK if all variables were written
+ *         - #SOPC_STATUS_ENCODING_ERROR if the received DataSetMessage does not match expected \a reader
  * configuration.
- *         - ::SOPC_STATUS_ENCODING_ERROR if the user-level ::SOPC_SubTargetVariable_SetVariables fails.
+ *         - #SOPC_STATUS_ENCODING_ERROR if the user-level #SOPC_SubTargetVariable_SetVariables fails.
  */
 typedef SOPC_ReturnStatus SOPC_UADP_NetworkMessage_SetDsm(SOPC_Dataset_LL_DataSetMessage* dsm,
                                                           SOPC_SubTargetVariableConfig* targetConfig,
@@ -266,14 +266,14 @@ typedef SOPC_ReturnStatus SOPC_UADP_NetworkMessage_SetDsm(SOPC_Dataset_LL_DataSe
                                                           SOPC_TargetVariableCtx* targetVariable);
 
 /**
- * @brief A callback to retrieve a ::SOPC_TargetVariableCtx provided to user. The ::SOPC_TargetVariableCtx
- *      provided to the user cannot be modified. Ideally a ::SOPC_TargetVariableCtx has been created per
+ * @brief A callback to retrieve a #SOPC_TargetVariableCtx provided to user. The #SOPC_TargetVariableCtx
+ *      provided to the user cannot be modified. Ideally a #SOPC_TargetVariableCtx has been created per
  * dataSetMessage and can be identify by the tuple PublisherId, WriterId
  *
  * @param pubId Publisher Id of the networkMessage received
  * @param groupId WriterGroup Id of the received message
  * @param writerId  DataSetWriter Id of the received message
- * @return An initialized and fill ::SOPC_TargetVariableCtx object associated to this dataSetMessage. NULL in case of
+ * @return An initialized and fill #SOPC_TargetVariableCtx object associated to this dataSetMessage. NULL in case of
  * error
  */
 typedef SOPC_TargetVariableCtx* SOPC_UADP_GetTargetVariable_Func(const SOPC_Conf_PublisherId* pubId,
@@ -306,7 +306,7 @@ typedef struct
  * \param connection The related connection
  * \param uadp_nm a pointer to a new network message (must be freed by caller) if decoding succeeded
  *
- * \return  ::SOPC_NetworkMessage_Error_Code_None if buffer is successfully decoded  and led to at least 1 variable
+ * \return  #SOPC_NetworkMessage_Error_Code_None if buffer is successfully decoded  and led to at least 1 variable
  update.
  *          Appropriate error code otherwise.
  *          Note that this can simply caused by the fact that the received message does not

@@ -22,15 +22,15 @@
  *
  *  \brief EncodeableType and services on encodeable object
  *
- *  An ::SOPC_EncodeableType is the description uniquely identified OPC UA type which is composed of an ordered list
- * of type fields which can be either ::SOPC_EncodeableType or OPC UA built-in types (see sopc_builtintypes.h).
+ *  An #SOPC_EncodeableType is the description uniquely identified OPC UA type which is composed of an ordered list
+ * of type fields which can be either #SOPC_EncodeableType or OPC UA built-in types (see sopc_builtintypes.h).
  *
- * An instance of an ::SOPC_EncodeableType type is a C structure which contains as first field a pointer to its
- * ::SOPC_EncodeableType and then the fields of expected types described by its ::SOPC_EncodeableType
- * (see sopc_types.h, e.g. ::OpcUa_ReadRequest is the C structure instance of encodeable type
- * ::OpcUa_ReadRequest_EncodeableType).
+ * An instance of an #SOPC_EncodeableType type is a C structure which contains as first field a pointer to its
+ * #SOPC_EncodeableType and then the fields of expected types described by its #SOPC_EncodeableType
+ * (see sopc_types.h, e.g. #OpcUa_ReadRequest is the C structure instance of encodeable type
+ * #OpcUa_ReadRequest_EncodeableType).
  *
- * An encodeable object is either an instance of an OPC UA built-in type or an instance of an ::SOPC_EncodeableType.
+ * An encodeable object is either an instance of an OPC UA built-in type or an instance of an #SOPC_EncodeableType.
  * Each encodeable object has several services functions:
  * - Initialize the encodeable object (C structure or simple C type)
  * - Encode the encodeable object into a byte buffer
@@ -38,7 +38,7 @@
  * - Clear the encodeable object
  *
  * Encodeable object types are defined in sopc_builtintypes.h for built-in types and  sopc_types.h for
- * internally defined ::SOPC_EncodeableType types.
+ * internally defined #SOPC_EncodeableType types.
  */
 
 #ifndef SOPC_ENCODEABLETYPE_H_
@@ -64,12 +64,12 @@ typedef void(SOPC_EncodeableObject_PfnClear)(void* value);
  *  \brief Encoding function generic signature for an encodeable object
  *  *
  *  \param value             The encodeable object instance to encode into \p buffer.
- *                           it might be either of encodeable type object with ::SOPC_EncodeableType* as first field
+ *                           it might be either of encodeable type object with #SOPC_EncodeableType* as first field
  *                           or a built-in type object.
  *  \param buffer            The buffer in which the encodeable object will be encoded
  *  \param nestedStructLevel The number of structure levels encoded until then
  *
- *  \return                  ::SOPC_STATUS_OK in case of success, the appropriate error status otherwise.
+ *  \return                  #SOPC_STATUS_OK in case of success, the appropriate error status otherwise.
  */
 typedef SOPC_ReturnStatus(SOPC_EncodeableObject_PfnEncode)(const void* value,
                                                            SOPC_Buffer* buffer,
@@ -79,12 +79,12 @@ typedef SOPC_ReturnStatus(SOPC_EncodeableObject_PfnEncode)(const void* value,
  *  \brief Decoding function generic signature for an encodeable object
  *
  *  \param value             The encodeable object instance in which \p buffer will be decoded,
- *                           it might be either of encodeable type object with ::SOPC_EncodeableType* as first field
+ *                           it might be either of encodeable type object with #SOPC_EncodeableType* as first field
  *                           or a built-in type object.
  *  \param buffer            The buffer to decode to fill the encodeable object content
  *  \param nestedStructLevel The number of structure levels decoded until then
  *
- *  \return                  ::SOPC_STATUS_OK in case of success, the appropriate error status otherwise.
+ *  \return                  #SOPC_STATUS_OK in case of success, the appropriate error status otherwise.
  */
 typedef SOPC_ReturnStatus(SOPC_EncodeableObject_PfnDecode)(void* value,
                                                            SOPC_Buffer* buffer,
@@ -94,12 +94,12 @@ typedef SOPC_ReturnStatus(SOPC_EncodeableObject_PfnDecode)(void* value,
  *  \brief Copy function generic signature for an encodeable object
  *
  *  \param dest  The encodeable object instance in which copy will be done
- *               It shall be either an encodeable type object with ::SOPC_EncodeableType* as first field
+ *               It shall be either an encodeable type object with #SOPC_EncodeableType* as first field
  *               or a built-in type object.
  *  \param src   The encodeable object instance copied into \p dest.
- *               It shall be either an encodeable type object with ::SOPC_EncodeableType* as first field
+ *               It shall be either an encodeable type object with #SOPC_EncodeableType* as first field
  *               or a built-in type object.
- *  \return      ::SOPC_STATUS_OK in case of success, the appropriate error status otherwise.
+ *  \return      #SOPC_STATUS_OK in case of success, the appropriate error status otherwise.
  */
 typedef SOPC_ReturnStatus(SOPC_EncodeableObject_PfnCopy)(void* dest, const void* src);
 
@@ -107,17 +107,17 @@ typedef SOPC_ReturnStatus(SOPC_EncodeableObject_PfnCopy)(void* dest, const void*
  *  \brief Compare function generic signature for an encodeable object
  *
  *  \param left      The left operand encodeable object instance to be compared.
- *                   It shall be either an encodeable type object with ::SOPC_EncodeableType* as first field
+ *                   It shall be either an encodeable type object with #SOPC_EncodeableType* as first field
  *                   or a built-in type object.
  *  \param right     The right operand encodeable object instance to be compared.
- *                   It shall be either an encodeable type object with ::SOPC_EncodeableType* as first field
+ *                   It shall be either an encodeable type object with #SOPC_EncodeableType* as first field
  *                   or a built-in type object.
  * \param[out] comp  Pointer to an integer that will store the comparison result when returned status is
  *                   SOPC_STATUS_OK. In this latter case:
  *                   - \p comp &lt; 0 if \p left  &lt;  \p right,
  *                   - \p comp &gt; 0 if \p left &gt; \p right and
  *                   - \p comp == 0 if \p left == \p right.
- *  \return          ::SOPC_STATUS_OK in case of success, the appropriate error status otherwise.
+ *  \return          #SOPC_STATUS_OK in case of success, the appropriate error status otherwise.
  */
 typedef SOPC_ReturnStatus(SOPC_EncodeableObject_PfnComp)(const void* left, const void* right, int32_t* comp);
 
@@ -145,12 +145,12 @@ typedef SOPC_ReturnStatus(SOPC_EncodeableObject_PfnComp)(const void* left, const
  * In order to could be resolved, the namespace shall have been recorded by
  * the
  * in the
- * It shall be a valid value of ::SOPC_TypeInternalIndex enum type.
+ * It shall be a valid value of #SOPC_TypeInternalIndex enum type.
  * Note: fields can only be of internal defined types for user-defined types.
  *
  * The \c typeIndex field indicates the index of type in internal types array
  * (namespaceTypesArray of encodeable type containing the field descriptor)
- * It shall be a valid value of ::SOPC_TypeInternalIndex enum type.
+ * It shall be a valid value of #SOPC_TypeInternalIndex enum type.
  * Note: fields can only be of internal defined types for user-defined types.
  *
  * Finally, the \c offset field gives the offset in bytes of the field in the
@@ -206,7 +206,7 @@ typedef const struct SOPC_EncodeableType_Struct
  *              will successfully identify the registered encodeable type
  *
  * \note        All registered encoders must be freed by
- *              ::SOPC_EncodeableType_RemoveUserType or ::SOPC_EncodeableType_RemoveAllUserTypes
+ *              #SOPC_EncodeableType_RemoveUserType or #SOPC_EncodeableType_RemoveAllUserTypes
  *
  *  \param encoder        The encoder definition to register
  *  \return               A status code indicating the result of operation
@@ -224,7 +224,7 @@ SOPC_ReturnStatus SOPC_EncodeableType_RemoveUserType(SOPC_EncodeableType* encode
 
 /**
  * \brief       Removes all user-defined encodeable types previously added by
- *              ::SOPC_EncodeableType_AddUserType or ::SOPC_EncodeableType_RegisterTypesArray
+ *              #SOPC_EncodeableType_AddUserType or #SOPC_EncodeableType_RegisterTypesArray
  */
 void SOPC_EncodeableType_RemoveAllUserTypes(void);
 
@@ -243,7 +243,7 @@ SOPC_EncodeableType* SOPC_EncodeableType_GetUserType(uint16_t nsIndex, uint32_t 
  *              will successfully identify the registered encodeable types.
  *
  * \note        All registered encodeable types arrays must be cleared by
- *              using ::SOPC_EncodeableType_UnRegisterTypesArray or ::SOPC_EncodeableType_RemoveAllUserTypes
+ *              using #SOPC_EncodeableType_UnRegisterTypesArray or #SOPC_EncodeableType_RemoveAllUserTypes
  *
  * \warning     All encodeable types in the array shall have the same namesapce index,
  *              otherwise an assertion is triggered.
@@ -299,7 +299,7 @@ SOPC_EncodeableType_StructureType SOPC_EncodeableType_GetStructureType(SOPC_Enco
  * \param pValue An object instance of the appropriate encodeable type.
  *               It shall at least have allocation size described in the encodeable type
  *               and is expected to be the C structure corresponding to an instance of the encodeable type
- *               (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *               (The first field of the structure shall be a #SOPC_EncodeableType*
  *                which value will be set to \p type.
  *                The following fields shall have types described by \p type)
  */
@@ -312,7 +312,7 @@ void SOPC_EncodeableObject_Initialize(SOPC_EncodeableType* type, void* pValue);
  * \param pValue An object instance of the appropriate encodeable type.
  *               It shall at least have allocation size described in the encodeable type
  *               and is expected to be the C structure corresponding to an instance of the encodeable type
- *               (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *               (The first field of the structure shall be a #SOPC_EncodeableType*
  *                which value shall be \p type.
  *                The following fields shall have types described by \p type)
  */
@@ -343,7 +343,7 @@ SOPC_ReturnStatus SOPC_EncodeableObject_Delete(SOPC_EncodeableType* encTyp, void
  * \param pValue             The object instance of the appropriate encodeable type to encode.
  *                           It shall at least have allocation size described in the encodeable type
  *                           and shall be the C structure corresponding to an instance of the encodeable type
- *                           (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *                           (The first field of the structure shall be a #SOPC_EncodeableType*
  *                            which value shall be \p type. The following fields shall have types described by \p type)
  *
  * \param buf               The buffer in which the encodeable object will be encoded
@@ -364,7 +364,7 @@ SOPC_ReturnStatus SOPC_EncodeableObject_Encode(SOPC_EncodeableType* type,
  * \param pValue             An initialized object instance of the appropriate encodeable type to decode.
  *                           It shall at least have allocation size described in the encodeable type
  *                           and shall be the C structure corresponding to an instance of the encodeable type
- *                           (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *                           (The first field of the structure shall be a #SOPC_EncodeableType*
  *                            which value shall be \p type. The following fields shall have types described by \p type)
  *
  * \param buf               The buffer to decode to fill the encodeable object content
@@ -384,14 +384,14 @@ SOPC_ReturnStatus SOPC_EncodeableObject_Decode(SOPC_EncodeableType* type,
  * \param type       The encodeableType of \p destValue and \p srcValue.
  * \param destValue  The destination encodeable object instance of the given encodeable type
  *                   in which the content copy will be done.
- *                   It shall have been initialized ::SOPC_EncodeableObject_Initialize and
- *                   cleared ::SOPC_EncodeableObject_Clear if necessary with \p type as encodeable type.
+ *                   It shall have been initialized #SOPC_EncodeableObject_Initialize and
+ *                   cleared #SOPC_EncodeableObject_Clear if necessary with \p type as encodeable type.
  *
  * \param srcValue   The source encodeable object instance of the given encodeable type
  *                   from which the content copy will be done.
  *                   It shall at least have allocation size described in the encodeable type
  *                   and shall be the C structure corresponding to an instance of the encodeable type
- *                   (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *                   (The first field of the structure shall be a #SOPC_EncodeableType*
  *                    which value shall be \p type. The following fields shall have types described by \p type)
  *
  * \return           SOPC_STATUS_OK in case of success, reason of failure otherwise.
@@ -415,12 +415,12 @@ SOPC_ReturnStatus SOPC_EncodeableObject_Move(void* destObj, void* srcObj);
  * \param leftValue    The left encodeable object of the given encodeable type operand to compare.
  *                     It shall at least have allocation size described in the encodeable type
  *                     and shall be the C structure corresponding to an instance of the encodeable type
- *                     (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *                     (The first field of the structure shall be a #SOPC_EncodeableType*
  *                     which value shall be \p type. The following fields shall have types described by \p type)
  * \param rightValue   The right encodeable object of the given encodeable type operand to compare.
  *                     It shall at least have allocation size described in the encodeable type
  *                     and shall be the C structure corresponding to an instance of the encodeable type
- *                     (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *                     (The first field of the structure shall be a #SOPC_EncodeableType*
  *                     which value shall be \p type. The following fields shall have types described by \p type)
  * \param[out] comp    Pointer to an integer that will store the comparison result when returned status is
  *                     SOPC_STATUS_OK. In this latter case:

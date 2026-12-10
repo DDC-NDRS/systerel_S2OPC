@@ -42,7 +42,7 @@ S2OPC_NS0_STRUCT_EXTENSIONS = {
             'ctype': 'uint8_t',
             'bsd_type_name': 'opc:Byte',
             'is_to_encode': False,
-            'comment': ':: SOPC_ByPassWritePermissionMask unencoded mask to bypass write restrictions when using overwrite request callback ::SOPC_OverwriteSessionRequest_Fct',
+            'comment': '#SOPC_ByPassWritePermissionMask unencoded mask to bypass write restrictions when using overwrite request callback #SOPC_OverwriteSessionRequest_Fct',
         },
     ],
 }
@@ -698,7 +698,7 @@ class BinarySchema:
 
         if optionSet:
             # If the type is not an enum, keep the built it type
-            return '/* ::OpcUa_' + name + ' */ ' + self.enums[name]
+            return '/* #OpcUa_' + name + ' */ ' + self.enums[name]
         else:
             return 'OpcUa_' + name
 
@@ -1058,7 +1058,7 @@ H_ENUM_FILE_END = """
 H_ENUM_FILE_S2OPC_EXTENSIONS = """
 /*============================================================================
  * The S2OPC custom defined SOPC_ByPassWritePermissionMask enumeration
- * to bypass write restrictions when using overwrite request callback ::SOPC_OverwriteSessionRequest_Fct.
+ * to bypass write restrictions when using overwrite request callback #SOPC_OverwriteSessionRequest_Fct.
  * Note: this enumeration is not part of the OPC UA standard and is never encoded.
  *===========================================================================*/
 typedef enum _SOPC_ByPassWritePermissionMask

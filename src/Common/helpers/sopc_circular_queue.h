@@ -78,7 +78,7 @@ typedef struct SOPC_CircularQueue
 /**
  * \brief Iterator over queue elements from head (oldest) to tail (newest).
  *
- * Obtained via ::SOPC_CircularQueue_GetIterator. Do not modify the queue
+ * Obtained via #SOPC_CircularQueue_GetIterator. Do not modify the queue
  * (Append / Prepend / Pop / Remove / Clear / Delete / SetCapacity) while an
  * iterator is in use, except that values may be read.
  */
@@ -185,9 +185,9 @@ void SOPC_CircularQueue_Apply(SOPC_CircularQueue* queue, void (*pFn)(uintptr_t v
 SOPC_CircularQueueIterator SOPC_CircularQueue_GetIterator(SOPC_CircularQueue* queue);
 
 /**
- * \brief Return true if ::SOPC_CircularQueue_Next would return a non-zero value.
+ * \brief Return true if #SOPC_CircularQueue_Next would return a non-zero value.
  *
- * \param it  Iterator from ::SOPC_CircularQueue_GetIterator.
+ * \param it  Iterator from #SOPC_CircularQueue_GetIterator.
  * \return    true if a next element is available, false otherwise.
  */
 static SOPC_STRONG_INLINE bool SOPC_CircularQueue_HasNext(const SOPC_CircularQueueIterator* it)
@@ -202,9 +202,9 @@ static SOPC_STRONG_INLINE bool SOPC_CircularQueue_HasNext(const SOPC_CircularQue
 /**
  * \brief Return the next value, its logical index from head, and advance the iterator.
  *
- * The index is valid for ::SOPC_CircularQueue_RemoveAt until the queue is modified.
+ * The index is valid for #SOPC_CircularQueue_RemoveAt until the queue is modified.
  *
- * \param it           Iterator from ::SOPC_CircularQueue_GetIterator.
+ * \param it           Iterator from #SOPC_CircularQueue_GetIterator.
  * \param[out] pIndex  If non-NULL, set to the logical index (0 = head) of the returned value.
  * \return             Next value, or 0 if exhausted / invalid (\p pIndex unchanged then).
  */
@@ -227,7 +227,7 @@ static SOPC_STRONG_INLINE uintptr_t SOPC_CircularQueue_NextWithIndex(SOPC_Circul
 /**
  * \brief Return the next value and advance the iterator toward the tail.
  *
- * \param it  Iterator from ::SOPC_CircularQueue_GetIterator.
+ * \param it  Iterator from #SOPC_CircularQueue_GetIterator.
  * \return    Next value, or 0 if exhausted / invalid.
  */
 static SOPC_STRONG_INLINE uintptr_t SOPC_CircularQueue_Next(SOPC_CircularQueueIterator* it)
@@ -243,7 +243,7 @@ static SOPC_STRONG_INLINE uintptr_t SOPC_CircularQueue_Next(SOPC_CircularQueueIt
  * O(n) in queue length.
  *
  * \param queue   The queue.
- * \param index  Logical offset from head; must be < ::SOPC_CircularQueue_GetLength.
+ * \param index  Logical offset from head; must be < #SOPC_CircularQueue_GetLength.
  * \return       Removed value, or 0 if \p queue is NULL or \p index is out of range.
  */
 uintptr_t SOPC_CircularQueue_RemoveAt(SOPC_CircularQueue* queue, uint32_t index);

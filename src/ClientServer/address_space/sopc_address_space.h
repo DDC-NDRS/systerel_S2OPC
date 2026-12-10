@@ -26,8 +26,8 @@
 
 /**
  * \brief AddressSpace module provides an abstract representation of the address space.
- *        This is the representation provided by AddressSpace loaders ::SOPC_Embedded_AddressSpace_Load or
- *        ::SOPC_UANodeSet_Parse or might be used to build an AddressSpace from scratch.
+ *        This is the representation provided by AddressSpace loaders #SOPC_Embedded_AddressSpace_Load or
+ *        #SOPC_UANodeSet_Parse or might be used to build an AddressSpace from scratch.
  *
  * \note  Once configured the AddressSpace is managed by services layer
  *        and shall not be accessed directly. AddressSpaceAccess might be provided for limited scopes
@@ -73,11 +73,11 @@ typedef struct
 typedef struct _SOPC_AddressSpace SOPC_AddressSpace;
 
 /**
- * \brief Create an empty AddressSpace to fill with nodes with ::SOPC_AddressSpace_Append
+ * \brief Create an empty AddressSpace to fill with nodes with #SOPC_AddressSpace_Append
  *
  * \warning The NodeManagement services are incompatible with an AddressSpace created with parameter free_nodes = false
  *
- * \param free_nodes indicates if the nodes shall be freed on call to ::SOPC_AddressSpace_Delete.
+ * \param free_nodes indicates if the nodes shall be freed on call to #SOPC_AddressSpace_Delete.
  *                   In order to have NodeManagement services enabled, this parameter shall be set to true.
  *
  * \return the created AddressSpace to fill with nodes
@@ -85,12 +85,12 @@ typedef struct _SOPC_AddressSpace SOPC_AddressSpace;
 SOPC_AddressSpace* SOPC_AddressSpace_Create(bool free_nodes);
 
 /**
- * \brief Returns true if the AddressSpace will release nodes on ::SOPC_AddressSpace_Delete.
- *        It means it has been created using ::SOPC_AddressSpace_Create with (free_nodes=true)
+ * \brief Returns true if the AddressSpace will release nodes on #SOPC_AddressSpace_Delete.
+ *        It means it has been created using #SOPC_AddressSpace_Create with (free_nodes=true)
  *
  * \param space  the AddressSpace to be evaluated
  *
- * \return       true if the AddressSpace nodes will be freed on call to ::SOPC_AddressSpace_Delete, false otherwise
+ * \return       true if the AddressSpace nodes will be freed on call to #SOPC_AddressSpace_Delete, false otherwise
  */
 bool SOPC_AddressSpace_AreNodesReleasable(const SOPC_AddressSpace* space);
 
@@ -121,7 +121,7 @@ SOPC_AddressSpace* SOPC_AddressSpace_CreateReadOnlyNodes(uint32_t nb_nodes,
                                                          SOPC_Variant* variables);
 
 /**
- * \brief Returns true if the AddressSpace has been created using ::SOPC_AddressSpace_CreateReadOnlyNodes
+ * \brief Returns true if the AddressSpace has been created using #SOPC_AddressSpace_CreateReadOnlyNodes
  *
  * \param space  the AddressSpace to be evaluated
  *
@@ -143,7 +143,7 @@ SOPC_ReturnStatus SOPC_AddressSpace_Append(SOPC_AddressSpace* space, SOPC_Addres
 /**
  * \brief Deletes the AddressSpace content.
  *        It clears the Variable / VariableType nodes values and clear/free each node when
- *        AddressSpace was created using ::SOPC_AddressSpace_Create with (free_nodes=true) configuration.
+ *        AddressSpace was created using #SOPC_AddressSpace_Create with (free_nodes=true) configuration.
  *
  * \param space  the AddressSpace to delete
  */
@@ -226,9 +226,9 @@ SOPC_ReturnStatus SOPC_AddressSpace_MaxNsNumId_Initialize(SOPC_AddressSpace* add
  * \brief Get fresh numerical nodeId of \p ns (namespace) in \p addSpace
  *        Retrieve the maxNumId for selected \p ns
  *        Increment this Id and check that it is not used.
- *        If not, try again in limit of ::SOPC_FRESH_NODEID_MAX_RETRIES.
+ *        If not, try again in limit of #SOPC_FRESH_NODEID_MAX_RETRIES.
  *        Finally, set the new maxNumId for selected \p ns
- *        It should be used after call to ::SOPC_AddressSpace_MaxNsNumId_Initialize
+ *        It should be used after call to #SOPC_AddressSpace_MaxNsNumId_Initialize
  *
  * \warning \p ns value should be less or equal to the maximum NS index in address space,
  *          using a value greater than the number of addresspace namespaces

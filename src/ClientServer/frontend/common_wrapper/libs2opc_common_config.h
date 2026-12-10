@@ -34,8 +34,8 @@
 #include "sopc_user_app_itf.h"
 
 /**
- * \brief Enumerated values authorized for use with ::SOPC_EndpointConfig_AddSecurityConfig or
- * ::SOPC_ClientConfigHelper_CreateSecureConnection.
+ * \brief Enumerated values authorized for use with #SOPC_EndpointConfig_AddSecurityConfig or
+ * #SOPC_ClientConfigHelper_CreateSecureConnection.
  * Values are limited to the security policies supported by client/server.
  */
 typedef enum
@@ -79,7 +79,7 @@ typedef struct SOPC_CustomThreadProperties
 
 /**
  * \brief Enumerated values representing internal thread components allowed for use in
- * the internal SOPC_Helper_ThreadsConfig (see ::SOPC_CommonHelper_SetThreadConfiguration).
+ * the internal SOPC_Helper_ThreadsConfig (see #SOPC_CommonHelper_SetThreadConfiguration).
  */
 typedef enum SOPC_CommonHelper_ThreadComponentEnum
 {
@@ -106,10 +106,10 @@ typedef enum SOPC_CommonHelper_ThreadComponentEnum
 /**
  * \brief Sets the thread configuration for the S2OPC Client/Server frontend library, it allows to set the thread
  * priority and CPU affinity for the S2OPC library threads.
- * This function shall be called prior to calling ::SOPC_CommonHelper_Initialize function,
+ * This function shall be called prior to calling #SOPC_CommonHelper_Initialize function,
  * otherwise the default priority and CPU affinity will be used.
  *
- * \param threadComponent the internal thread component to configure (see ::SOPC_CommonHelper_ThreadComponentEnum).
+ * \param threadComponent the internal thread component to configure (see #SOPC_CommonHelper_ThreadComponentEnum).
  * \param threadConfig the thread properties to set the priority and CPU affinity for the selected component.
  *
  * \result SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS if \p threadConfig is NULL or
@@ -122,9 +122,9 @@ SOPC_ReturnStatus SOPC_CommonHelper_SetThreadConfiguration(SOPC_CommonHelper_Thr
 /**
  * \brief Initializes the S2OPC Client/Server frontend library (start threads, initialize configuration, etc.)
  *        and define a custom log configuration.
- *        Call to ::SOPC_CommonHelper_Initialize is required before any other operation.
+ *        Call to #SOPC_CommonHelper_Initialize is required before any other operation.
  *
- * \note This function and ::SOPC_CommonHelper_Clear function are not thread-safe and shall be called in the same
+ * \note This function and #SOPC_CommonHelper_Clear function are not thread-safe and shall be called in the same
  * thread.
  *
  * \param optLogConfig the custom log configuration or NULL to keep default configuration
@@ -141,9 +141,9 @@ SOPC_ReturnStatus SOPC_CommonHelper_Initialize(const SOPC_Log_Configuration* opt
 
 /**
  * \brief Clears the S2OPC Client/Server frontend library (stop threads, clear common configuration, etc.)
- *        Call to ::SOPC_CommonHelper_Clear shall be done after any Client/Server wrapper Clear operations.
+ *        Call to #SOPC_CommonHelper_Clear shall be done after any Client/Server wrapper Clear operations.
  *
- * \note This function and ::SOPC_CommonHelper_Initialize function are not thread-safe and shall be called in the same
+ * \note This function and #SOPC_CommonHelper_Initialize function are not thread-safe and shall be called in the same
  * thread.
  *
  * \warning This function is not thread-safe, be sure not to call it in different threads simultaneously.
@@ -152,7 +152,7 @@ void SOPC_CommonHelper_Clear(void);
 
 /**
  * \brief Retrieves the S2OPC Client/Server frontend library build info (version, date, etc.).
- *        Shortcut to ::SOPC_ToolkitConfig_GetBuildInfo.
+ *        Shortcut to #SOPC_ToolkitConfig_GetBuildInfo.
  *
  * \return Toolkit build information
  *
@@ -161,7 +161,7 @@ SOPC_Toolkit_Build_Info SOPC_CommonHelper_GetBuildInfo(void);
 
 /**
  * \brief Retrieves the S2OPC Client/Server configuration.
- *        It should be called after call to ::SOPC_CommonHelper_Initialize and before call to ::SOPC_CommonHelper_Clear
+ *        It should be called after call to #SOPC_CommonHelper_Initialize and before call to #SOPC_CommonHelper_Clear
  *
  * \return The returned value is ensured to be a non-NULL pointer to Helper configuration
  *
@@ -181,7 +181,7 @@ SOPC_S2OPC_Config* SOPC_CommonHelper_GetConfiguration(void);
 /**
  * \brief Retrieves the S2OPC Client/Server frontend "initialized" state
  *
- * \return True if the Helper is initialized (when ::SOPC_CommonHelper_Initialize is called)
+ * \return True if the Helper is initialized (when #SOPC_CommonHelper_Initialize is called)
  *
  */
 bool SOPC_CommonHelper_GetInitialized(void);

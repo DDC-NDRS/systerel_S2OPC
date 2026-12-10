@@ -33,7 +33,7 @@
  * \param config : configuration to provide to the target module which consumes the decoded data
  * \param securityCBck : function to retrieve security information needed to decrypt Payload and check signature
  * \param updateTimeoutCBck : callback to update timeout of a dataSetMessage well decoded
- * \param targetVariableCBck : callback to retrieve ::SOPC_TargetVariableCtx of a dataSetMessage well decoded, can be
+ * \param targetVariableCBck : callback to retrieve #SOPC_TargetVariableCtx of a dataSetMessage well decoded, can be
  * NULL.
  * \param snCBck : callback to check if DSM sequence number received is newer. Can be NULL then sequence number
  * will not be checked.

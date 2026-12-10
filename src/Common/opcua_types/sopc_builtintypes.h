@@ -44,7 +44,7 @@ typedef uint32_t SOPC_StatusCode;
 /**
  * \brief An opposite mask for Good status code: Good status <=> (status & SOPC_GoodStatusOppositeMask) == 0
  *
- * \note Prefer use of ::SOPC_IsGoodStatus
+ * \note Prefer use of #SOPC_IsGoodStatus
  */
 #define SOPC_GoodStatusOppositeMask 0xC0000000
 
@@ -859,7 +859,7 @@ char* SOPC_String_GetCString(const SOPC_String* string);
  * \brief Retrieve the raw C-String of a SOPC_String pointer or '\0' for a SOPC_String with length <= 0.
  * \param string The SOPC_String pointer which content will be extracted.
  * \return A valid C-String. Returns NULL if \a string was NULL.
- * \note The presence of a terminated NULL char is ensured by all ::SOPC_String constructors.
+ * \note The presence of a terminated NULL char is ensured by all #SOPC_String constructors.
  */
 const char* SOPC_String_GetRawCString(const SOPC_String* string);
 
@@ -1273,7 +1273,7 @@ SOPC_ReturnStatus SOPC_ExtensionObject_CreateObject(SOPC_ExtensionObject* extObj
  * \param builtInTypeId    The value type of \p left and \p right comparison operands
  * \param left             The left operand for which type is defined by \p builtInTypeId
  * \param right            The right operand for which type is defined by \p builtInTypeId
- * \param[out] compResult  The comparison result set when status returned is ::SOPC_STATUS_OK.
+ * \param[out] compResult  The comparison result set when status returned is #SOPC_STATUS_OK.
  *                         When result is set it is expected to be:
  *                         - (-1) if left < right
  *                         - (0) if left == right
@@ -1308,7 +1308,7 @@ SOPC_ReturnStatus SOPC_Variant_CopyAux(void* dest, const void* src);
  *        - range(s) start is valid for variant value
  *        - range(s) end is valid for variant value if \p fullRange is true (write operation)
  *
- * \note  ::SOPC_NumericRange_Parse already rejects a dimension with a start greater than its end,
+ * \note  #SOPC_NumericRange_Parse already rejects a dimension with a start greater than its end,
  *        but this function also rejects it because the caller can build \p range without parsing.
  *
  *
@@ -1331,7 +1331,7 @@ SOPC_ReturnStatus SOPC_Variant_HasRange(const SOPC_Variant* variant,
 SOPC_ReturnStatus SOPC_Variant_GetRange(SOPC_Variant* dst, const SOPC_Variant* src, const SOPC_NumericRange* range);
 /**
  * \brief Writes \p src into the \p range of \p dst.
- *        The caller must check \p range with ::SOPC_Variant_HasRange on \p dst, with fullRange = true.
+ *        The caller must check \p range with #SOPC_Variant_HasRange on \p dst, with fullRange = true.
  *
  * \param[in, out] dst  The variant modified in the \p range
  * \param          src  The values to write. Its dimension lengths must be equal to the \p range lengths.
@@ -1376,12 +1376,12 @@ SOPC_ReturnStatus SOPC_Variant_CompareCustomRange(SOPC_VariantValue_PfnCompCusto
 bool SOPC_Variant_Equal(const SOPC_Variant* left, const SOPC_Variant* right);
 
 /**
- * \brief Same as ::SOPC_Variant_Equal, restricted to the given numeric range if not NULL (see
- *        ::SOPC_Variant_GetRange for range semantics on the extracted sub-variants).
- * \note  Any internal failure (NULL arguments, an unsupported type, or a ::SOPC_Variant_GetRange
+ * \brief Same as #SOPC_Variant_Equal, restricted to the given numeric range if not NULL (see
+ *        #SOPC_Variant_GetRange for range semantics on the extracted sub-variants).
+ * \note  Any internal failure (NULL arguments, an unsupported type, or a #SOPC_Variant_GetRange
  *        failure) is reported as "not equal" (\c false) rather than surfaced separately - callers
  *        that need to distinguish a real inequality from an error should use
- *        ::SOPC_Variant_CompareRange instead.
+ *        #SOPC_Variant_CompareRange instead.
  */
 bool SOPC_Variant_EqualRange(const SOPC_Variant* left, const SOPC_Variant* right, const SOPC_NumericRange* range);
 
@@ -1434,7 +1434,7 @@ bool SOPC_Variant_CopyInto_ArrayValueAt(SOPC_Variant* dest,
  * value / array)
  *        For ExtensionObject built-in type:
  *        - single value: if the object is decoded returns the NodeId based on the object
- * ::SOPC_EncodeableType content, otherwise returns the Structure abstract DataType NodeId.
+ * #SOPC_EncodeableType content, otherwise returns the Structure abstract DataType NodeId.
  *        - array/matrix value: if the array is empty, returns the Null NodeId.
  *                              if all array elements have same type, same behavior as single value.
  *                              if elements have different types, returns the Structure abstract DataType

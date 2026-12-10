@@ -23,9 +23,9 @@
  *
  * The pool struct and its backing buffer are provided by the caller (typically
  * as file-scope `static` arrays), so this module never allocates memory for
- * itself. Once the buffer's blocks are exhausted, ::SOPC_StaticPool_Alloc
- * transparently falls back to ::SOPC_Malloc for individual blocks; those are
- * returned to the heap by ::SOPC_StaticPool_Free instead of the pool.
+ * itself. Once the buffer's blocks are exhausted, #SOPC_StaticPool_Alloc
+ * transparently falls back to #SOPC_Malloc for individual blocks; those are
+ * returned to the heap by #SOPC_StaticPool_Free instead of the pool.
  * The free blocks in the memory pool are managed by a linked list mechanism,
  * each free block contains the address of the next one and free list head is
  * stored in the pool struct. Thus either a block is free and stores link to next
@@ -61,7 +61,7 @@ typedef struct SOPC_StaticPool
      */
     void* free_list_head;
     /**
-     * Cumulative count of ::SOPC_Malloc fallbacks since Init (never decremented).
+     * Cumulative count of #SOPC_Malloc fallbacks since Init (never decremented).
      */
     size_t nb_fallback_allocs;
 } SOPC_StaticPool;
@@ -85,12 +85,12 @@ typedef struct SOPC_StaticPool
  *                       caller's responsibility.
  * \param block_size     Size in bytes of each block. Must be >= sizeof(void*).
  * \param capacity       Number of blocks in `buffer`. If 0, `buffer` shall be NULL
- *                       and every ::SOPC_StaticPool_Alloc falls back to ::SOPC_Malloc.
+ *                       and every #SOPC_StaticPool_Alloc falls back to #SOPC_Malloc.
  */
 void SOPC_StaticPool_Init(SOPC_StaticPool* pool, void* buffer, size_t block_size, size_t capacity);
 
 /**
- * \brief Allocates one block, zero-initialized. Falls back to ::SOPC_Malloc
+ * \brief Allocates one block, zero-initialized. Falls back to #SOPC_Malloc
  *        if the pool is exhausted.
  * \param[in, out] pool  The pool to allocate from.
  * \return               A zeroed block of `block_size` bytes, or NULL on fallback OOM.
@@ -98,21 +98,21 @@ void SOPC_StaticPool_Init(SOPC_StaticPool* pool, void* buffer, size_t block_size
 void* SOPC_StaticPool_Alloc(SOPC_StaticPool* pool);
 
 /**
- * \brief Returns a block obtained from ::SOPC_StaticPool_Alloc. Transparently
+ * \brief Returns a block obtained from #SOPC_StaticPool_Alloc. Transparently
  *        detects whether the block came from the pool or the malloc fallback.
  *        No-op if `block` is NULL.
  * \param[in, out] pool  The pool that owns the block (if pool-backed).
- * \param block          Block pointer previously returned by ::SOPC_StaticPool_Alloc.
+ * \param block          Block pointer previously returned by #SOPC_StaticPool_Alloc.
  */
 void SOPC_StaticPool_Free(SOPC_StaticPool* pool, void* block);
 
 /**
- * \brief Number of ::SOPC_Malloc fallbacks since the last ::SOPC_StaticPool_Init.
+ * \brief Number of #SOPC_Malloc fallbacks since the last #SOPC_StaticPool_Init.
  *
  * This is a cumulative event counter (one increment per fallback Alloc).
  *
  * \param pool  The pool to query.
- * \return      Fallback allocation event count since the last ::SOPC_StaticPool_Init.
+ * \return      Fallback allocation event count since the last #SOPC_StaticPool_Init.
  */
 size_t SOPC_StaticPool_GetNbFallbackAllocsStat(const SOPC_StaticPool* pool);
 

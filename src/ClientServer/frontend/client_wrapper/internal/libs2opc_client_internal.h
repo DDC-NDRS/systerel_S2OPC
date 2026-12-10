@@ -38,7 +38,7 @@
 #include "sopc_toolkit_config.h"
 #include "sopc_user_app_itf.h"
 
-// The client helper dedicated configuration in addition to configuration ::SOPC_S2OPC_Config
+// The client helper dedicated configuration in addition to configuration #SOPC_S2OPC_Config
 typedef struct SOPC_ClientHelper_Config
 {
     // Flag atomically set when the structure is initialized during call to SOPC_ClientConfigHelper_Initialize

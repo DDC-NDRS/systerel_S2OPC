@@ -97,7 +97,7 @@ typedef void SOPC_FileTransfer_UserClose_Callback(SOPC_ByteString* fileByteStrin
 
 /**
  * \brief Initializes the File Transfer module. Create Dictionary. Register FileType type methods.
- * \note Memory allocation, need to call ::SOPC_FileTransfer_Clear() after use.
+ * \note Memory allocation, need to call #SOPC_FileTransfer_Clear() after use.
  * \warning The function shall be called after SOPC_ServerConfigHelper_Initialize.
  * \return SOPC_STATUS_OK on success, error code otherwise
  */

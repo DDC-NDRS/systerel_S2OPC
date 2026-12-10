@@ -767,7 +767,7 @@ typedef struct
  *        If the NS of a nodeId in AddSpace is greater than the number of NS (length of the array),
  *        nsInitCtx->status is set to SOPC_STATUS_INVALID_STATE.
  *
- * \param key       The incoming node Id ::SOPC_NodeId*
+ * \param key       The incoming node Id #SOPC_NodeId*
  * \param value     Unused
  * \param user_data ctx with dict_nsMaxIdArray and a status
  */

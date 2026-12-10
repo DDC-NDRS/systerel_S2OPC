@@ -30,7 +30,7 @@
  *
  * The machine starts in the init state. It shall be configured with a call to SOPC_StaMac_ConfigureMachine(),
  * which configures the Toolkit. TheSOPC_StaMac_EventDispatcher() shall be called on the state machine from the callback
- * given to ::SOPC_Toolkit_Initialize.
+ * given to #SOPC_Toolkit_Initialize.
  *
  * The machine API is thread safe.
  *
@@ -174,7 +174,7 @@ SOPC_ReturnStatus SOPC_StaMac_Create(uint32_t iscConfig,
  * \brief Deletes and deallocate the machine.
  *
  * \param ppSM               The state machine
- * \param pendingReqCtxList  The list receiving the request contexts (::SOPC_StaMac_ReqCtx) still pending.
+ * \param pendingReqCtxList  The list receiving the request contexts (#SOPC_StaMac_ReqCtx) still pending.
  *                           The contexts are marked orphan and not freed because the toolkit still references them
  *                           until their response or failure event.
  *                           If a context cannot be appended, only this event frees the context.
@@ -183,8 +183,8 @@ SOPC_ReturnStatus SOPC_StaMac_Create(uint32_t iscConfig,
 void SOPC_StaMac_Delete(SOPC_StaMac_Machine** ppSM, SOPC_SLinkedList* pendingReqCtxList);
 
 /**
- * \brief Removes the pending requests of scope ::SOPC_REQUEST_SCOPE_APPLICATION from the machine, appends their
- *        application contexts to \p appCtxList and their request contexts (::SOPC_StaMac_ReqCtx) to \p reqCtxList.
+ * \brief Removes the pending requests of scope #SOPC_REQUEST_SCOPE_APPLICATION from the machine, appends their
+ *        application contexts to \p appCtxList and their request contexts (#SOPC_StaMac_ReqCtx) to \p reqCtxList.
  *        The request contexts are marked orphan and not freed because the toolkit still references them
  *        until their response or failure event.
  *
@@ -221,7 +221,7 @@ SOPC_ReturnStatus SOPC_StaMac_StopSession(SOPC_StaMac_Machine* pSM);
 /**
  * \brief Closes the secure channel (shall only be used when session is not started)
  *
- * \note: Call is ignored if ::SOPC_StaMac_IsConnected() returns true
+ * \note: Call is ignored if #SOPC_StaMac_IsConnected() returns true
  */
 void SOPC_StaMac_CloseChannel(SOPC_StaMac_Machine* pSM);
 
@@ -284,13 +284,13 @@ SOPC_ReturnStatus SOPC_StaMac_SetSubscriptionNbTokens(SOPC_StaMac_Machine* pSM, 
 SOPC_ReturnStatus SOPC_StaMac_DeleteSubscription(SOPC_StaMac_Machine* pSM, uint32_t subscriptionId);
 
 /**
- * \brief Context structure to be provided when using ::SOPC_StaMac_NewCreateMonitoredItems
+ * \brief Context structure to be provided when using #SOPC_StaMac_NewCreateMonitoredItems
  */
 typedef struct SOPC_CreateMonitoredItems_Ctx
 {
     OpcUa_CreateMonitoredItemsResponse* Results; /* It shall be allocated if response expected
                                                     or might be NULL if not necessary for application. */
-    uintptr_t outCtxId; /* Contains unique identifier filled by ::SOPC_StaMac_NewCreateMonitoredItems*/
+    uintptr_t outCtxId; /* Contains unique identifier filled by #SOPC_StaMac_NewCreateMonitoredItems*/
     OpcUa_CreateMonitoredItemsRequest*
         req; /* Contains the request sent to the server (internal use only, freed during treatment)*/
     SOPC_StatusCode serviceFaultResult; /* Shall be initialized to Good (0): set to the ServiceResult when the
@@ -300,16 +300,16 @@ typedef struct SOPC_CreateMonitoredItems_Ctx
 /**
  * \brief Type of callback called on Subscription Notification
  *
- * \param subscriptionAppCtx    The user application context provided in ::SOPC_StaMac_NewCreateSubscription call
- * \param status                OPC UA status code, \p notification is only valid when ::SOPC_IsGoodStatus
- * \param notificationType      Type of notification received (::OpcUa_DataChangeNotification_EncodeableType,
- *                              ::OpcUa_EventNotificationList_EncodeableType or
- *                              ::OpcUa_StatusChangeNotification_EncodeableType)
+ * \param subscriptionAppCtx    The user application context provided in #SOPC_StaMac_NewCreateSubscription call
+ * \param status                OPC UA status code, \p notification is only valid when #SOPC_IsGoodStatus
+ * \param notificationType      Type of notification received (#OpcUa_DataChangeNotification_EncodeableType,
+ *                              #OpcUa_EventNotificationList_EncodeableType or
+ *                              #OpcUa_StatusChangeNotification_EncodeableType)
  * \param nbNotifElts           Number of elements in \p notification received and in \p monitoredItemCtxArray
  *                              or 0 in case of subscription status change.
  * \param notification          Notification of the type indicated by \p notificationType,
- *                              either pointer to a ::OpcUa_DataChangeNotification,
- *                              ::OpcUa_EventNotificationList or ::OpcUa_StatusChangeNotification.
+ *                              either pointer to a #OpcUa_DataChangeNotification,
+ *                              #OpcUa_EventNotificationList or #OpcUa_StatusChangeNotification.
  *                              Content is freed after callback return, thus any content to record shall be copied.
  * \param monitoredItemCtxArray Array of context for monitored items for which notification were received in
  *                              \p notification.
@@ -339,7 +339,7 @@ SOPC_ReturnStatus SOPC_StaMac_NewConfigureNotificationCallback(SOPC_StaMac_Machi
  * \brief Creates new monitored items for the state machine subscription using the request (new API)
  *
  * The \p pAppCtx shall be used to test the effective creation of the MonitoredItem with
- * ::SOPC_StaMac_PopMonItByAppCtx.
+ * #SOPC_StaMac_PopMonItByAppCtx.
  *
  * \param pSM              The state machine with a subscription used to create monitored items
  * \param subscriptionId   The subscriptionId of the subscription related to the monitored items that are to be created
@@ -348,7 +348,7 @@ SOPC_ReturnStatus SOPC_StaMac_NewConfigureNotificationCallback(SOPC_StaMac_Machi
  *                         The context will be provided in the callback defined by
  *                         when a notification occurs on a monitored item.
  * \param[out] pAppCtx     The create monitored item application context is stored in the pointed structure and
- *                         could be used to call ::SOPC_StaMac_PopMonItByAppCtx
+ *                         could be used to call #SOPC_StaMac_PopMonItByAppCtx
  */
 SOPC_ReturnStatus SOPC_StaMac_NewCreateMonitoredItems(SOPC_StaMac_Machine* pSM,
                                                       uint32_t subscriptionId,
@@ -357,13 +357,13 @@ SOPC_ReturnStatus SOPC_StaMac_NewCreateMonitoredItems(SOPC_StaMac_Machine* pSM,
                                                       SOPC_CreateMonitoredItems_Ctx* pAppCtx);
 
 /**
- * \brief Context structure to be provided when using ::SOPC_StaMac_NewDeleteMonitoredItems
+ * \brief Context structure to be provided when using #SOPC_StaMac_NewDeleteMonitoredItems
  */
 typedef struct SOPC_DeleteMonitoredItems_Ctx
 {
     OpcUa_DeleteMonitoredItemsResponse* Results; /* It shall be allocated if response expected
                                                     or might be NULL if not necessary for application. */
-    uintptr_t outCtxId; /* Contains unique identifier filled by ::SOPC_StaMac_NewDeleteMonitoredItems */
+    uintptr_t outCtxId; /* Contains unique identifier filled by #SOPC_StaMac_NewDeleteMonitoredItems */
     OpcUa_DeleteMonitoredItemsRequest*
         req; /* Contains the request sent to the server (internal use only, freed during treatment)*/
     SOPC_StatusCode serviceFaultResult; /* Shall be initialized to Good (0): set to the ServiceResult when the
@@ -374,13 +374,13 @@ typedef struct SOPC_DeleteMonitoredItems_Ctx
  * \brief Deletes created monitored items for the state machine subscription using the request (new API)
  *
  * The \p outAppCtx shall be used to test the effective deletion of the MonitoredItem with
- * ::SOPC_StaMac_PopDeleteMonItByAppCtx.
+ * #SOPC_StaMac_PopDeleteMonItByAppCtx.
  *
  * \param pSM              The state machine with a subscription for which monitored items shall be deleted
  * \param subscriptionId   The subscriptionId of the subscription related to the monitored items that are to be deleted
  * \param req              The delete monitored items request
  * \param[out] outAppCtx   The delete monitored item application context is stored in the pointed structure and
- *                         could be used to call ::SOPC_StaMac_PopDeleteMonItByAppCtx
+ *                         could be used to call #SOPC_StaMac_PopDeleteMonItByAppCtx
  */
 SOPC_ReturnStatus SOPC_StaMac_NewDeleteMonitoredItems(SOPC_StaMac_Machine* pSM,
                                                       uint32_t subscriptionId,
@@ -428,7 +428,7 @@ bool SOPC_StaMac_HasSubscriptionId(SOPC_StaMac_Machine* pSM, uint32_t subscripti
 
 /**
  * \brief Returns true if the machine has an active subscription with id subscriptionId
- *        and the context provided in ::SOPC_StaMac_NewCreateSubscription, false otherwise.
+ *        and the context provided in #SOPC_StaMac_NewCreateSubscription, false otherwise.
  *        The server can reuse the id of a subscription it closed, so the context identifies the subscription.
  */
 bool SOPC_StaMac_HasSubscription(SOPC_StaMac_Machine* pSM, uint32_t subscriptionId, uintptr_t subscriptionAppCtx);

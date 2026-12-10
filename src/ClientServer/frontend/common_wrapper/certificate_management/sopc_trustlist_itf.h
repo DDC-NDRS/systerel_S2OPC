@@ -55,7 +55,7 @@ typedef struct SOPC_TrustList_Config SOPC_TrustList_Config;
 /**
  * \brief Initialise the API.
  *
- * \warning The function shall be called after ::SOPC_ServerConfigHelper_Initialize and before the server startup.
+ * \warning The function shall be called after #SOPC_ServerConfigHelper_Initialize and before the server startup.
  *
  * \return SOPC_STATUS_OK if successful. If the TrustList API is already initialized
  *         then the function returns SOPC_STATUS_INVALID_STATE.
@@ -71,7 +71,7 @@ SOPC_ReturnStatus SOPC_TrustList_Initialize(void);
  * \param pPKI             A valid pointer to the PKI of the TrustList.
  * \param maxTrustListSize Define the maximum size in byte of the TrustList.
  * \param[out] ppConfig    A newly created configuration. You should delete it with
- *                         ::SOPC_TrustList_DeleteConfiguration .
+ *                         #SOPC_TrustList_DeleteConfiguration .
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -89,7 +89,7 @@ SOPC_ReturnStatus SOPC_TrustList_GetDefaultConfiguration(const SOPC_TrustList_Ty
  * \param pPKI             A valid pointer to the PKI of the TrustList.
  * \param maxTrustListSize Define the maximum size in byte of the TrustList.
  * \param[out] ppConfig    A newly created configuration. You should delete it with
- *                         ::SOPC_TrustList_DeleteConfiguration .
+ *                         #SOPC_TrustList_DeleteConfiguration .
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -108,10 +108,10 @@ void SOPC_TrustList_DeleteConfiguration(SOPC_TrustList_Config** ppConfig);
 /**
  * \brief Adding a Trustlist object to the API from the address space information.
  *
- * \note This function shall be call after ::SOPC_TrustList_Initialize and before the server is started.
+ * \note This function shall be call after #SOPC_TrustList_Initialize and before the server is started.
  *
  * \param pCfg Pointer to the structure which gather Trustlist configuration data.
- * \param pMcm A valid pointer to a ::SOPC_MethodCallManager.
+ * \param pMcm A valid pointer to a #SOPC_MethodCallManager.
  *
  * \return SOPC_STATUS_OK if successful.
  */
@@ -119,7 +119,7 @@ SOPC_ReturnStatus SOPC_TrustList_Configure(SOPC_TrustList_Config* pCfg, SOPC_Met
 
 /**
  * \brief Clear the TrustList API.
- *        Call to ::SOPC_TrustList_Clear shall be done after a call to ::SOPC_CommonHelper_Clear.
+ *        Call to #SOPC_TrustList_Clear shall be done after a call to #SOPC_CommonHelper_Clear.
  */
 void SOPC_TrustList_Clear(void);
 

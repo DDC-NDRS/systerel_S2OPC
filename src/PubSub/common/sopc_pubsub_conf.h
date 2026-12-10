@@ -41,7 +41,7 @@ typedef struct SOPC_FieldTarget SOPC_FieldTarget;
 typedef struct SOPC_PubSub_ArrayDimension
 {
     int32_t valueRank;         // -1 or >0 (Other values not supported)
-    uint32_t* arrayDimensions; // NULL if valueRank is == -1, an array of length ::valueRank otherwise
+    uint32_t* arrayDimensions; // NULL if valueRank is == -1, an array of length #valueRank otherwise
 } SOPC_PubSub_ArrayDimension;
 
 typedef struct SOPC_UADP_Configuration

@@ -608,7 +608,7 @@ typedef struct _OpcUa_FX_CM_ConnectionDiagnosticsDataType
      *  for giving a copy of the header to application.
      */
     SOPC_QualifiedName Name;
-    /* ::OpcUa_FX_CM_LastActivityMask */ uint16_t LastActivity;
+    /* #OpcUa_FX_CM_LastActivityMask */ uint16_t LastActivity;
     OpcUa_FX_CM_ConnectionStateEnum ConnectionState;
     OpcUa_FX_CM_FxErrorEnum ErrorEndpoint1;
     SOPC_StatusCode Endpoint1Status;

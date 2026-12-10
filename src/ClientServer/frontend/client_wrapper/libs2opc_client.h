@@ -22,21 +22,21 @@
  * \brief High level interface to run an OPC UA client.
  *
  * Once the client is configured using functions of libs2opc_client_config.h,
- * the client should establish connection using ::SOPC_ClientHelper_Connect or call a discovery service
- * using ::SOPC_ClientHelper_DiscoveryServiceAsync (or ::SOPC_ClientHelper_DiscoveryServiceSync).
- * Until connection is stopped by a call to ::SOPC_ClientHelper_Disconnect or due to an error
+ * the client should establish connection using #SOPC_ClientHelper_Connect or call a discovery service
+ * using #SOPC_ClientHelper_DiscoveryServiceAsync (or #SOPC_ClientHelper_DiscoveryServiceSync).
+ * Until connection is stopped by a call to #SOPC_ClientHelper_Disconnect or due to an error
  * (socket closed, etc.), the client application might use the connections.
- * This is done using OPC UA services using ::SOPC_ClientHelper_ServiceAsync (or
- * ::SOPC_ClientHelper_ServiceSync).
+ * This is done using OPC UA services using #SOPC_ClientHelper_ServiceAsync (or
+ * #SOPC_ClientHelper_ServiceSync).
  * The request messages can be built using the helper functions of libs2opc_request_builder.h
- * (e.g.: ::SOPC_ReadRequest_Create, ::SOPC_ReadRequest_SetReadValue, etc.).
+ * (e.g.: #SOPC_ReadRequest_Create, #SOPC_ReadRequest_SetReadValue, etc.).
  *
  * Dedicated functions are provided to handle subscriptions:
- * ::SOPC_ClientHelper_CreateSubscription (::SOPC_ClientHelper_DeleteSubscription) to create (delete) a
+ * #SOPC_ClientHelper_CreateSubscription (#SOPC_ClientHelper_DeleteSubscription) to create (delete) a
  * subscription instance for the connection.
- * ::SOPC_ClientHelper_Subscription_CreateMonitoredItems (::SOPC_ClientHelper_Subscription_DeleteMonitoredItems)
+ * #SOPC_ClientHelper_Subscription_CreateMonitoredItems (#SOPC_ClientHelper_Subscription_DeleteMonitoredItems)
  * to create (delete) monitored items in a subscription instance.
- * ::SOPC_ClientHelper_Subscription_AsyncService and ::SOPC_ClientHelper_Subscription_SyncService
+ * #SOPC_ClientHelper_Subscription_AsyncService and #SOPC_ClientHelper_Subscription_SyncService
  * to call other subscription related services on the subscription instance.
  */
 
@@ -60,8 +60,8 @@ typedef enum
     SOPC_ClientConnectionEvent_Disconnected, /**< Connection terminated unexpectedly, it will not be established again
                                                 unless a new connection attempt is done. To do a new attempt the
                                                 following functions shall be called:
-                                                - ::SOPC_ClientHelper_Disconnect on current connection
-                                                - ::SOPC_ClientHelper_Connect to create a new connection
+                                                - #SOPC_ClientHelper_Disconnect on current connection
+                                                - #SOPC_ClientHelper_Connect to create a new connection
                                               */
     SOPC_ClientConnectionEvent_Connected,    /**< (NOT IMPLEMENTED YET) Connection established (SC & session), only
                                                 triggered when asynchronous SOPC_ClientHelper_StartConnection is used
@@ -88,28 +88,28 @@ typedef void SOPC_ClientConnectionEvent_Fct(SOPC_ClientConnection* conn,
 
 /**
  * \brief Sends a discovery request without user session creation and activation and retrieve response asynchronously.
- *        Service response callback configured through ::SOPC_ClientConfigHelper_SetServiceAsyncResponse will be
+ *        Service response callback configured through #SOPC_ClientConfigHelper_SetServiceAsyncResponse will be
  *        called on service response or in case of service request sending failure.
  *
- *  \warning ::SOPC_ClientHelper_DiscoveryAsyncCloseConnection should be called to close
+ *  \warning #SOPC_ClientHelper_DiscoveryAsyncCloseConnection should be called to close
  *           the underlying connection created when no more discovery requests will be sent,
  *           otherwise it will only be closed on connection timeout or when the client is cleared.
  *
  * \param secConnConfig  The secure connection configuration.
  * \param request   An instance of one of the following OPC UA request:
- *                  - ::OpcUa_FindServersRequest
- *                  - ::OpcUa_FindServersOnNetworkRequest
- *                  - ::OpcUa_GetEndpointsRequest
- *                  - ::OpcUa_RegisterServerRequest
- *                  - ::OpcUa_RegisterServer2Request
+ *                  - #OpcUa_FindServersRequest
+ *                  - #OpcUa_FindServersOnNetworkRequest
+ *                  - #OpcUa_GetEndpointsRequest
+ *                  - #OpcUa_RegisterServerRequest
+ *                  - #OpcUa_RegisterServer2Request
  *
  *                  The request messages can be built using the helper functions of libs2opc_request_builder.h
- *                  (e.g.: ::SOPC_GetEndpointsRequest_Create, ::SOPC_GetEndpointsRequest_SetPreferredLocales, etc.).
+ *                  (e.g.: #SOPC_GetEndpointsRequest_Create, #SOPC_GetEndpointsRequest_SetPreferredLocales, etc.).
  *
  *                  Note: it shall be allocated on heap since it will be freed by S2OPC library during treatment.
  *
  * \param userContext  User defined context that will be provided with the corresponding response in
- *                     ::SOPC_LocalServiceAsyncResp_Fct
+ *                     #SOPC_LocalServiceAsyncResp_Fct
  *
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of invalid parameters,
  *         otherwise SOPC_STATUS_INVALID_STATE if the client is not running.
@@ -125,9 +125,9 @@ SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryServiceAsync(SOPC_SecureConnection_
                                                           uintptr_t userContext);
 
 /**
- * \brief Same as ::SOPC_ClientHelper_DiscoveryServiceAsync but with a custom callback for receiving response.
+ * \brief Same as #SOPC_ClientHelper_DiscoveryServiceAsync but with a custom callback for receiving response.
  *        The \p asyncRespCb callback is used instead of the one configured with
- *        ::SOPC_ClientConfigHelper_SetServiceAsyncResponse
+ *        #SOPC_ClientConfigHelper_SetServiceAsyncResponse
  */
 SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryServiceAsyncCustom(SOPC_SecureConnection_Config* secConnConfig,
                                                                 void* request,
@@ -138,7 +138,7 @@ SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryServiceAsyncCustom(SOPC_SecureConne
  * \brief Closes the connection to the server used for asynchronous discovery requests given the connection
  *        configuration.
  *
- * \note If the same connection configuration was also used to create a ::SOPC_ClientConnection,
+ * \note If the same connection configuration was also used to create a #SOPC_ClientConnection,
  *       it will fail with SOPC_STATUS_WOULD_BLOCK.
  *
  *
@@ -146,8 +146,8 @@ SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryServiceAsyncCustom(SOPC_SecureConne
  *
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of invalid parameters,
  *         otherwise SOPC_STATUS_INVALID_STATE if the given configuration is invalid, the connection is already closed,
- *         or SOPC_STATUS_WOULD_BLOCK in case the connection was also used to create a ::SOPC_ClientConnection.
- *         In the latter case, the expected behavior is to call ::SOPC_ClientHelper_Disconnect.
+ *         or SOPC_STATUS_WOULD_BLOCK in case the connection was also used to create a #SOPC_ClientConnection.
+ *         In the latter case, the expected behavior is to call #SOPC_ClientHelper_Disconnect.
  */
 SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryAsyncCloseConnection(SOPC_SecureConnection_Config* secConnConfig);
 
@@ -157,28 +157,28 @@ SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryAsyncCloseConnection(SOPC_SecureCon
  *
  * \param secConnConfig  The secure connection configuration.
  * \param request   An instance of one of the following OPC UA request:
- *                  - ::OpcUa_FindServersRequest
- *                  - ::OpcUa_FindServersOnNetworkRequest
- *                  - ::OpcUa_GetEndpointsRequest
- *                  - ::OpcUa_RegisterServerRequest
- *                  - ::OpcUa_RegisterServer2Request
+ *                  - #OpcUa_FindServersRequest
+ *                  - #OpcUa_FindServersOnNetworkRequest
+ *                  - #OpcUa_GetEndpointsRequest
+ *                  - #OpcUa_RegisterServerRequest
+ *                  - #OpcUa_RegisterServer2Request
  *
  *                  The request messages can be built using the helper functions of libs2opc_request_builder.h
- *                  (e.g.: ::SOPC_GetEndpointsRequest_Create, ::SOPC_GetEndpointsRequest_SetPreferredLocales, etc.).
+ *                  (e.g.: #SOPC_GetEndpointsRequest_Create, #SOPC_GetEndpointsRequest_SetPreferredLocales, etc.).
  *
  *                  Note: it shall be allocated on heap since it will be freed by S2OPC library during treatment.
  *
  * \param[out] response  Pointer into which instance of response complying with the OPC UA request is provided:
- *                     \li ::OpcUa_FindServersResponse
- *                     \li ::OpcUa_FindServersOnNetworkResponse
- *                     \li ::OpcUa_GetEndpointsResponse
- *                     \li ::OpcUa_GetEndpointsResponse
- *                     \li ::OpcUa_RegisterServerResponse
- *                     \li ::OpcUa_RegisterServer2Response
+ *                     \li #OpcUa_FindServersResponse
+ *                     \li #OpcUa_FindServersOnNetworkResponse
+ *                     \li #OpcUa_GetEndpointsResponse
+ *                     \li #OpcUa_GetEndpointsResponse
+ *                     \li #OpcUa_RegisterServerResponse
+ *                     \li #OpcUa_RegisterServer2Response
  *
- *                     In case of service failure the response type is always ::OpcUa_ServiceFault,
- *                     in this case the \c response.encodeableType points to ::OpcUa_ServiceFault_EncodeableType
- *                     and ::SOPC_IsGoodStatus(\c response.ResponseHeader.ServiceResult) is \c false.
+ *                     In case of service failure the response type is always #OpcUa_ServiceFault,
+ *                     in this case the \c response.encodeableType points to #OpcUa_ServiceFault_EncodeableType
+ *                     and #SOPC_IsGoodStatus(\c response.ResponseHeader.ServiceResult) is \c false.
  *
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_TIMEOUT in case of timeout to receive response,
  *         SOPC_STATUS_INVALID_PARAMETERS in case of invalid parameters,
@@ -192,8 +192,8 @@ SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryAsyncCloseConnection(SOPC_SecureCon
  *          usual connection and generic services functions shall be used.
  *
  * \warning Service synchronous call shall only be called from the application thread and shall not be called from
- * client callbacks used for notification, asynchronous response, client event, etc. (::SOPC_ServiceAsyncResp_Fct,
- * ::SOPC_ClientConnectionEvent_Fct, etc.). Otherwise this will lead to a deadlock situation.
+ * client callbacks used for notification, asynchronous response, client event, etc. (#SOPC_ServiceAsyncResp_Fct,
+ * #SOPC_ClientConnectionEvent_Fct, etc.). Otherwise this will lead to a deadlock situation.
  */
 SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryServiceSync(SOPC_SecureConnection_Config* secConnConfig,
                                                          void* request,
@@ -202,7 +202,7 @@ SOPC_ReturnStatus SOPC_ClientHelper_DiscoveryServiceSync(SOPC_SecureConnection_C
  * \brief Establishes the connection in a blocking way (synchronously).
  *
  * \warning A single connection can be established for a given secure connection \p secConnConfig .
- *          ::SOPC_ClientHelper_Disconnect shall be called prior to a new call for same \p secConnConfig value.
+ *          #SOPC_ClientHelper_Disconnect shall be called prior to a new call for same \p secConnConfig value.
  *
  * \param secConnConfig          The secure connection configuration to establish
  * \param connectEventCb         Callback called on connection event, it is only used in case of further
@@ -227,7 +227,7 @@ SOPC_ReturnStatus SOPC_ClientHelper_Connect(SOPC_SecureConnection_Config* secCon
  *          for any other operation and shall be prevented to be used for other operation.
  *          Internal references to \p secureConnection should have been cleared prior to this call.
  *
- * \warning If a subscription was created on this connection using ::SOPC_ClientHelper_CreateSubscription
+ * \warning If a subscription was created on this connection using #SOPC_ClientHelper_CreateSubscription
  *          and was not deleted since then, it will be automatically deleted and the subscription pointer
  *          shall not be used anymore after this call.
  *
@@ -240,31 +240,31 @@ SOPC_ReturnStatus SOPC_ClientHelper_Disconnect(SOPC_ClientConnection** secureCon
 
 /**
  * \brief Executes an OPC UA service on server (read, write, browse, discovery service, etc.) asynchronously.
- *        Service response callback configured through ::SOPC_ClientConfigHelper_SetServiceAsyncResponse will be
+ *        Service response callback configured through #SOPC_ClientConfigHelper_SetServiceAsyncResponse will be
  *        called on service response or in case of service request sending failure.
  *
- * \note ::SOPC_ClientHelper_Connect shall have been called and the connection shall be still active
+ * \note #SOPC_ClientHelper_Connect shall have been called and the connection shall be still active
  *
  * \param secureConnection The client connection instance to use to execute the service
  * \param request   An instance of one of the following OPC UA request:
- *                  - ::OpcUa_AddNodesRequest
- *                  - ::OpcUa_ReadRequest
- *                  - ::OpcUa_WriteRequest
- *                  - ::OpcUa_BrowseRequest
- *                  - ::OpcUa_TranslateBrowsePathsToNodeIdsRequest
- *                  - ::OpcUa_GetEndpointsRequest
- *                  - ::OpcUa_FindServersRequest
- *                  - ::OpcUa_FindServersOnNetworkRequest
- *                  - ::OpcUa_RegisterServer2Request
+ *                  - #OpcUa_AddNodesRequest
+ *                  - #OpcUa_ReadRequest
+ *                  - #OpcUa_WriteRequest
+ *                  - #OpcUa_BrowseRequest
+ *                  - #OpcUa_TranslateBrowsePathsToNodeIdsRequest
+ *                  - #OpcUa_GetEndpointsRequest
+ *                  - #OpcUa_FindServersRequest
+ *                  - #OpcUa_FindServersOnNetworkRequest
+ *                  - #OpcUa_RegisterServer2Request
  *                  - etc, ...
  *
  *                  The request messages can be built using the helper functions of libs2opc_request_builder.h
- *                  (e.g.: ::SOPC_ReadRequest_Create, ::SOPC_ReadRequest_SetReadValue, etc.).
+ *                  (e.g.: #SOPC_ReadRequest_Create, #SOPC_ReadRequest_SetReadValue, etc.).
  *
  *                  Note: it shall be allocated on heap since it will be freed by S2OPC library during treatment.
  *
  * \param userContext  User defined context that will be provided with the corresponding response in
- *                     ::SOPC_LocalServiceAsyncResp_Fct (it shall not be freed until then).
+ *                     #SOPC_LocalServiceAsyncResp_Fct (it shall not be freed until then).
  *                     In case this function returned an error status,
  *                     its memory management should be handled by the caller immediately.
  *
@@ -279,9 +279,9 @@ SOPC_ReturnStatus SOPC_ClientHelper_ServiceAsync(SOPC_ClientConnection* secureCo
                                                  uintptr_t userContext);
 
 /**
- * \brief Same as ::SOPC_ClientHelper_ServiceAsync but with a custom callback for receiving response.
+ * \brief Same as #SOPC_ClientHelper_ServiceAsync but with a custom callback for receiving response.
  *        The \p asyncRespCb callback is used instead of the one configured with
- *        ::SOPC_ClientConfigHelper_SetServiceAsyncResponse
+ *        #SOPC_ClientConfigHelper_SetServiceAsyncResponse
  */
 SOPC_ReturnStatus SOPC_ClientHelper_ServiceAsyncCustom(SOPC_ClientConnection* secureConnection,
                                                        void* request,
@@ -291,40 +291,40 @@ SOPC_ReturnStatus SOPC_ClientHelper_ServiceAsyncCustom(SOPC_ClientConnection* se
 /**
  * \brief Executes an OPC UA service on server (read, write, browse, discovery service, etc.) synchronously.
  *
- * \note ::SOPC_ClientHelper_Connect shall have been called
+ * \note #SOPC_ClientHelper_Connect shall have been called
  *       and the connection shall be still active
  *
  * \param secureConnection The client connection instance to use to execute the service
  * \param request   An instance of OPC UA request:
- *                  - ::OpcUa_ReadRequest
- *                  - ::OpcUa_WriteRequest
- *                  - ::OpcUa_BrowseRequest
- *                  - ::OpcUa_TranslateBrowsePathsToNodeIdsRequest
- *                  - ::OpcUa_GetEndpointsRequest
- *                  - ::OpcUa_FindServersRequest
- *                  - ::OpcUa_FindServersOnNetworkRequest
- *                  - ::OpcUa_RegisterServer2Request
+ *                  - #OpcUa_ReadRequest
+ *                  - #OpcUa_WriteRequest
+ *                  - #OpcUa_BrowseRequest
+ *                  - #OpcUa_TranslateBrowsePathsToNodeIdsRequest
+ *                  - #OpcUa_GetEndpointsRequest
+ *                  - #OpcUa_FindServersRequest
+ *                  - #OpcUa_FindServersOnNetworkRequest
+ *                  - #OpcUa_RegisterServer2Request
  *                  - etc, ...
  *
  *                  The request messages can be built using the helper functions of libs2opc_request_builder.h
- *                  (e.g.: ::SOPC_ReadRequest_Create, ::SOPC_ReadRequest_SetReadValue, etc.).
+ *                  (e.g.: #SOPC_ReadRequest_Create, #SOPC_ReadRequest_SetReadValue, etc.).
  *
  *                  Note: it shall be allocated on heap since it will be freed by S2OPC library during treatment.
  *
  * \param[out] response  Pointer into which instance of response complying with the OPC UA request is provided:
- *                     \li ::OpcUa_ReadResponse
- *                     \li ::OpcUa_WriteResponse
- *                     \li ::OpcUa_BrowseResponse
- *                     \li ::OpcUa_TranslateBrowsePathsToNodeIdsResponse
- *                     \li ::OpcUa_GetEndpointsResponse
- *                     \li ::OpcUa_FindServersResponse
- *                     \li ::OpcUa_FindServersOnNetworkResponse
- *                     \li ::OpcUa_RegisterServer2Response
+ *                     \li #OpcUa_ReadResponse
+ *                     \li #OpcUa_WriteResponse
+ *                     \li #OpcUa_BrowseResponse
+ *                     \li #OpcUa_TranslateBrowsePathsToNodeIdsResponse
+ *                     \li #OpcUa_GetEndpointsResponse
+ *                     \li #OpcUa_FindServersResponse
+ *                     \li #OpcUa_FindServersOnNetworkResponse
+ *                     \li #OpcUa_RegisterServer2Response
  *                     \li etc, ...
  *
- *                     In case of service failure the response type is always ::OpcUa_ServiceFault,
- *                     in this case the \c response.encodeableType points to ::OpcUa_ServiceFault_EncodeableType
- *                     and ::SOPC_IsGoodStatus(\c response.ResponseHeader.ServiceResult) is \c false.
+ *                     In case of service failure the response type is always #OpcUa_ServiceFault,
+ *                     in this case the \c response.encodeableType points to #OpcUa_ServiceFault_EncodeableType
+ *                     and #SOPC_IsGoodStatus(\c response.ResponseHeader.ServiceResult) is \c false.
  *
  * \return SOPC_STATUS_OK in case of success,  SOPC_STATUS_TIMEOUT in case of timeout to receive response,
  *         SOPC_STATUS_INVALID_PARAMETERS in case of invalid parameters,
@@ -333,11 +333,11 @@ SOPC_ReturnStatus SOPC_ClientHelper_ServiceAsyncCustom(SOPC_ClientConnection* se
  * \note The provided \p request memory is managed by the function after this call (even in case of error)
  *       and shall not be accessed nor freed after call.
  * \note Caller is responsible of output response memory after successful call. E.g. use
- * ::SOPC_EncodeableObject_Delete.
+ * #SOPC_EncodeableObject_Delete.
  *
  * \warning service synchronous call shall only be called from the application thread and shall not be called from
- * client callbacks used for asynchronous response, connections event, etc. (::SOPC_ServiceAsyncResp_Fct,
- * ::SOPC_ClientConnectionEvent_Fct, etc.). Otherwise this will lead to a deadlock situation.
+ * client callbacks used for asynchronous response, connections event, etc. (#SOPC_ServiceAsyncResp_Fct,
+ * #SOPC_ClientConnectionEvent_Fct, etc.). Otherwise this will lead to a deadlock situation.
  */
 SOPC_ReturnStatus SOPC_ClientHelper_ServiceSync(SOPC_ClientConnection* secureConnection,
                                                 void* request,
@@ -349,18 +349,18 @@ typedef struct SOPC_ClientHelper_Subscription SOPC_ClientHelper_Subscription;
  * \brief Type of callback called on Subscription Notification
  *
  * \warning No blocking operation shall be done in callback
- *          (e.g. call to ::SOPC_ClientHelper_Subscription_CreateMonitoredItems and
- *                ::SOPC_ClientHelper_Subscription_SyncService are forbidden)
+ *          (e.g. call to #SOPC_ClientHelper_Subscription_CreateMonitoredItems and
+ *                #SOPC_ClientHelper_Subscription_SyncService are forbidden)
  *
  * \param subscription          Indicates the subscription concerned by the notification
  * \param status                OPC UA status code for the subscription,
- *                              \p notification is only valid when ::SOPC_IsGoodStatus
- * \param notificationType      Type of notification received (::OpcUa_DataChangeNotification_EncodeableType or
- *                              ::OpcUa_EventNotificationList_EncodeableType) or NULL (if \p status is not good)
+ *                              \p notification is only valid when #SOPC_IsGoodStatus
+ * \param notificationType      Type of notification received (#OpcUa_DataChangeNotification_EncodeableType or
+ *                              #OpcUa_EventNotificationList_EncodeableType) or NULL (if \p status is not good)
  * \param nbNotifElts           Number of elements in \p notification received and in \p monitoredItemCtxArray
  * \param notification          Notification of the type indicated by \p notificationType,
- *                              either pointer to a ::OpcUa_DataChangeNotification or
- *                              ::OpcUa_EventNotificationList. Or NULL if \p status is not good.
+ *                              either pointer to a #OpcUa_DataChangeNotification or
+ *                              #OpcUa_EventNotificationList. Or NULL if \p status is not good.
  *                              Content is freed after callback return, thus any content to record shall be copied.
  * \param monitoredItemCtxArray Array of context for monitored items for which notification were received in
  *                              \p notification.
@@ -379,13 +379,13 @@ typedef void SOPC_ClientSubscriptionNotification_Fct(const SOPC_ClientHelper_Sub
  *
  * \param secureConnection The client connection instance to use to execute the service
  * \param subParams        The subscription creation request containing subscription parameters
- *                         (created using ::SOPC_CreateSubscriptionRequest_CreateDefault or
- *                          :: SOPC_CreateSubscriptionRequest_Create)
+ *                         (created using #SOPC_CreateSubscriptionRequest_CreateDefault or
+ *                          #SOPC_CreateSubscriptionRequest_Create)
  *                         Note: it shall be allocated on heap since it will be freed by S2OPC library during treatment.
  *
  * \param subNotifCb       The callback to be called on subscription notification
  * \param userParam        The user parameter associated to the subscription that can be accessed using
- *                         ::SOPC_ClientHelper_Subscription_GetUserParam
+ *                         #SOPC_ClientHelper_Subscription_GetUserParam
  *
  * \return The subscription instance or NULL in case of error (invalid parameters, etc.).
  *         When the server answered with a ServiceFault, NULL is returned and the connection remains usable.
@@ -402,7 +402,7 @@ SOPC_ClientHelper_Subscription* SOPC_ClientHelper_CreateSubscription(
 /**
  * \brief Deletes a subscription on the server
  *
- * \param subscription     Pointer to the subscription pointer returned by ::SOPC_ClientHelper_CreateSubscription
+ * \param subscription     Pointer to the subscription pointer returned by #SOPC_ClientHelper_CreateSubscription
  *                         and to be deleted.
  *
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of invalid parameters,
@@ -420,7 +420,7 @@ SOPC_ClientHelper_Subscription* SOPC_ClientHelper_CreateSubscription(
  *          remaining server subscription does not expire, keeps consuming server resources and publish tokens of the
  *          connection, and its notifications are neither acknowledged nor reported (an error is traced for each
  *          one). It is released on server side when the session is closed, e.g. using
- *          ::SOPC_ClientHelper_Disconnect.
+ *          #SOPC_ClientHelper_Disconnect.
  */
 SOPC_ReturnStatus SOPC_ClientHelper_DeleteSubscription(SOPC_ClientHelper_Subscription** subscription);
 
@@ -459,11 +459,11 @@ SOPC_ReturnStatus SOPC_ClientHelper_Subscription_GetRevisedParameters(SOPC_Clien
                                                                       uint32_t* revisedMaxKeepAliveCount);
 
 /**
- * \brief Returns the user parameter defined in ::SOPC_ClientHelper_CreateSubscription
+ * \brief Returns the user parameter defined in #SOPC_ClientHelper_CreateSubscription
  *
  * \param subscription  The subscription instance
  *
- * \return              User defined parameter provided in ::SOPC_ClientHelper_CreateSubscription
+ * \return              User defined parameter provided in #SOPC_ClientHelper_CreateSubscription
  *                      for creation of \p subscription
  */
 uintptr_t SOPC_ClientHelper_Subscription_GetUserParam(const SOPC_ClientHelper_Subscription* subscription);
@@ -502,8 +502,8 @@ SOPC_ReturnStatus SOPC_ClientHelper_GetSubscriptionId(const SOPC_ClientHelper_Su
  * \param subscription          The subscription instance on which monitored items shall be created
  * \param monitoredItemsReq     The create monitored items requests to use for creation parameters.
  *                              SubscriptionId and ClientHandle parameters are ignored and set automatically.
- *                              Simplified way to create it is to use ::SOPC_CreateMonitoredItemsRequest_CreateDefault
- *                              or ::SOPC_CreateMonitoredItemsRequest_CreateDefaultFromStrings.
+ *                              Simplified way to create it is to use #SOPC_CreateMonitoredItemsRequest_CreateDefault
+ *                              or #SOPC_CreateMonitoredItemsRequest_CreateDefaultFromStrings.
  *                              Note: it shall be allocated on heap since it will be freed by S2OPC library during
  *                                    treatment.
  *
@@ -565,35 +565,35 @@ SOPC_ReturnStatus SOPC_ClientHelper_Subscription_DeleteMonitoredItems(
  *
  * \param subscription The subscription instance for which the service shall be executed
  * \param subOrMIrequest   An instance of one of the following OPC UA request:
- *                         - ::OpcUa_ModifySubscriptionRequest
- *                         - ::OpcUa_SetPublishingModeRequest
- *                         - ::OpcUa_ModifyMonitoredItemsRequest
- *                         - ::OpcUa_SetMonitoringModeRequest
- *                         - ::OpcUa_SetTriggeringRequest
+ *                         - #OpcUa_ModifySubscriptionRequest
+ *                         - #OpcUa_SetPublishingModeRequest
+ *                         - #OpcUa_ModifyMonitoredItemsRequest
+ *                         - #OpcUa_SetMonitoringModeRequest
+ *                         - #OpcUa_SetTriggeringRequest
  *                         Note: it shall be allocated on heap since it will be freed by S2OPC library during
  *                               treatment.
  *
  * \param[out] subOrMIresponse  Pointer into which instance of response complying with the OPC UA request is provided:
- *                     \li ::OpcUa_ModifySubscriptionResponse
- *                     \li ::OpcUa_SetPublishingModeResponse
- *                     \li ::OpcUa_ModifyMonitoredItemsResponse
- *                     \li ::OpcUa_SetMonitoringModeResponse
- *                     \li ::OpcUa_SetTriggeringResponse
+ *                     \li #OpcUa_ModifySubscriptionResponse
+ *                     \li #OpcUa_SetPublishingModeResponse
+ *                     \li #OpcUa_ModifyMonitoredItemsResponse
+ *                     \li #OpcUa_SetMonitoringModeResponse
+ *                     \li #OpcUa_SetTriggeringResponse
 
- *                     In case of service failure the response type is always ::OpcUa_ServiceFault,
- *                     in this case the \c response.encodeableType points to ::OpcUa_ServiceFault_EncodeableType
- *                     and ::SOPC_IsGoodStatus(\c response.ResponseHeader.ServiceResult) is \c false.
+ *                     In case of service failure the response type is always #OpcUa_ServiceFault,
+ *                     in this case the \c response.encodeableType points to #OpcUa_ServiceFault_EncodeableType
+ *                     and #SOPC_IsGoodStatus(\c response.ResponseHeader.ServiceResult) is \c false.
  *
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of invalid parameters,
  *         SOPC_STATUS_INVALID_STATE if the client is not running. And dedicated status if request sending failed.
  *
  * \note The provided \p subOrMIrequest memory is managed by the function after this call (even in case of error)
  *       and shall not be accessed nor freed after call.
- * \note caller is responsible of output response memory after successful call. E.g. use ::SOPC_EncodeableObject_Delete.
+ * \note caller is responsible of output response memory after successful call. E.g. use #SOPC_EncodeableObject_Delete.
  *
  * \warning service synchronous call shall only be called from the application thread and shall not be called from
- * client callbacks used for asynchronous response, connections event, etc. (::SOPC_ServiceAsyncResp_Fct,
- * ::SOPC_ClientConnectionEvent_Fct, etc.). Otherwise this will lead to a deadlock situation.
+ * client callbacks used for asynchronous response, connections event, etc. (#SOPC_ServiceAsyncResp_Fct,
+ * #SOPC_ClientConnectionEvent_Fct, etc.). Otherwise this will lead to a deadlock situation.
  */
 SOPC_ReturnStatus SOPC_ClientHelper_Subscription_SyncService(const SOPC_ClientHelper_Subscription* subscription,
                                                              void* subOrMIrequest,
@@ -601,7 +601,7 @@ SOPC_ReturnStatus SOPC_ClientHelper_Subscription_SyncService(const SOPC_ClientHe
 
 /**
  * \brief Executes an OPC UA service on server related to the given subscription asynchronously.
- *        Service response callback configured through ::SOPC_ClientConfigHelper_SetServiceAsyncResponse will be
+ *        Service response callback configured through #SOPC_ClientConfigHelper_SetServiceAsyncResponse will be
  *        called on service response or in case of service request sending failure.
  *
  *
@@ -612,16 +612,16 @@ SOPC_ReturnStatus SOPC_ClientHelper_Subscription_SyncService(const SOPC_ClientHe
  *
  * \param subscription The subscription instance for which the service shall be executed
  * \param subOrMIrequest   An instance of one of the following OPC UA request:
- *                         - ::OpcUa_ModifySubscriptionRequest
- *                         - ::OpcUa_SetPublishingModeRequest
- *                         - ::OpcUa_ModifyMonitoredItemsRequest
- *                         - ::OpcUa_SetMonitoringModeRequest
- *                         - ::OpcUa_SetTriggeringRequest
+ *                         - #OpcUa_ModifySubscriptionRequest
+ *                         - #OpcUa_SetPublishingModeRequest
+ *                         - #OpcUa_ModifyMonitoredItemsRequest
+ *                         - #OpcUa_SetMonitoringModeRequest
+ *                         - #OpcUa_SetTriggeringRequest
  *                         Note: it shall be allocated on heap since it will be freed by S2OPC library during
  *                               treatment.
  *
  * \param userContext  User defined context that will be provided with the corresponding response in
- *                     ::SOPC_LocalServiceAsyncResp_Fct
+ *                     #SOPC_LocalServiceAsyncResp_Fct
  *
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of invalid parameters,
  *         otherwise SOPC_STATUS_INVALID_STATE if the client is not running.

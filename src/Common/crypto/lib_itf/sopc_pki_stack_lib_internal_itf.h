@@ -39,11 +39,11 @@
  * \param[out] context Pointer to store more details when certificate validation failed. Can be NULL. Only
  *  significant when return value is not \p SOPC_STATUS_OK
  *
- * \note Default validation function used by PKIProvider when not created by ::SOPC_PKIPermissive_Create (without
+ * \note Default validation function used by PKIProvider when not created by #SOPC_PKIPermissive_Create (without
  * security)
  *
  * \warning In case of user PKI, the leaf profile part of \p pProfile is not applied to the certificate.
- *          The user leaf properties should be checked separately with ::SOPC_PKIProvider_CheckLeafCertificate .
+ *          The user leaf properties should be checked separately with #SOPC_PKIProvider_CheckLeafCertificate .
  *
  * \return SOPC_STATUS_OK when the certificate is successfully validated, and
  *         SOPC_STATUS_INVALID_PARAMETERS or SOPC_STATUS_NOK.

@@ -21,7 +21,7 @@
  *
  * \brief Client reverse connection establishment timeout in the secure channels layer (sockets and services stubbed).
  *
- * Checks that ::SOPC_SC_CONNECTION_TIMEOUT_MS applies again from the ReverseHello reception,
+ * Checks that #SOPC_SC_CONNECTION_TIMEOUT_MS applies again from the ReverseHello reception,
  * and that the timer started on the reverse connection request does not close a new connection
  * which reuses the released waiting connection index.
  *

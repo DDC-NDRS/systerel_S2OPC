@@ -33,9 +33,9 @@
 /**
  * \brief Opaque snapshot of request count fields used after the request is sent.
  *
- * Created by ::SOPC_ServiceResponse_CreateRequestContext before handing the request to the
- * toolkit (which takes ownership and frees it). Freed by ::SOPC_ServiceResponse_ValidateResultCount
- * after validation, or by ::SOPC_ServiceResponse_DeleteRequestContext when validation is skipped.
+ * Created by #SOPC_ServiceResponse_CreateRequestContext before handing the request to the
+ * toolkit (which takes ownership and frees it). Freed by #SOPC_ServiceResponse_ValidateResultCount
+ * after validation, or by #SOPC_ServiceResponse_DeleteRequestContext when validation is skipped.
  */
 typedef struct SOPC_ServiceResponse_ReqContext SOPC_ServiceResponse_ReqContext;
 
@@ -68,9 +68,9 @@ bool SOPC_ServiceResponse_CheckResultCountMatches(int32_t responseCount,
 SOPC_ServiceResponse_ReqContext* SOPC_ServiceResponse_CreateRequestContext(const void* request);
 
 /**
- * \brief Frees a request context created by ::SOPC_ServiceResponse_CreateRequestContext.
+ * \brief Frees a request context created by #SOPC_ServiceResponse_CreateRequestContext.
  *
- * Use when the context is no longer needed and ::SOPC_ServiceResponse_ValidateResultCount shall
+ * Use when the context is no longer needed and #SOPC_ServiceResponse_ValidateResultCount shall
  * not be called (e.g. send failure before a response is received).
  *
  * \param[in, out] ppReqCtx  In: context to free. Out: NULL.
@@ -88,7 +88,7 @@ void SOPC_ServiceResponse_DeleteRequestContext(SOPC_ServiceResponse_ReqContext**
  * Takes ownership of \p *ppReqCtx: the context is always freed before return and
  * \p *ppReqCtx is set to NULL.
  *
- * \param[in, out] ppReqCtx  In: context from ::SOPC_ServiceResponse_CreateRequestContext.
+ * \param[in, out] ppReqCtx  In: context from #SOPC_ServiceResponse_CreateRequestContext.
  *                           Out: always NULL after the call.
  * \param response  The matching response for the request (encodeable object)
  *

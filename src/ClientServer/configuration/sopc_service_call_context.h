@@ -41,7 +41,7 @@
 typedef struct SOPC_CallContext SOPC_CallContext;
 
 /** \brief Returns the session id that called the service
- * \note ::SOPC_SessionId is returned as an unint32_t to break recursive inclusion of sopc_user_app_itf.h
+ * \note #SOPC_SessionId is returned as an unint32_t to break recursive inclusion of sopc_user_app_itf.h
  */
 uint32_t SOPC_CallContext_GetSessionId(const SOPC_CallContext* callContextPtr);
 
@@ -62,7 +62,7 @@ OpcUa_MessageSecurityMode SOPC_CallContext_GetSecurityMode(const SOPC_CallContex
 /** \brief Returns the (read-only) security policy of the connection used to call the service */
 const char* SOPC_CallContext_GetSecurityPolicy(const SOPC_CallContext* callContextPtr);
 
-/** \brief Returns the server endpoint index (::SOPC_EndpointConfigIdx type)
+/** \brief Returns the server endpoint index (#SOPC_EndpointConfigIdx type)
  *         of the connection used to call the service */
 uint32_t SOPC_CallContext_GetEndpointConfigIdx(const SOPC_CallContext* callContextPtr);
 
@@ -75,7 +75,7 @@ const char* SOPC_CallContext_GetClientCertThumbprint(const SOPC_CallContext* cal
 /** \brief Returns the (read-only) client "<IP/HOSTNAME>:<port>" of the connection used to call the service
  *         if available, NULL otherwise.
  *
- *  \note ::SOPC_Helper_URI_SplitUri might be used to split the returned string into separated IP/HOSTNAME and port.
+ *  \note #SOPC_Helper_URI_SplitUri might be used to split the returned string into separated IP/HOSTNAME and port.
  */
 const char* SOPC_CallContext_GetClientIpPort(const SOPC_CallContext* callContextPtr);
 

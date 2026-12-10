@@ -22,7 +22,7 @@
  * \brief Client wrapper lifetime of the connection and request contexts against late or concurrent toolkit events.
  *
  * The test uses an embedded server and the client wrapper internal API.
- * The test intercepts the client toolkit events (::SOPC_CommonHelper_SetClientComEvent)
+ * The test intercepts the client toolkit events (#SOPC_CommonHelper_SetClientComEvent)
  * to hold a response back and inject it later as a failure event.
  * The test stops the server to trigger the connection callback (Disconnected event).
  * During the callback, the main thread disconnects the connection,

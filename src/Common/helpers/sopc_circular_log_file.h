@@ -46,7 +46,7 @@ typedef struct SOPC_CircularLogFile_Configuration
 /**
  * Create a circular output text file.
  * @param config The files configuration
- * @return A new allocated object, that must be freed by caller using ::SOPC_CircularLogFile_Delete after use
+ * @return A new allocated object, that must be freed by caller using #SOPC_CircularLogFile_Delete after use
  */
 SOPC_CircularLogFile* SOPC_CircularLogFile_Create(const SOPC_CircularLogFile_Configuration* config);
 
@@ -68,7 +68,7 @@ char* SOPC_CircularLogFile_GetFileName(const SOPC_CircularLogFile* pFile);
 void SOPC_CircularLogFile_PutLine(SOPC_CircularLogFile* pFile, const char* line);
 
 /**
- * Clears a circular log file object, previously created by ::SOPC_CircularLogFile_Create
+ * Clears a circular log file object, previously created by #SOPC_CircularLogFile_Create
  * @param ppFile The file to clear
  */
 void SOPC_CircularLogFile_Delete(SOPC_CircularLogFile** ppFile);

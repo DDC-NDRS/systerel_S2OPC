@@ -85,7 +85,7 @@ struct SOPC_CertificateGroup_Config
  * \param pObjectId  The objectId of the CertificateGroup.
  * \param[out] bFound Define whatever the CertificateGroup is found that belongs to \p objectId .
  *
- * \return Return a valid ::SOPC_CertGroupContext or NULL if error.
+ * \return Return a valid #SOPC_CertGroupContext or NULL if error.
  */
 SOPC_CertGroupContext* CertificateGroup_GetFromNodeId(const SOPC_NodeId* pObjectId, bool* bFound);
 

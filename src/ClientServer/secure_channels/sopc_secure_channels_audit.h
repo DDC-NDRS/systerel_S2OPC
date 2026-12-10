@@ -72,7 +72,7 @@ void SOPC_Audit_TriggerEvent_CloseSecuredChannel(const char* message,
 /**
  * \brief Trigger an audit security event for Certificate Issue (AuditCertificateEventType or child).
  * \param context The certificate failure context, that can be created using
- * ::SOPC_Audit_Create_CertificateFailure_ContextCreate
+ * #SOPC_Audit_Create_CertificateFailure_ContextCreate
  * \param auditEntryId The related audit entry id, it should be provided.
  * \param actionTimeStamp The action timestamp to set in the event
  * \param[out] eventId The generated event ID (can be NULL if not needed)

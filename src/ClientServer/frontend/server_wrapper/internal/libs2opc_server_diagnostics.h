@@ -26,8 +26,8 @@
  *
  * Threading model:
  * - the diagnostics support and EnabledFlag states are initialized, the runtime variables diagnostics are reset and
- *   the EnabledFlag state is copied into them during server configuration (::SOPC_ServerInternal_DiagnosticsConfigure),
- * - the services hooks are set before endpoints are opened (::SOPC_ServerInternal_DiagnosticsStart): the diagnostics
+ *   the EnabledFlag state is copied into them during server configuration (#SOPC_ServerInternal_DiagnosticsConfigure),
+ * - the services hooks are set before endpoints are opened (#SOPC_ServerInternal_DiagnosticsStart): the diagnostics
  *   are written with the other runtime variables on first server start only when it is thread safe,
  *   the hooks keep the ServerDiagnostics nodes up to date afterwards (including on server restart).
  *   When diagnostics are not supported, only default values are used and written on each server start,
@@ -39,7 +39,7 @@
  *
  * The ServerDiagnostics nodes are updated by the services thread: diagnostics updates only record that an update is
  * needed during a services event treatment, then a single priority local WriteRequest is enqueued at the end of the
- * event treatment (::SOPC_ServerInternal_DiagnosticsMayUpdateVariables services hook). It is treated before any other
+ * event treatment (#SOPC_ServerInternal_DiagnosticsMayUpdateVariables services hook). It is treated before any other
  * pending event, including already received client requests.
  */
 
@@ -72,13 +72,13 @@
  *
  * \param addSpace  The server address space
  *
- * \return SOPC_STATUS_OK in case of success, the ::SOPC_ServerInternal_RegisterWriteBehaviorCb status otherwise.
+ * \return SOPC_STATUS_OK in case of success, the #SOPC_ServerInternal_RegisterWriteBehaviorCb status otherwise.
  */
 SOPC_ReturnStatus SOPC_ServerInternal_DiagnosticsConfigure(SOPC_AddressSpace* addSpace);
 
 /**
  * \brief Starts the ServerDiagnostics management on server start:
- *        if diagnostics are supported, sets the services hooks: ::SOPC_ServerInternal_DiagnosticsMayUpdateVariables
+ *        if diagnostics are supported, sets the services hooks: #SOPC_ServerInternal_DiagnosticsMayUpdateVariables
  *        after each event treatment and the one resetting the cumulated session values on server stop.
  *
  * \note Shall be called before the server runtime variables are written and before endpoints are opened.
@@ -100,7 +100,7 @@ bool SOPC_ServerInternal_DiagnosticsStart(void);
  *        The update is kept pending if the WriteRequest is not treated (server stopped or allocation failure):
  *        it will be written on the next event treated.
  *
- * \note Services event treated hook (see ::SOPC_Services_SetHooks): called from the services thread at the
+ * \note Services event treated hook (see #SOPC_Services_SetHooks): called from the services thread at the
  *       end of each event treatment.
  */
 void SOPC_ServerInternal_DiagnosticsMayUpdateVariables(void);
@@ -119,7 +119,7 @@ bool SOPC_ServerInternal_IsDiagnosticsEnabled(void);
  *        When not supported, the diagnostics are inhibited (no AddressSpace update, no callback). Only sessions and
  *        subscriptions are still counted, the support state may change between their creation and their closure.
  *
- * \note Set during server configuration by ::SOPC_ServerInternal_DiagnosticsConfigure and read-only afterwards.
+ * \note Set during server configuration by #SOPC_ServerInternal_DiagnosticsConfigure and read-only afterwards.
  *
  * \return true if the ServerDiagnostics are supported, false otherwise.
  */

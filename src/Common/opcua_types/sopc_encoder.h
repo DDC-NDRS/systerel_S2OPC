@@ -221,7 +221,7 @@ SOPC_ReturnStatus SOPC_EncodeMsg_Type_Header_Body(SOPC_Buffer* buf,
 
 /**
  * \brief Allocates a resizable buffer, reserves the secure message headers space and encodes the message in it
- *        using ::SOPC_EncodeMsg_Type_Header_Body.
+ *        using #SOPC_EncodeMsg_Type_Header_Body.
  *        The initial buffer size is reduced for a ServiceFault message.
  *
  * \param maxSize     Maximum size of the buffer including secure message headers
@@ -255,7 +255,7 @@ SOPC_ReturnStatus SOPC_DecodeMsg_HeaderOrBody(SOPC_Buffer* buffer,
  * \param srcValue           The object instance of the appropriate encodeable type to encode.
  *                           It shall at least have allocation size described in the encodeable type
  *                           and shall be the C structure corresponding to an instance of the encodeable type
- *                           (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *                           (The first field of the structure shall be a #SOPC_EncodeableType*
  *                            which value shall be \p type. The following fields shall have types described by \p type)
  *
  * \param destByteString    The empty OPC UA ByteString in which the encodeable object will be encoded.
@@ -276,7 +276,7 @@ SOPC_ReturnStatus SOPC_EncodeableObject_EncodeToByteString(SOPC_EncodeableType* 
  * \param destValue          An initialized object instance of the appropriate encodeable type to decode.
  *                           It shall at least have allocation size described in the encodeable type
  *                           and shall be the C structure corresponding to an instance of the encodeable type
- *                           (The first field of the structure shall be a ::SOPC_EncodeableType*
+ *                           (The first field of the structure shall be a #SOPC_EncodeableType*
  *                            which value shall be \p type.
  *                            The following fields shall have types described by \p type)
  *

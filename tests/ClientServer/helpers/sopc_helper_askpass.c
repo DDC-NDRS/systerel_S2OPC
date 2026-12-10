@@ -35,7 +35,7 @@ bool SOPC_TestHelper_AskPass_FromEnv(char** outPassword)
     SOPC_ASSERT(NULL != outPassword);
     /*
         We have to make a copy here because in any case, we will free the password and not distinguish if it come
-        from environement or terminal after calling ::SOPC_KeyManager_SerializedAsymmetricKey_CreateFromFile_WithPwd
+        from environement or terminal after calling #SOPC_KeyManager_SerializedAsymmetricKey_CreateFromFile_WithPwd
     */
     char* _outPassword = getenv(PASSWORD_ENV_NAME);
     if (NULL == _outPassword)

@@ -165,7 +165,7 @@ typedef struct SOPC_tm
 bool SOPC_tm_FromXsdDateTime(const char* datetime, size_t len, SOPC_tm* tm);
 
 /**
- * \brief Converts a string using XSD DateTime format (see ::SOPC_tm_FromXsdDateTime) to a time expressed in 100ns
+ * \brief Converts a string using XSD DateTime format (see #SOPC_tm_FromXsdDateTime) to a time expressed in 100ns
  * slices since 1601/01/01 00:00:00 UTC.
  *
  * \warning This function uses similar limitation as indicated for encoding for OPC UA binary DateTime (see part 6):

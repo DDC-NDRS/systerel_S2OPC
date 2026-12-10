@@ -973,7 +973,7 @@ typedef enum _OpcUa_ExceptionDeviationFormat
 
 /*============================================================================
  * The S2OPC custom defined SOPC_ByPassWritePermissionMask enumeration
- * to bypass write restrictions when using overwrite request callback ::SOPC_OverwriteSessionRequest_Fct.
+ * to bypass write restrictions when using overwrite request callback #SOPC_OverwriteSessionRequest_Fct.
  * Note: this enumeration is not part of the OPC UA standard and is never encoded.
  *===========================================================================*/
 typedef enum _SOPC_ByPassWritePermissionMask

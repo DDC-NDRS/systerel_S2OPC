@@ -73,7 +73,7 @@ static uint64_t P_DATE_TIME_GetInternal100ns(void);
  * PTP implementation details:
  * - PtP clock is used to read actual time received. This time is used to:
  *   - Compute gPtpSourceSync, which is constantly updated to resynchronize local clock
- *          to PtP time (In calls to ::SOPC_Time_GetCurrentTimeUTC)
+ *          to PtP time (In calls to #SOPC_Time_GetCurrentTimeUTC)
  *   - Compute gLocalClockCorrFactor, which is updated every CONFIG_SOPC_PTP_SYNCH_DURATION seconds
  *          by measuring the elapsing difference between internal and PtP clocks. If the correction is
  *          lower than CLOCK_CORRECTION_RANGE, then this correction is accepted and applied to :

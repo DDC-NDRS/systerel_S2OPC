@@ -31,10 +31,10 @@
 #include "sopc_user_app_itf.h"
 /**
  * \brief Initializes the S2OPC client frontend configuration
- *        Call to ::SOPC_ClientConfigHelper_Initialize is required before any other operation
- *        and shall be done after a call to ::SOPC_CommonHelper_Initialize
+ *        Call to #SOPC_ClientConfigHelper_Initialize is required before any other operation
+ *        and shall be done after a call to #SOPC_CommonHelper_Initialize
  *
- * The default log configuration is provided by the ::SOPC_Common_GetDefaultLogConfiguration function. \n
+ * The default log configuration is provided by the #SOPC_Common_GetDefaultLogConfiguration function. \n
  * By default, the log configuration is : \n
  *  .logLevel     = \a SOPC_LOG_LEVEL_INFO \n
  *  .logSystem    = \a SOPC_LOG_SYSTEM_FILE \n
@@ -48,7 +48,7 @@ SOPC_ReturnStatus SOPC_ClientConfigHelper_Initialize(void);
 
 /**
  * \brief Clears the S2OPC client frontend configuration
- *        It shall be done before a call to ::SOPC_CommonHelper_Clear
+ *        It shall be done before a call to #SOPC_CommonHelper_Clear
  *
  * \note The remaining client connection are disconnected, subscriptions deleted and reverse endpoint are closed
  *
@@ -120,27 +120,27 @@ const char* SOPC_ClientConfigHelper_GetUserIdFromConfig(const SOPC_SecureConnect
 /**
  * \brief Type of callback to provide asynchronous service response
  *
- * \param type         The ::SOPC_EncodeableType of the provided response \p response
+ * \param type         The #SOPC_EncodeableType of the provided response \p response
  *                     or NULL in case of request sending failure
  * \param response     An asynchronous response to a service request sent using
- *                     ::SOPC_ClientHelper_ServiceAsync
+ *                     #SOPC_ClientHelper_ServiceAsync
  *                     Response will be a pointer to the service response corresponding to sent request:
- *                     \li ::OpcUa_ReadResponse
- *                     \li ::OpcUa_WriteResponse
- *                     \li ::OpcUa_BrowseResponse
- *                     \li ::OpcUa_GetEndpointsResponse
- *                     \li ::OpcUa_FindServersResponse
- *                     \li ::OpcUa_FindServersOnNetworkResponse
- *                     \li ::OpcUa_RegisterServer2Response
+ *                     \li #OpcUa_ReadResponse
+ *                     \li #OpcUa_WriteResponse
+ *                     \li #OpcUa_BrowseResponse
+ *                     \li #OpcUa_GetEndpointsResponse
+ *                     \li #OpcUa_FindServersResponse
+ *                     \li #OpcUa_FindServersOnNetworkResponse
+ *                     \li #OpcUa_RegisterServer2Response
  *
- *                     In case of service failure the response type is always ::OpcUa_ServiceFault,
+ *                     In case of service failure the response type is always #OpcUa_ServiceFault,
  *                     in this case \p type and the \c response.encodeableType point to
- *                     ::OpcUa_ServiceFault_EncodeableType
- *                     and ::SOPC_IsGoodStatus(\c response.ResponseHeader.ServiceResult) is \c false.
+ *                     #OpcUa_ServiceFault_EncodeableType
+ *                     and #SOPC_IsGoodStatus(\c response.ResponseHeader.ServiceResult) is \c false.
  *                     In case of request sending failure the response is NULL and only the userContext is provided.
  *
  * \param userContext  The context that was provided with the corresponding request provided on
- *                     ::SOPC_ClientHelper_ServiceAsync call
+ *                     #SOPC_ClientHelper_ServiceAsync call
  *
  * \warning The callback function shall not do anything blocking or long treatment since it will block any other
  *          callback call (other instance of response, data change notification, etc.).
@@ -151,7 +151,7 @@ typedef void SOPC_ServiceAsyncResp_Fct(SOPC_EncodeableType* type, const void* re
  * \brief Defines the service response callback to be used.
  *
  * This is optional if not used or only synchronous version used.
- * This shall be defined before starting the server and using ::SOPC_ClientHelper_ServiceAsync.
+ * This shall be defined before starting the server and using #SOPC_ClientHelper_ServiceAsync.
  *
  * \param asyncRespCb  The service asynchronous response callback to be used
  *

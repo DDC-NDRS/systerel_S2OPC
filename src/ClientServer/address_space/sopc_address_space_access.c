@@ -778,7 +778,7 @@ static SOPC_ExpandedNodeId* GetExpectedReference(SOPC_AddressSpaceAccess* addSpa
 /**
  * \brief Searches among all references of a target node whether it has a reference to modeling rules.
  *        If it is found, it checks whether it is mandatory or optional and returns the result of this search
- *        in function of the compilation variable ::S2OPC_NODE_ADD_OPTIONAL.
+ *        in function of the compilation variable #S2OPC_NODE_ADD_OPTIONAL.
  *
  * \param addSpaceAccess  The AddressSpace Access used for AddNodes operation
  * \param targetNodeId    The pointer of target nodeId on which the search is performed.

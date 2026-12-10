@@ -19,9 +19,9 @@
 
 /** \file sopc_key_cert_pair.h
  *
- * \brief The ::SOPC_KeyCertPair stores a private key and certificate pair
+ * \brief The #SOPC_KeyCertPair stores a private key and certificate pair
  *        and allows to update it and triggering an associated external treatment.
- *        ::SOPC_KeyCertPair is thread-safe for accessing / updating the key and certificate pair.
+ *        #SOPC_KeyCertPair is thread-safe for accessing / updating the key and certificate pair.
  */
 
 #ifndef SOPC_KEY_CERT_PAIR_H
@@ -84,8 +84,8 @@ SOPC_ReturnStatus SOPC_KeyCertPair_CreateFromBytes(size_t certificateNbBytes,
 
 /**
  * \brief Defines the callback to be called when a key/certificate update is done with
- * ::SOPC_KeyCertPair_UpdateFromBytes. It is mandatory to define an associated behavior to allow calls to
- * ::SOPC_KeyCertPair_UpdateFromBytes. This is used to re-evaluate connections using the previous key/certificate.
+ * #SOPC_KeyCertPair_UpdateFromBytes. It is mandatory to define an associated behavior to allow calls to
+ * #SOPC_KeyCertPair_UpdateFromBytes. This is used to re-evaluate connections using the previous key/certificate.
  *
  * \param keyCertPair the key / certificate pair for which an update callback will be defined
  * \param updateCb the callback to be called when a key/certificate update is done
@@ -102,7 +102,7 @@ SOPC_ReturnStatus SOPC_KeyCertPair_SetUpdateCb(SOPC_KeyCertPair* keyCertPair,
  * \brief Updates the private key and/or certificate of the pair from bytes arrays.
  *        If the certificate uses the same public/private keys pair, the private key might not be updated.
  *
- * \warning A callback shall have been defined using ::SOPC_KeyCertPair_SetUpdateCb otherwise update is not authorized
+ * \warning A callback shall have been defined using #SOPC_KeyCertPair_SetUpdateCb otherwise update is not authorized
  *
  * \param keyCertPair the key / certificate pair for which an update will be done
  * \param certificateNbBytes the number of bytes in \p certificate
@@ -126,7 +126,7 @@ SOPC_ReturnStatus SOPC_KeyCertPair_UpdateFromBytes(SOPC_KeyCertPair* keyCertPair
  *
  * \param keyCertPair the key / certificate pair for which a copy of the serialized certificate is requested
  * \param[out] ppCertCopy a pointer to the newly allocated serialized certificate copy in case of success.
- *                        It shall be deallocated by caller using ::SOPC_KeyManager_SerializedCertificate_Delete.
+ *                        It shall be deallocated by caller using #SOPC_KeyManager_SerializedCertificate_Delete.
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of NULL parameter
  *         and SOPC_STATUS_OUT_OF_MEMORY in case of memory issue.
  */
@@ -138,7 +138,7 @@ SOPC_ReturnStatus SOPC_KeyCertPair_GetSerializedCertCopy(SOPC_KeyCertPair* keyCe
  *
  * \param keyCertPair the key / certificate pair for which a copy of the certificate is requested
  * \param[out] ppCertCopy a pointer to the newly allocated certificate copy in case of success.
- *                        It shall be deallocated by caller using ::SOPC_KeyManager_Certificate_Free.
+ *                        It shall be deallocated by caller using #SOPC_KeyManager_Certificate_Free.
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of NULL parameter
  *         and SOPC_STATUS_OUT_OF_MEMORY in case of memory issue.
  */
@@ -149,7 +149,7 @@ SOPC_ReturnStatus SOPC_KeyCertPair_GetCertCopy(SOPC_KeyCertPair* keyCertPair, SO
  *
  * \param keyCertPair the key / certificate pair for which a copy of the key is requested
  * \param[out] ppKeyCopy a pointer to the newly allocated key copy in case of success.
- *                       It shall be deallocated by caller using ::SOPC_KeyManager_AsymmetricKey_Free.
+ *                       It shall be deallocated by caller using #SOPC_KeyManager_AsymmetricKey_Free.
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of NULL parameter
  *         and SOPC_STATUS_OUT_OF_MEMORY in case of memory issue.
  */
@@ -170,7 +170,7 @@ typedef SOPC_KeyCertPair SOPC_CertHolder;
 /**
  * \brief Creates a certificate holder from file path.
  *
- * \note ::SOPC_KeyCertPair functions should then be used to access/update the stored certificate
+ * \note #SOPC_KeyCertPair functions should then be used to access/update the stored certificate
  *
  * \param certPath the file path to a X509 certificate in DER format
  * \param[out] ppCertHolder A pointer to the newly allocated holder filled with certificate holder in case of success
@@ -184,7 +184,7 @@ SOPC_ReturnStatus SOPC_KeyCertPair_CreateCertHolderFromPath(const char* certPath
 /**
  * \brief Creates a certificate holder from bytes arrays.
  *
- * \note ::SOPC_KeyCertPair functions should then be used to access/update the stored certificate
+ * \note #SOPC_KeyCertPair functions should then be used to access/update the stored certificate
  *
  * \param certificateNbBytes the number of bytes in \p certificate
  * \param certificate the bytes array containing one X509 certificate (DER / PEM)

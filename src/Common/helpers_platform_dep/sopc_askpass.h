@@ -46,15 +46,15 @@
  *
  * \note                This function is useful to configure the client/server callback to retrieve
  *                      the password of the private key. It can be passed directly as input argument to
- *                      ::SOPC_ClientConfigHelper_SetClientKeyPasswordCallback,
- *                      ::SOPC_ServerConfigHelper_SetKeyPasswordCallback
+ *                      #SOPC_ClientConfigHelper_SetClientKeyPasswordCallback,
+ *                      #SOPC_ServerConfigHelper_SetKeyPasswordCallback
  *
  */
 bool SOPC_AskPass_FromTerminal(char** outPassword);
 
 /**
  * \brief               Ask for a password in an interactive and secure way from a console.
- *                      Same as ::SOPC_AskPass_FromTerminal with a custom prompt.
+ *                      Same as #SOPC_AskPass_FromTerminal with a custom prompt.
  *
  * \param prompt        The custom prompt to display waiting for password input
  * \param outPassword   The newly allocated password, you should free it.

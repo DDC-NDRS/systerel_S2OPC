@@ -41,7 +41,7 @@
 
 /** Iterator state, valid only between init_iter (with continue = true) and clear_iter. */
 extern SOPC_CircularQueueIterator monitored_item_queue_it_bs_inlined__gIterator;
-/** True while ::monitored_item_queue_it_bs_inlined__gIterator is in use (one iteration at a time). */
+/** True while #monitored_item_queue_it_bs_inlined__gIterator is in use (one iteration at a time). */
 extern bool monitored_item_queue_it_bs_inlined__gIteratorValid;
 
 /*------------------------

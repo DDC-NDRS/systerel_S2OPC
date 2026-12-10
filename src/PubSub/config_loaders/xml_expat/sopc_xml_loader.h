@@ -26,7 +26,7 @@
 
 /**
  *  /brief
- *      Reads the content of a XML file and extracts the ::SOPC_PubSubConfiguration
+ *      Reads the content of a XML file and extracts the #SOPC_PubSubConfiguration
  *  /param fd
  *      A opened non-NULL file descriptor. (Text file, validating the XSD schema
  *      's2opc_pubsub_config.xsd'

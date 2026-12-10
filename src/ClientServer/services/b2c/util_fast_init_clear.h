@@ -32,7 +32,7 @@
 #include "sopc_types.h"
 
 /**
- * \brief Fast-path equivalent of ::OpcUa_WriteValue_Initialize: calls the same
+ * \brief Fast-path equivalent of #OpcUa_WriteValue_Initialize: calls the same
  *        underlying typed Initialize functions (NodeId, String, DataValue...)
  *        directly instead of through the generic reflective
  *        SOPC_EncodeableObject_InternalInitialize field-descriptor dispatch.
@@ -47,7 +47,7 @@ void SOPC_WriteValue_FastInitialize(OpcUa_WriteValue* wv);
  *        This function free the allocated content in the write value
  *        without clearing anything else. The WriteValue itself is not freed:
  *        the caller shall release it with the allocator that provided it
- *        (e.g. ::SOPC_Free for heap, ::SOPC_WriteValuePool_ClearAndFree already calls this function for the pool).
+ *        (e.g. #SOPC_Free for heap, #SOPC_WriteValuePool_ClearAndFree already calls this function for the pool).
  *        It is used internally by services layer.
  * \param wv  WriteValue to clear; must not be NULL.
  */
@@ -55,7 +55,7 @@ void SOPC_WriteValue_FastFreeContent(OpcUa_WriteValue* wv);
 
 /**
  * \brief Internal use only or for content never accessed after call,
- *        ::SOPC_Free shall be called on \p notifMsg after call and pointer set to NULL.
+ *        #SOPC_Free shall be called on \p notifMsg after call and pointer set to NULL.
  *        This function free the allocated content in the notification message
  *        without clearing anything else (only implemented for DataChangeNotif, otherwise classic Clear used).
  *        It is used internally by services layer.
