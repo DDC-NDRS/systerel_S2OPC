@@ -79,7 +79,7 @@ typedef struct SOPC_CustomThreadProperties
 
 /**
  * \brief Enumerated values representing internal thread components allowed for use in
- * ::SOPC_CommonHelper_ThreadsConfig.
+ * the internal SOPC_Helper_ThreadsConfig (see ::SOPC_CommonHelper_SetThreadConfiguration).
  */
 typedef enum SOPC_CommonHelper_ThreadComponentEnum
 {

@@ -55,7 +55,7 @@ typedef struct SOPC_TrustList_Config SOPC_TrustList_Config;
 /**
  * \brief Initialise the API.
  *
- * \warning The function shall be called after ::SOPC_HelperConfigServer_Initialize and before the server startup.
+ * \warning The function shall be called after ::SOPC_ServerConfigHelper_Initialize and before the server startup.
  *
  * \return SOPC_STATUS_OK if successful. If the TrustList API is already initialized
  *         then the function returns SOPC_STATUS_INVALID_STATE.

@@ -19,7 +19,8 @@
 
 /**
  * \file
- * \brief PubSub Security Keys Service configuration: define the ::SOPC_SKManager(s) to use to retrieve the keys.
+ * \brief PubSub Security Keys Service configuration: define the ::SOPC_SKManager instance(s) to use to retrieve
+ *        the keys.
  *
  * To define a security keys manager(s) ::SOPC_PubSubSKS_Init and ::SOPC_PubSubSKS_AddSkManager shall be called.
  * Each security group in configuration shall have its own ::SOPC_SKManager.
@@ -70,9 +71,9 @@ void SOPC_PubSubSKS_Init(void);
 
 /**
  * \brief Clear the PubSubSKS and SKManager(s).
- *        It shall be called after clearing the ::SOPC_SKScheduler managing the managers if used.
+ *        It shall be called after clearing the ::SOPC_SKscheduler managing the managers if used.
  *
- * \warning When a ::SOPC_SKScheduler is used, the scheduler shall be cleared using ::SOPC_SKScheduler_StopAndClear
+ * \warning When a ::SOPC_SKscheduler is used, the scheduler shall be cleared using ::SOPC_SKscheduler_StopAndClear
  * before calling this function.
  */
 void SOPC_PubSubSKS_Clear(void);

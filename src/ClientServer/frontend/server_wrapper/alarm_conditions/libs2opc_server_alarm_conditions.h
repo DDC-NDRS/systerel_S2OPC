@@ -177,7 +177,8 @@ typedef struct _SOPC_AlarmCondition SOPC_AlarmCondition;
  *                                        (EnabledState/Id, Retain, Quality, LastSeverity),
  *         SOPC_STATUS_OUT_OF_MEMORY in case allocation failed.
  *
- * \warning The server shall be started, thus ::SOPC_Server_Start or :: SOPC_Server_Serve shall have been called
+ * \warning The server shall be started, thus ::SOPC_ServerHelper_StartServer or ::SOPC_ServerHelper_Serve
+ *          shall have been called
  *
  * \note Some AlarmCondition fields are automatically initialized by this function when not set in event:
  *       - EnabledState: set it to the Id boolean value, and considered true if Id is NULL
@@ -744,7 +745,8 @@ SOPC_ReturnStatus SOPC_AlarmCondition_SetConfirmedStateCallback(SOPC_AlarmCondit
  *
  * \param[in,out] ppAlarmCondition Address of the instance pointer; set to NULL on success
  *
- * \warning The server shall be started, thus ::SOPC_Server_Start or ::SOPC_Server_Serve shall have been called
+ * \warning The server shall be started, thus ::SOPC_ServerHelper_StartServer or ::SOPC_ServerHelper_Serve
+ *          shall have been called
  * \warning The instance shall not be used after a successful call, using a copy of the deleted instance
  *          pointer (including a second call to this function with it) leads to undefined behavior.
  *

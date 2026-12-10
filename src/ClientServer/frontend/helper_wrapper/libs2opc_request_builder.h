@@ -716,7 +716,7 @@ SOPC_ReturnStatus SOPC_AddNodeRequest_SetMethodAttributes(OpcUa_AddNodesRequest*
  *
  * \param nbDeleteNodes  Number of nodes to delete with this request.
  *                      \p nbDeleteNodes <= INT32_MAX.
- *                      ::SOPC_DeleteNodeRequest_SetNodeId shall be called for each add node item index.
+ *                      ::SOPC_DeleteNodesRequest_SetParameters shall be called for each delete node item index.
  *                      Otherwise empty delete node item is sent for the index not configured.
  *
  * \return allocated DeleteNodes request in case of success, NULL in case of failure (out of memory)

@@ -55,7 +55,7 @@ void SOPC_WriteValue_FastFreeContent(OpcUa_WriteValue* wv);
 
 /**
  * \brief Internal use only or for content never accessed after call,
- *        ::SOPC_Free(notifMsg) shall be done after call and pointer set to NULL.
+ *        ::SOPC_Free shall be called on \p notifMsg after call and pointer set to NULL.
  *        This function free the allocated content in the notification message
  *        without clearing anything else (only implemented for DataChangeNotif, otherwise classic Clear used).
  *        It is used internally by services layer.
