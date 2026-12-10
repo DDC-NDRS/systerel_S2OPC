@@ -23,7 +23,7 @@
 
 The S2OPC OPC UA Toolkit provides a Client/Server C source code implementation including an OPC UA communication
 stack, B model and C source code implementation for a minimal set of services and a cryptographic library adaptation for
-OPC UA needs (using mbedtls). S2OPC also provides a PubSub C source code implementation, it shares some components with
+OPC UA needs (using mbedtls or cyclonecrypto). S2OPC also provides a PubSub C source code implementation, it shares some components with
 Client/Server part (cryptographic services, OPC UA types, etc.).
 
 For further details on supported features see the <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/README.md">README.md file</a> content.
@@ -37,17 +37,19 @@ You will find documentation on the Python binding for S2OPC on following page:
 
 \section clientserver Client / Server API
 
-The Client / Server API is composed of high-level (wrapper) API and low-level API. The prefered way to use S2OPC is to use only the high-level API.
+The Client / Server API is composed of high-level (wrapper) API and low-level API. The preferred way to use S2OPC is to use only the high-level API.
 Note that the low-level API will be subject to important changes and refactoring in the future release since the high-level API is designed to address any application need.
 
 \subsection common_client_server High-level Common Client/Server API
 
 The high-level common Client/Server API shall be used to initialize (or clear) the S2OPC toolkit prior to use (or after using) the high-level client/server API.
 Those functions are shared between high-level server/client API:
-- ::SOPC_CommonHelper_Initialize shall be called before any other high-level API function to initialize S2OPC client/server tooklit.
+- (Optional) ::SOPC_CommonHelper_SetThreadConfiguration sets the priority and CPU affinity of an S2OPC client/server library thread
+  (see ::SOPC_CommonHelper_ThreadComponentEnum), it shall be called prior to ::SOPC_CommonHelper_Initialize.
+- ::SOPC_CommonHelper_Initialize shall be called before any other high-level API function to initialize S2OPC client/server toolkit.
   The logger configuration might be provided as parameter, the default configuration might be retrieved using ::SOPC_Common_GetDefaultLogConfiguration 
   and modified as needed.
-- ::SOPC_CommonHelper_Clear shall be called after any other high-level API function to clear S2OPC client/server tooklit.
+- ::SOPC_CommonHelper_Clear shall be called after any other high-level API function to clear S2OPC client/server toolkit.
 - ::SOPC_CommonHelper_GetBuildInfo provides S2OPC client/server toolkit build info.
 
 \subsection server High-level Server API
@@ -70,6 +72,8 @@ The main functions for server execution are defined by libs2opc_server.h:
 - ::SOPC_ServerHelper_StopServer: stops the server.
 - ::SOPC_ServerHelper_Serve synchronous alternative to ::SOPC_ServerHelper_StartServer, it blocks until server stopped.
 - ::SOPC_ServerHelper_LocalServiceAsync: executes a local service (add nodes, read, write, etc.) on server asynchronously, service response is provided through callback defined with ::SOPC_ServerConfigHelper_SetLocalServiceAsyncResponse.
+- ::SOPC_ServerHelper_LocalServicePrioAsyncCustom: executes a local service on server asynchronously with a dedicated response callback,
+  the request is treated before the already pending local service requests and other server events.
 - ::SOPC_ServerHelper_LocalServiceSync: executes a local service (add nodes, read, write, etc.) on server synchronously.
 - ::SOPC_ServerHelper_CreateEvent: creates an OPC UA event instance of the given known event type (available only if s2opc is compiled with S2OPC_EVENT_MANAGEMENT=1)
 - ::SOPC_ServerHelper_TriggerEvent: triggers the given OPC UA event instance from the given node as notifier (available only if s2opc is compiled with S2OPC_EVENT_MANAGEMENT=1)
@@ -131,6 +135,29 @@ and <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/tests/ClientServer/
 \anchor client_xml_config
 See XML configuration schemas and examples: client connections endpoint and security <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/schemas/s2opc_clientserver_config.xsd">XSD schema</a> and <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/samples/ClientServer/data/config/S2OPC_Client_Example_Config.xml">XML example</a>
 
+\subsection alarms High-level Alarms & Conditions API
+
+The Alarms & Conditions (A&C) API relies on the server events support (S2OPC_EVENT_MANAGEMENT=1).
+
+On server side, libs2opc_server_alarm_conditions.h manages A&C instances (ConditionType, AcknowledgeableConditionType and AlarmConditionType)
+present as nodes in the address space:
+- ::SOPC_ServerAlarmConditionMgr_Initialize shall be called during server configuration with the method call manager configured
+  with ::SOPC_ServerConfigHelper_SetMethodCallManager, ::SOPC_ServerAlarmConditionMgr_Clear shall be called once the server is stopped.
+- ::SOPC_AlarmCondition_CreateFromEvent creates an A&C instance from an event instance (see ::SOPC_ServerHelper_CreateEvent).
+- ::SOPC_AlarmCondition_SetEnabledState, ::SOPC_AlarmCondition_SetActiveState, ::SOPC_AlarmCondition_Acknowledge, ::SOPC_AlarmCondition_Confirm, etc.
+  change the instance states and trigger the associated events, and the ::SOPC_AlarmCondition_StateChanged_Fct callbacks notify the state changes due to client method calls.
+- ::SOPC_AlarmCondition_Delete deletes an A&C instance while the server is running.
+
+On client side, libs2opc_client_alarm_conditions.h monitors the A&C instances of a notifier node through a subscription of a connection:
+- ::SOPC_MonitoredAlarmMgr_Initialize initializes the module with the callback receiving the alarm events, ::SOPC_MonitoredAlarmMgr_Clear clears it.
+- ::SOPC_MonitoredAlarm_CreateAlarmsGroup creates a group of monitored alarms (one monitored item) for a notifier node.
+- ::SOPC_MonitoredAlarmCall_Enable, ::SOPC_MonitoredAlarmCall_Acknowledge, ::SOPC_MonitoredAlarmCall_Confirm, ::SOPC_MonitoredAlarmCall_AddComment
+  and ::SOPC_MonitoredAlarmCall_Refresh call the A&C methods synchronously, ::SOPC_MonitoredAlarm_GetActiveState, etc. provide the alarm states.
+
+See implementation examples
+<a href="https://gitlab.com/systerel/S2OPC/-/blob/master/samples/ClientServer/demo_server_alarms/toolkit_demo_server_alarms.c">toolkit_demo_server_alarms.c</a> (server)
+and <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/tests/ClientServer/validation_tests/client/toolkit_test_client_alarms.c">toolkit_test_client_alarms.c</a> (client).
+
 \subsection lclient Low-level client API (usage not recommended and API subject to changes)
 
 Main configuration functions and types for client are provided by sopc_toolkit_config.h and sopc_user_app_itf.h.
@@ -139,10 +166,10 @@ The functions with `SOPC_ToolkitServer_` prefix shall be ignored.
 - (Optional) log configuration with ::SOPC_Common_Initialize
 - ::SOPC_Toolkit_Initialize initializes the toolkit and configures the ::SOPC_ComEvent_Fct application callback to manage received events from toolkit.
 - ::SOPC_ToolkitClient_AddSecureChannelConfig adds a new secure channel configuration (::SOPC_SecureChannel_Config).
-  In case security is used, the default PKI provider might be used (sopc_pki_stack.h) and certficates shall be loaded (sopc_key_manager.h).
+  In case security is used, the default PKI provider might be used (sopc_pki_stack.h) and certificates shall be loaded (sopc_key_manager.h).
 - ::SOPC_Toolkit_Clear shall be called when toolkit is not used anymore.
 
-Once toolkit is intitialized and a secure channel configuration is added, the client is able to establish connection:
+Once toolkit is initialized and a secure channel configuration is added, the client is able to establish connection:
 - ::SOPC_ToolkitClient_AsyncActivateSession to establish a secure channel and activate a session with given user token.
 - ::SOPC_ToolkitClient_AsyncActivateSession_Anonymous simplified version of ::SOPC_ToolkitClient_AsyncActivateSession for anonymous user.
 - ::SOPC_ToolkitClient_AsyncActivateSession_UsernamePassword simplified version of ::SOPC_ToolkitClient_AsyncActivateSession for using UserName.
@@ -224,7 +251,8 @@ In the latter case use the parser for XML user management configuration file (<a
 \subsection methods Method call manager configuration
 
 If the MethodCall service shall be supported, it is necessary to define a method call manager ::SOPC_MethodCallManager.
-A basic implementation is provided by ::SOPC_MethodCallManager_Create, this manager provides the function ::SOPC_MethodCallManager_AddMethod to define method implementation through ::SOPC_MethodCallFunc_Ptr callback.
+A basic implementation is provided by ::SOPC_MethodCallManager_Create, this manager provides the function ::SOPC_MethodCallManager_AddMethod to define method implementation through ::SOPC_MethodCallFunc_Ptr callback
+and the function ::SOPC_MethodCallManager_RemoveMethod to remove it.
 
 \section pubsub PubSub API
 
@@ -240,7 +268,7 @@ The common API shall be used to initialize (or clear) the S2OPC toolkit prior to
 For the client/server the initialization and clear functions are automatically called by low-level API functions or by high-level API functions.
 Those functions are shared between all API when including the S2OPC Common library:
 - ::SOPC_Common_Initialize shall be called before any other high-level API function to initialize S2OPC toolkit 
-  (constants and platfrom specific checks, logger initalization).
+  (constants and platform specific checks, logger initialization).
 - ::SOPC_Common_Clear shall be called after any other high-level API function to clear S2OPC toolkits.
 - ::SOPC_Common_GetDefaultLogConfiguration retrieve default log configuration.
 
@@ -293,8 +321,7 @@ The [`samples/PubSub_ClientServer/sks_push_model`](https://gitlab.com/systerel/S
 The Publisher lifecycle is managed through the functions ::SOPC_PubScheduler_Start and ::SOPC_PubScheduler_Stop.
 And the Subscriber lifecycle is managed through the functions ::SOPC_SubScheduler_Start and ::SOPC_SubScheduler_Stop.
 The Subscriber state changes might be received by providing a handler with the signature ::SOPC_SubscriberStateChanged_Func.
-
-\note The PubSub library part is only supported for POSIX platform for the moment.
+The sequence number expected by the Subscriber for a DataSetMessage might be reset using ::SOPC_SubScheduler_ResetSequenceNumber.
 
 \section config_constants OPC UA stack behavior configuration constants
 
