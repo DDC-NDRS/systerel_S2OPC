@@ -35,6 +35,16 @@ The following sections only concern the C source documentation.
 You will find documentation on the Python binding for S2OPC on following page:
 <a href="pys2opc/index.html">Go to PyS2OPC documentation</a>
 
+\section common Common API (PubSub and Client/Server)
+
+The common API shall be used to initialize (or clear) the S2OPC toolkit prior to use (or after using) the client/server API or pubsub API.
+For the client/server the initialization and clear functions are automatically called by low-level API functions or by high-level API functions.
+Those functions are shared between all API when including the S2OPC Common library:
+- #SOPC_Common_Initialize shall be called before any other high-level API function to initialize S2OPC toolkit 
+  (constants and platform specific checks, logger initialization).
+- #SOPC_Common_Clear shall be called after any other high-level API function to clear S2OPC toolkits.
+- #SOPC_Common_GetDefaultLogConfiguration retrieve default log configuration.
+
 \section clientserver Client / Server API
 
 The Client / Server API is composed of high-level (wrapper) API and low-level API. The preferred way to use S2OPC is to use only the high-level API.
@@ -93,7 +103,14 @@ See XML configuration schemas and examples:
 
 Also see the <a href="https://gitlab.com/systerel/S2OPC/-/wikis/Demo">demonstration wiki section</a> for explanation on how to run the server and configure it.
 
-\subsection client High-Level Client API
+\subsection methods Method call manager configuration
+
+If the MethodCall service shall be supported, it is necessary to define a method call manager #SOPC_MethodCallManager.
+A basic implementation is provided by #SOPC_MethodCallManager_Create, this manager provides the function #SOPC_MethodCallManager_AddMethod to define method implementation through #SOPC_MethodCallFunc_Ptr callback
+and the function #SOPC_MethodCallManager_RemoveMethod to remove it.
+With the high-level server API, the method call manager is set using #SOPC_ServerConfigHelper_SetMethodCallManager.
+
+\subsection client High-level Client API
 
 The high-level client API provides functions for configuration (endpoints and security, user type) and functions to manage client execution (start/stop, service execution, etc.).
 
@@ -158,7 +175,9 @@ See implementation examples
 <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/samples/ClientServer/demo_server_alarms/toolkit_demo_server_alarms.c">toolkit_demo_server_alarms.c</a> (server)
 and <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/tests/ClientServer/validation_tests/client/toolkit_test_client_alarms.c">toolkit_test_client_alarms.c</a> (client).
 
-\subsection lclient Low-level client API (usage not recommended and API subject to changes)
+\subsection lclient Low-level client API (not recommended)
+
+The usage of this API is not recommended and the API is subject to changes.
 
 Main configuration functions and types for client are provided by sopc_toolkit_config.h and sopc_user_app_itf.h.
 The functions with `SOPC_ToolkitServer_` prefix shall be ignored.
@@ -187,7 +206,9 @@ Once a session has been activated it will be possible to send all kind of reques
 See implementation examples
 <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/samples/ClientServer/demo_client/">Command line tools s2opc_<service>.c</a> for dedicated services (read, write, etc.).
 
-\subsection lserver Low-level server API (usage not recommended and API subject to changes)
+\subsection lserver Low-level server API (not recommended)
+
+The usage of this API is not recommended and the API is subject to changes.
 
 Main configuration function and types for server are provided by sopc_toolkit_config.h and sopc_user_app_itf.h.
 The functions with `SOPC_ToolkitClient_` prefix shall be ignored.
@@ -248,12 +269,6 @@ In the latter case use the parser for XML user management configuration file (<a
 
 \note The toolkit does not provide default implementation to encrypt/decrypt the user credentials which means a Secure Channel with SignAndEncrypt security mode and None user security policy shall be used.
 
-\subsection methods Method call manager configuration
-
-If the MethodCall service shall be supported, it is necessary to define a method call manager #SOPC_MethodCallManager.
-A basic implementation is provided by #SOPC_MethodCallManager_Create, this manager provides the function #SOPC_MethodCallManager_AddMethod to define method implementation through #SOPC_MethodCallFunc_Ptr callback
-and the function #SOPC_MethodCallManager_RemoveMethod to remove it.
-
 \section pubsub PubSub API
 
 Examples of Pub or Sub test applications can be found here <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/tests/PubSub/validation_tests/pub_scheduler_test.c">publisher</a> and <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/tests/PubSub/validation_tests/sub_scheduler_conf_test.c">subscriber</a>, and a PubSub-Server sample is implemented <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/samples/PubSub_ClientServer/pubsub_server">here</a>.
@@ -261,16 +276,6 @@ Examples of Pub or Sub test applications can be found here <a href="https://gitl
 Moreover, the <a href="https://gitlab.com/systerel/S2OPC/-/blob/master/samples/embedded/cli_pubsub_server">cli_pubsub_server</a> sample provides an example of implementation with a static configuration for embedded targets.
 
 Main interface is defined by sopc_pub_scheduler.h and sopc_sub_scheduler.h.
-
-\subsection common Common API (PubSub and Client/Server)
-
-The common API shall be used to initialize (or clear) the S2OPC toolkit prior to use (or after using) the client/server API or pubsub API.
-For the client/server the initialization and clear functions are automatically called by low-level API functions or by high-level API functions.
-Those functions are shared between all API when including the S2OPC Common library:
-- #SOPC_Common_Initialize shall be called before any other high-level API function to initialize S2OPC toolkit 
-  (constants and platform specific checks, logger initialization).
-- #SOPC_Common_Clear shall be called after any other high-level API function to clear S2OPC toolkits.
-- #SOPC_Common_GetDefaultLogConfiguration retrieve default log configuration.
 
 \subsection pubsub_config Configuration API
 The PubSub configuration API is provided through sopc_pubsub_conf.h and uses the concepts of OPC UA PubSub specification Common Configuration Model (see §9.1 in OPC UA part 14 v1.04) to define the following elements configuration:
