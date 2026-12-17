@@ -54,6 +54,14 @@
 #error "Maximum number of session per secure connection cannot be < 0"
 #endif
 
+/* Maximum secure channel token lifetime (UInt32 in OpenSecureChannel messages) */
+#if SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME > UINT32_MAX
+#error "Maximum secure channel token lifetime is > UINT32_MAX"
+#endif
+#if SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME < SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME
+#error "Maximum secure channel token lifetime is < MIN"
+#endif
+
 /* Maximum session timeout accepted */
 #if SOPC_MAX_SESSION_TIMEOUT > UINT32_MAX
 #error "Maximum requested session timeout is > UINT32_MAX"

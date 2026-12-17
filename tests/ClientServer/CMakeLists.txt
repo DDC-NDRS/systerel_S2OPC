@@ -330,6 +330,29 @@ target_include_directories(check_sc_client_reverse PRIVATE "unit_tests/secure_ch
   ${S2OPC_CLIENTSERVER_INTERNAL_INCLUDES})
 s2opc_unit_test(check_sc_client_reverse)
 
+# Secure channels tests: client token lifetime bounded by the maximum
+# (short SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME compiled in for this target only, so that the renew delay is observable)
+file(GLOB SECURE_CHANNELS_CLIENT_TOKEN_LIFETIME_TEST CONFIGURE_DEPENDS
+  "unit_tests/secure_channels/event_recorder.c"
+  "unit_tests/secure_channels/check_sc_rcv_helpers.c"
+  "unit_tests/secure_channels/check_sc_client_token_lifetime.c"
+  "unit_tests/secure_channels/event_helpers.c"
+  "${S2OPC_ROOT_PATH}/src/Common/helpers/sopc_helper_encode.c"
+  "unit_tests/secure_channels/stubs/*.c")
+
+add_executable(check_sc_client_token_lifetime ${SECURE_CHANNELS_SRC}
+  ${SECURE_CHANNELS_CLIENT_TOKEN_LIFETIME_TEST})
+target_link_libraries(check_sc_client_token_lifetime PRIVATE Check::check s2opc_common)
+target_compile_options(check_sc_client_token_lifetime PRIVATE ${S2OPC_COMPILER_FLAGS} "-US2OPC_HAS_AUDITING")
+s2opc_test_override_definitions(check_sc_client_token_lifetime
+  SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME=3000)
+target_compile_definitions(check_sc_client_token_lifetime PRIVATE ${S2OPC_DEFINITIONS})
+target_include_directories(check_sc_client_token_lifetime PRIVATE "unit_tests/secure_channels/stubs"
+  "unit_tests/secure_channels"
+  "unit_tests/helpers"
+  ${S2OPC_CLIENTSERVER_INTERNAL_INCLUDES})
+s2opc_unit_test(check_sc_client_token_lifetime)
+
 # Sockets (stubbed on services side) tests
 file(GLOB SOCKETS_SRC CONFIGURE_DEPENDS "${S2OPC_ROOT_PATH}/src/ClientServer/sockets/*.c")
 

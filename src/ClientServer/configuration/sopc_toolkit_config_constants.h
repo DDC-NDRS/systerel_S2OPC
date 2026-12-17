@@ -93,6 +93,18 @@
 #define SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME 1000
 #endif
 
+/** @brief Maximum secure channel token lifetime in milliseconds (1 hour):
+ *         - Server side: revised by the server whatever the lifetime requested by the client,
+ *         - Client side: requested by the client, which requests the token renewal after 75% of it at the latest,
+ *           whatever the lifetime revised by the server.
+ *           If the server does not answer the renewal request, the client keeps the current token:
+ *           it accepts the messages secured with it up to 125% of the lifetime revised by the server.
+ *         Valid range: [#SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME, UINT32_MAX].
+ */
+#ifndef SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME
+#define SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME 3600000
+#endif
+
 /** @brief Maximum number of requests sent by client pending */
 #ifndef SOPC_MAX_PENDING_REQUESTS
 #define SOPC_MAX_PENDING_REQUESTS 128

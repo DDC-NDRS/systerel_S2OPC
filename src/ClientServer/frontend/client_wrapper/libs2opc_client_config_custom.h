@@ -192,6 +192,7 @@ SOPC_ReturnStatus SOPC_SecureConnectionConfig_SetReverseConnection(SOPC_SecureCo
  *
  * \param secConnConfig  The secure connection configuration to set
  * \param reqLifetime    Requested lifetime in millisecond for the secure channel between 2 renewal.
+ *                       The client requests #SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME instead of a greater value.
  *
  * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_INVALID_PARAMETERS in case of NULL parameters,
  *         SOPC_STATUS_INVALID_STATE if the configuration is not possible (wrapper not initialized)

@@ -1063,6 +1063,33 @@ static bool SC_ClientTransition_TcpNegotiate_To_ScInit(SOPC_SecureConnection* sc
     return result;
 }
 
+/**
+ * \brief Bounds a secure channel token lifetime within
+ *        [#SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME, #SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME].
+ *
+ * The server revises the RequestedLifetime of an OPN request (issue or renew) with it.
+ * The client bounds with it the RequestedLifetime it sends, and the RevisedLifetime to compute its renew delay.
+ * The maximum bounds the token lifetime granted by the server,
+ * and the delay before the client requests new symmetric keys whatever the server revises.
+ *
+ * \param lifetime  Token lifetime in milliseconds
+ *
+ * \return The bounded lifetime in milliseconds
+ */
+static uint32_t SC_BoundTokenLifetime(const uint32_t lifetime)
+{
+    uint32_t boundedLifetime = lifetime;
+    if (boundedLifetime < SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME)
+    {
+        boundedLifetime = SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME;
+    }
+    else if (boundedLifetime >= SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME)
+    {
+        boundedLifetime = SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME;
+    }
+    return boundedLifetime;
+}
+
 static bool SC_ClientTransitionHelper_SendOPN(SOPC_SecureConnection* scConnection,
                                               uint32_t scConnectionIdx,
                                               bool isRenewal)
@@ -1151,16 +1178,15 @@ static bool SC_ClientTransitionHelper_SendOPN(SOPC_SecureConnection* scConnectio
             }
         }
 
-        if (config->requestedLifetime >= SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME)
-        {
-            opnReq.RequestedLifetime = config->requestedLifetime;
-        }
-        else
+        opnReq.RequestedLifetime = SC_BoundTokenLifetime(config->requestedLifetime);
+        if (opnReq.RequestedLifetime != config->requestedLifetime)
         {
             SOPC_Logger_TraceWarning(SOPC_LOG_MODULE_CLIENTSERVER,
-                                     "ScStateMgr: OPN requested lifetime set to minimum value %d instead of %" PRIu32,
-                                     SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME, config->requestedLifetime);
-            opnReq.RequestedLifetime = SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME;
+                                     "ScStateMgr: OPN requested lifetime set to %" PRIu32 " instead of %" PRIu32
+                                     " to remain in [%" PRIu32 ", %" PRIu32 "]",
+                                     opnReq.RequestedLifetime, config->requestedLifetime,
+                                     (uint32_t) SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME,
+                                     (uint32_t) SOPC_MAXIMUM_SECURE_CONNECTION_LIFETIME);
         }
 
         // Encode the OPN message
@@ -1403,8 +1429,12 @@ static bool SC_ClientTransitionHelper_ReceiveOPN(SOPC_SecureConnection* scConnec
 
         // Add timer to renew the secure channel security token before expiration
         // Part 4 1.03: "Clients should request a new SecurityToken after 75% of its lifetime elapsed"
-        status = SC_Client_StartOPNrenewTimer(&(scConnection->secuTokenRenewTimerId), scConnectionIdx,
-                                              (uint64_t) scConnection->currentSecurityToken.revisedLifetime * 3 / 4);
+        // The RevisedLifetime (not below the minimum, checked above) is bounded to the maximum,
+        // so that the client bounds the delay before it requests new symmetric keys.
+        // If the server does not answer the renew request, the token expiry still depends on the RevisedLifetime.
+        status = SC_Client_StartOPNrenewTimer(
+            &(scConnection->secuTokenRenewTimerId), scConnectionIdx,
+            (uint64_t) SC_BoundTokenLifetime(scConnection->currentSecurityToken.revisedLifetime) * 3 / 4);
         if (status == SOPC_STATUS_NOK)
         {
             result = false;
@@ -1979,13 +2009,10 @@ static bool SC_ServerTransition_ScInit_To_ScConnecting(SOPC_SecureConnection* sc
             result = false;
         }
 
-        // Check RequestedLifetime parameter
+        // Revise RequestedLifetime parameter: the SC configuration keeps the revised value
         if (result)
         {
-            if (opnReq->RequestedLifetime < SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME)
-            {
-                opnReq->RequestedLifetime = SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME;
-            }
+            opnReq->RequestedLifetime = SC_BoundTokenLifetime(opnReq->RequestedLifetime);
         }
 
         if (result)
@@ -2472,14 +2499,7 @@ static bool SC_ServerTransition_ScConnected_To_ScConnectedRenew(SOPC_SecureConne
         if (result)
         {
             // Note: the revised lifetime is not updated in SC configuration for RENEW
-            if (opnReq->RequestedLifetime < SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME)
-            {
-                *requestedLifetime = SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME;
-            }
-            else
-            {
-                *requestedLifetime = opnReq->RequestedLifetime;
-            }
+            *requestedLifetime = SC_BoundTokenLifetime(opnReq->RequestedLifetime);
         }
 
         if (result)

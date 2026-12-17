@@ -61,6 +61,7 @@ check_security_policy_config.tap
 check_sc_rcv_buffer.tap
 check_sc_rcv_encrypted_buffer.tap
 check_sc_client_reverse.tap
+check_sc_client_token_lifetime.tap
 check_sc_server_reverse.tap
 check_sks.tap
 check_sockets.tap
