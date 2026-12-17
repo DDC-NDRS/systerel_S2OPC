@@ -21,6 +21,9 @@
  *
  * \brief Entry point for tools tests. Tests use libcheck.
  *
+ * Client secure channel with SecurityPolicy None (sockets and services stubbed): invalid received buffers,
+ * multi-chunk messages and RevisedLifetime of the OPN response.
+ *
  * If you want to debug the exe, you should define env var CK_FORK=no
  * http://check.sourceforge.net/doc/check_html/check_4.html#No-Fork-Mode
  */
@@ -43,6 +46,7 @@
 #include "sopc_protocol_constants.h"
 #include "sopc_secure_channels_api.h"
 #include "sopc_secure_channels_internal_ctx.h"
+#include "sopc_time_reference.h"
 #include "sopc_toolkit_config.h"
 #include "sopc_toolkit_config_constants.h"
 #include "sopc_types.h"
@@ -76,17 +80,36 @@ static void clearToolkit(void)
 static uint32_t maxSendingBufferSize = 0;
 static uint32_t maxSendingMsgSize = 0;
 
-static void establishSC(void)
+/* OPN response received by the client, split around its varying fields:
+ * - SC id = 833084066 <=> 0xa2daa731 received on socket
+ * - SeqNum and RequestId: 1 for Issue, 2 and 3 for the first and second Renew
+ * - secu token = 1778696511 <=> 0x3fc1046a for Issue, 0x3fc1046b and 0x3fc1046c for the first and second Renew
+ * - RevisedLifetime (UInt32 little endian), followed by the null ServerNonce
+ */
+#define OPN_RESP_SECU_HEADER                                                                                     \
+    "4f504e4687000000a2daa7312f000000687474703a2f2f6f7063666f756e646174696f6e2e6f72672f55412f536563757269747950" \
+    "6f6c696379234e6f6e65ffffffffffffffff"
+#define OPN_RESP_BODY_BEFORE_TOKEN_ID "0100c1018ea1ed5700bad3010100000000000000000000000000000000000000a2daa731"
+#define OPN_RESP_CREATED_AT "8ba1ed5700bad301"
+#define OPN_RESP_BEFORE_REVISED_LIFETIME \
+    OPN_RESP_SECU_HEADER "0100000001000000" OPN_RESP_BODY_BEFORE_TOKEN_ID "3fc1046a" OPN_RESP_CREATED_AT
+#define OPN_RENEW_RESP_BEFORE_REVISED_LIFETIME \
+    OPN_RESP_SECU_HEADER "0200000002000000" OPN_RESP_BODY_BEFORE_TOKEN_ID "3fc1046b" OPN_RESP_CREATED_AT
+#define OPN_RENEW2_RESP_BEFORE_REVISED_LIFETIME \
+    OPN_RESP_SECU_HEADER "0300000003000000" OPN_RESP_BODY_BEFORE_TOKEN_ID "3fc1046c" OPN_RESP_CREATED_AT
+#define OPN_RESP_AFTER_REVISED_LIFETIME "ffffffff"
+
+/**
+ * \brief Initializes the toolkit and connects a client SC with SecurityPolicy None until the OPN request is sent:
+ *        the caller simulates the OPN response.
+ */
+static void startSC(void)
 {
     printf("\nSTART UNIT TEST\n");
 
     SOPC_ReturnStatus status = SOPC_STATUS_OK;
-    SOPC_LooperEvent* serviceEvent = NULL;
     SOPC_LooperEvent* socketEvent = NULL;
     int res = 0;
-    SOPC_Buffer* buffer = NULL;
-    char hexOutput[512];
-    uint32_t requestId = 0;
 
     // Endpoint URL
     SOPC_String stEndpointUrl;
@@ -192,20 +215,24 @@ static void establishSC(void)
         true, 85, 8);
 
     ck_assert(SOPC_STATUS_OK == status);
+}
+
+static void establishSC(void)
+{
+    SOPC_ReturnStatus status = SOPC_STATUS_OK;
+    SOPC_LooperEvent* serviceEvent = NULL;
+    SOPC_LooperEvent* socketEvent = NULL;
+    int res = 0;
+    SOPC_Buffer* buffer = NULL;
+    char hexOutput[512];
+    uint32_t requestId = 0;
+
+    startSC();
     printf("SC_Rcv_Buffer Init: Simulate correct OPN message response received\n");
 
-    // Simulate OPN resp. message received on socket
-    status = Simulate_Received_Message(
-        scConfigIdx,
-        /* Expected OPN resp. message received:
-         * - SC id = 833084066 <=> 0xa2daa731 received on socket
-         * - secu token = 1778696511 <=> 0x3fc1046a
-         * - SeqNum = 1
-         * - RequestId = 1
-         */
-        "4f504e4687000000a2daa7312f000000687474703a2f2f6f7063666f756e646174696f6e2e6f72672f55412f536563757269747950"
-        "6f6c696379234e6f6e65ffffffffffffffff01000000010000000100c1018ea1ed5700bad301010000000000000000000000000000"
-        "0000000000a2daa7313fc1046a8ba1ed5700bad301a0860100ffffffff");
+    // Simulate OPN resp. message received on socket: RevisedLifetime = 100000 ms
+    status = Simulate_Received_Message(scConfigIdx,
+                                       OPN_RESP_BEFORE_REVISED_LIFETIME "a0860100" OPN_RESP_AFTER_REVISED_LIFETIME);
 
     // Retrieve expected service event
     ck_assert(SOPC_STATUS_OK == status);
@@ -882,10 +909,131 @@ START_TEST(test_valid_sc_request_id)
 }
 END_TEST
 
+#if SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME != 1000
+#error "revisedLifetimeCases expects the default SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME"
+#endif
+
+/* OPN responses with a given RevisedLifetime and expected client acceptance */
+static struct
+{
+    char* opnRespMsg;
+    bool accepted;
+} revisedLifetimeCases[] = {
+    // SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME - 1 = 999 ms
+    {OPN_RESP_BEFORE_REVISED_LIFETIME "e7030000" OPN_RESP_AFTER_REVISED_LIFETIME, false},
+    // SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME = 1000 ms
+    {OPN_RESP_BEFORE_REVISED_LIFETIME "e8030000" OPN_RESP_AFTER_REVISED_LIFETIME, true},
+    // 0x55555556 ms: 75% of it computed on 32 bits wraps to a null renew timer delay
+    {OPN_RESP_BEFORE_REVISED_LIFETIME "56555555" OPN_RESP_AFTER_REVISED_LIFETIME, true},
+};
+
+START_TEST(test_opn_resp_revised_lifetime)
+{
+    printf("SC_Rcv_Buffer: Simulate OPN response with RevisedLifetime case %d\n", _i);
+    SOPC_ReturnStatus status = Simulate_Received_Message(scConfigIdx, revisedLifetimeCases[_i].opnRespMsg);
+    ck_assert_int_eq(SOPC_STATUS_OK, status);
+
+    SOPC_LooperEvent* event = NULL;
+    if (revisedLifetimeCases[_i].accepted)
+    {
+        event = Check_Service_Event_Received(SC_CONNECTED, scConfigIdx, scConfigIdx);
+    }
+    else
+    {
+        // SC not established: socket closed without CLO message, then services notified
+        event = Check_Socket_Event_Received(SOCKET_CLOSE, scConfigIdx, scConfigIdx);
+        ck_assert_ptr_nonnull(event);
+        SOPC_Free(event);
+        event = Check_Service_Event_Received(SC_CONNECTION_TIMEOUT, scConfigIdx, 0);
+    }
+    ck_assert_ptr_nonnull(event);
+    SOPC_Free(event);
+}
+END_TEST
+
+/* RevisedLifetime of the Issue response in the Renew test (2000 ms <=> 0x7d0): the client renews after 75% of it.
+ * It is above the minimum so that the bounds of the renew delay keep a margin for scheduling delays. */
+#define RENEW_TEST_LIFETIME_MS 2000
+#define RENEW_TEST_LIFETIME_HEX "d0070000"
+/* Lower bound of the renew delay (75% = 1500 ms), with a measurement margin.
+ * The upper bound is the RevisedLifetime because the client shall renew before the token expires. */
+#define RENEW_MIN_DELAY_MS 1400
+
+/* Renew OPN request sent by the client, split around its varying field (SeqNum and RequestId):
+ * SC id 0xa2daa731, RequestType Renew, RequestedLifetime 100000 ms */
+#define OPN_RENEW_REQ_BEFORE_SEQ_NUM                                                                             \
+    "4f504e4684000000a2daa7312f000000687474703a2f2f6f7063666f756e646174696f6e2e6f72672f55412f536563757269747950" \
+    "6f6c696379234e6f6e65ffffffffffffffff"
+#define OPN_RENEW_REQ_AFTER_SEQ_NUM                                                \
+    "0100be01000000000000000000000100000000000000ffffffff000000000000000000000001" \
+    "00000001000000ffffffffa0860100"
+
+/* Issue with RevisedLifetime RENEW_TEST_LIFETIME_MS: the client renews after 75% of it.
+ * The client accepts the first Renew response with RevisedLifetime SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME,
+ * then rejects the second Renew response with RevisedLifetime SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME - 1. */
+START_TEST(test_opn_renew_resp_revised_lifetime)
+{
+    printf("SC_Rcv_Buffer: Simulate OPN Renew responses with RevisedLifetime at minimum, then below minimum\n");
+    const SOPC_TimeReference issueTime = SOPC_TimeReference_GetCurrent();
+    SOPC_ReturnStatus status = Simulate_Received_Message(
+        scConfigIdx, OPN_RESP_BEFORE_REVISED_LIFETIME RENEW_TEST_LIFETIME_HEX OPN_RESP_AFTER_REVISED_LIFETIME);
+    ck_assert_int_eq(SOPC_STATUS_OK, status);
+    SOPC_LooperEvent* event = Check_Service_Event_Received(SC_CONNECTED, scConfigIdx, scConfigIdx);
+    ck_assert_ptr_nonnull(event);
+    SOPC_Free(event);
+
+    // First Renew OPN request: SeqNum 2, RequestId 2 (timestamp ignored)
+    status = Check_Expected_Sent_Message(
+        scConfigIdx, OPN_RENEW_REQ_BEFORE_SEQ_NUM "0200000002000000" OPN_RENEW_REQ_AFTER_SEQ_NUM, true, 85, 8);
+    ck_assert_int_eq(SOPC_STATUS_OK, status);
+    const SOPC_TimeReference renewDelay = SOPC_TimeReference_GetCurrent() - issueTime;
+    ck_assert_uint_ge(renewDelay, RENEW_MIN_DELAY_MS);
+    ck_assert_uint_lt(renewDelay, RENEW_TEST_LIFETIME_MS);
+
+    // Action: the server answers the first Renew request with RevisedLifetime SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME
+    // (1000 ms <=> 0x3e8)
+    status = Simulate_Received_Message(
+        scConfigIdx, OPN_RENEW_RESP_BEFORE_REVISED_LIFETIME "e8030000" OPN_RESP_AFTER_REVISED_LIFETIME);
+    ck_assert_int_eq(SOPC_STATUS_OK, status);
+
+    // Expected: the client accepts the Renew response, so it keeps the SC open and sends a second Renew request
+    // (SeqNum 3, RequestId 3, timestamp ignored)
+    status = Check_Expected_Sent_Message(
+        scConfigIdx, OPN_RENEW_REQ_BEFORE_SEQ_NUM "0300000003000000" OPN_RENEW_REQ_AFTER_SEQ_NUM, true, 85, 8);
+    ck_assert_int_eq(SOPC_STATUS_OK, status);
+
+    // Action: the server answers the second Renew request with
+    // RevisedLifetime SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME - 1 (999 ms <=> 0x3e7)
+    status = Simulate_Received_Message(
+        scConfigIdx, OPN_RENEW2_RESP_BEFORE_REVISED_LIFETIME "e7030000" OPN_RESP_AFTER_REVISED_LIFETIME);
+    ck_assert_int_eq(SOPC_STATUS_OK, status);
+
+    // Expected: the client rejects the Renew response.
+    // Because the SC is established, the client closes it with a CLO message, unlike a rejected Issue response.
+    // 1. The client sends a CLO message on the socket
+    event = Check_Socket_Event_Received(SOCKET_WRITE, scConfigIdx, 0);
+    ck_assert_ptr_nonnull(event);
+    SOPC_Buffer* buffer = (SOPC_Buffer*) event->params;
+    ck_assert_ptr_nonnull(buffer);
+    ck_assert_uint_ge(buffer->length, SOPC_TCP_UA_HEADER_LENGTH);
+    ck_assert_int_eq(0, memcmp(buffer->data, "CLO", strlen("CLO")));
+    SOPC_Buffer_Delete(buffer);
+    SOPC_Free(event);
+    // 2. The client closes the socket
+    event = Check_Socket_Event_Received(SOCKET_CLOSE, scConfigIdx, scConfigIdx);
+    ck_assert_ptr_nonnull(event);
+    SOPC_Free(event);
+    // 3. The client notifies the services that the SC is disconnected because the security checks failed
+    event = Check_Service_Event_Received(SC_DISCONNECTED, scConfigIdx, OpcUa_BadSecurityChecksFailed);
+    ck_assert_ptr_nonnull(event);
+    SOPC_Free(event);
+}
+END_TEST
+
 static Suite* tests_make_suite_invalid_buffers(void)
 {
     Suite* s;
-    TCase *tc_invalid_buf, *tc_multichunks;
+    TCase *tc_invalid_buf, *tc_multichunks, *tc_revised_lifetime;
 
     s = suite_create("SC layer: receive invalid buffers / manage multi chunk");
     tc_invalid_buf = tcase_create("Invalid buffers received");
@@ -918,6 +1066,13 @@ static Suite* tests_make_suite_invalid_buffers(void)
     tcase_add_test(tc_multichunks, test_expected_send_abort_chunk);
     tcase_add_test(tc_multichunks, test_expected_forced_send_err);
     suite_add_tcase(s, tc_multichunks);
+
+    tc_revised_lifetime = tcase_create("OPN response RevisedLifetime");
+    tcase_add_checked_fixture(tc_revised_lifetime, startSC, clearToolkit);
+    tcase_add_loop_test(tc_revised_lifetime, test_opn_resp_revised_lifetime, 0,
+                        (int) (sizeof(revisedLifetimeCases) / sizeof(revisedLifetimeCases[0])));
+    tcase_add_test(tc_revised_lifetime, test_opn_renew_resp_revised_lifetime);
+    suite_add_tcase(s, tc_revised_lifetime);
 
     return s;
 }

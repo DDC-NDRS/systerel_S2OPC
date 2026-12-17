@@ -358,7 +358,7 @@ static void SC_Server_StartReverseConnRetryTimer(uint32_t* timerId, uint32_t end
     }
 }
 
-static SOPC_ReturnStatus SC_Client_StartOPNrenewTimer(uint32_t* timerId, uint32_t connectionIdx, uint32_t timeoutMs)
+static SOPC_ReturnStatus SC_Client_StartOPNrenewTimer(uint32_t* timerId, uint32_t connectionIdx, uint64_t timeoutMs)
 {
     SOPC_ASSERT(NULL != timerId);
     SOPC_ASSERT(connectionIdx > 0);
@@ -1314,6 +1314,19 @@ static bool SC_ClientTransitionHelper_ReceiveOPN(SOPC_SecureConnection* scConnec
         }
     }
 
+    // Reject a revised lifetime below the minimum requested by the client
+    // because the token would expire too early and its renewal (asymmetric cryptography) would loop
+    if (result && opnResp->SecurityToken.RevisedLifetime < SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME)
+    {
+        SOPC_Logger_TraceError(SOPC_LOG_MODULE_CLIENTSERVER,
+                               "ScStateMgr: OPN resp: revised lifetime %" PRIu32 " < minimum %" PRIu32
+                               " scIdx=%" PRIu32,
+                               opnResp->SecurityToken.RevisedLifetime,
+                               (uint32_t) SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME, scConnectionIdx);
+        result = false;
+        *errorStatus = OpcUa_BadSecurityChecksFailed;
+    }
+
     if (result)
     {
         // Retrieve the server nonce and generate key sets if applicable
@@ -1391,7 +1404,7 @@ static bool SC_ClientTransitionHelper_ReceiveOPN(SOPC_SecureConnection* scConnec
         // Add timer to renew the secure channel security token before expiration
         // Part 4 1.03: "Clients should request a new SecurityToken after 75% of its lifetime elapsed"
         status = SC_Client_StartOPNrenewTimer(&(scConnection->secuTokenRenewTimerId), scConnectionIdx,
-                                              scConnection->currentSecurityToken.revisedLifetime * 3 / 4);
+                                              (uint64_t) scConnection->currentSecurityToken.revisedLifetime * 3 / 4);
         if (status == SOPC_STATUS_NOK)
         {
             result = false;

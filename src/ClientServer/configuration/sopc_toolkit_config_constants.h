@@ -84,7 +84,11 @@
  */
 #define SOPC_MAX_SECURE_CONNECTIONS_PLUS_BUFFERED (5 * SOPC_MAX_SECURE_CONNECTIONS / 4)
 
-/** @brief Minimum value for OPN requestedLifetime parameter */
+/** @brief Minimum secure channel token lifetime in milliseconds:
+ *         - Server side: lower bound of the lifetime revised by the server,
+ *         - Client side: lower bound of the requested lifetime (configuration check and value sent in the OPN request)
+ *           and of the revised lifetime accepted in the OPN response.
+ */
 #ifndef SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME
 #define SOPC_MINIMUM_SECURE_CONNECTION_LIFETIME 1000
 #endif
