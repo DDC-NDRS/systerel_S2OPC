@@ -69,8 +69,20 @@ bool SOPC_PubSubHelpers_IsCompatibleVariant(const SOPC_FieldMetaData* fieldMetaD
 bool SOPC_PubSubHelpers_IsPreencodeCompatibleVariant(const SOPC_FieldMetaData* fieldMetaData,
                                                      const SOPC_Variant* variant);
 
-// TODO: to be defined in S2OPC
-// Note: only suitable for TCP / UDP / MQTT prefixes
+/**
+ * @brief Locate the host and the port of a URI of the form "<prefix><host>:<port>[/<path>]".
+ *
+ * The host is a hostname, an IPv4 address or an IPv6 address in brackets (IP literal, RFC 3986 section 3.2.2).
+ * The port is a decimal number in range 1-65535. The function ignores the path and the case of the prefix.
+ *
+ * @param prefix              The expected prefix: "opc.udp://", "mqtt://" or "opc.tcp://"
+ * @param uri                 The URI to parse, at most TCP_UA_MAX_URL_LENGTH - 4 characters
+ * @param[out] hostnameLength The length of the host, brackets included. The host starts after the prefix.
+ * @param[out] portIdx        The index of the port in @p uri
+ * @param[out] portLength     The number of digits of the port
+ *
+ * @return true if @p uri is valid, false otherwise. If the function returns false, the caller must not use the outputs.
+ */
 bool SOPC_Helper_URI_ParseUri_WithPrefix(const char* prefix,
                                          const char* uri,
                                          size_t* hostnameLength,

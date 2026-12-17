@@ -28,7 +28,7 @@
 
 #define URI_PREFIX_SEP "://"
 #define URI_HOSTNAME_SEP ':'
-#define URI_PORT_SEP "/"
+#define URI_PATH_SEP '/'
 
 #define URI_OPEN_BRACKET '['
 #define URI_CLOSE_BRACKET ']'
@@ -38,6 +38,7 @@
 #define URI_HOST_END_CHARS ":[]/"
 #define URI_IP_LITERAL_END_CHARS "[]/"
 
+#define URI_PORT_DIGITS "0123456789"
 #define URI_PORT_BASE 10
 
 #define TCPUA_PREFIX ((const char*) "opc.tcp")
@@ -51,19 +52,9 @@
 static SOPC_ReturnStatus getUriTypeFromEnum(char** prefix, SOPC_UriType* type);
 
 /**
- * Extract Hostname from given URI
- * Must take a *pCursor which strictly start at the beginning of the sequence and a hostname with *hostname pointing to
- * NULL.
- * The host must be followed by ':'. If the host is an IP literal, the brackets must enclose the whole host.
- * In case of failure parameters are not modified
+ * Return a newly allocated copy of the len first characters of start, or NULL if the allocation fails.
  */
-static SOPC_ReturnStatus getUriHostname(const char** ppCursor, char** ppHostname);
-
-/**
- * Check that the port is a decimal number in range 1-65535.
- * The first digit check is necessary because strtoul accepts leading spaces and a sign.
- */
-static SOPC_ReturnStatus checkUriPort(const char* const port);
+static char* copySubstring(const char* start, size_t len);
 
 /**
  * Extract prefix or port from given URI depending on sep_match
@@ -77,66 +68,65 @@ static SOPC_ReturnStatus getUriPrefixOrPort(const char** ppCursor,
                                             const char* sep_match,
                                             SOPC_UriSwitch uriSwitch);
 
-static SOPC_ReturnStatus getUriHostname(const char** ppCursor, char** ppHostname)
+static char* copySubstring(const char* start, size_t len)
 {
-    if (NULL == ppCursor || NULL == *ppCursor || NULL == ppHostname || NULL != *ppHostname)
+    char* res = SOPC_Calloc(len + 1, sizeof(char));
+    if (NULL != res)
     {
-        return (SOPC_STATUS_INVALID_PARAMETERS);
-    }
-
-    const char* start = *ppCursor;
-    SOPC_ReturnStatus res = SOPC_STATUS_OK;
-    char* resStr = NULL;
-
-    /* An IP literal (IPv6 address) is enclosed in brackets because it contains ':' (RFC 3986 section 3.2.2) */
-    const bool isIpLiteral = (URI_OPEN_BRACKET == *start);
-    if (isIpLiteral)
-    {
-        ++start;
-    }
-    const size_t len = strcspn(start, isIpLiteral ? URI_IP_LITERAL_END_CHARS : URI_HOST_END_CHARS);
-    const char* pCursor = start + len;
-    if (isIpLiteral && URI_CLOSE_BRACKET == *pCursor)
-    {
-        ++pCursor;
-    }
-    /* If an IP literal has no closing bracket, pCursor does not point to ':' */
-    if (0 == len || URI_HOSTNAME_SEP != *pCursor)
-    {
-        res = SOPC_STATUS_INVALID_PARAMETERS;
-    }
-    if (SOPC_STATUS_OK == res)
-    {
-        resStr = SOPC_Calloc(len + 1, sizeof(char));
-        if (NULL == resStr)
-        {
-            res = SOPC_STATUS_OUT_OF_MEMORY;
-        }
-    }
-    if (SOPC_STATUS_OK == res)
-    {
-        memcpy(resStr, start, len);
-        *ppHostname = resStr;
-        ++pCursor;
-        *ppCursor = pCursor;
-    }
-    return (res);
-}
-
-static SOPC_ReturnStatus checkUriPort(const char* const port)
-{
-    SOPC_ReturnStatus res = SOPC_STATUS_INVALID_PARAMETERS;
-    uint16_t value = 0;
-
-    if ('0' <= port[0] && '9' >= port[0])
-    {
-        res = SOPC_strtouint16_t(port, &value, URI_PORT_BASE, '\0');
-    }
-    if (SOPC_STATUS_OK != res || 0 == value)
-    {
-        res = SOPC_STATUS_INVALID_PARAMETERS;
+        memcpy(res, start, len);
     }
     return res;
+}
+
+SOPC_ReturnStatus SOPC_Helper_URI_LocateHostPort(const char* hostPort,
+                                                 size_t* hostIdx,
+                                                 size_t* hostLength,
+                                                 size_t* portIdx,
+                                                 size_t* portLength)
+{
+    if (NULL == hostPort || NULL == hostIdx || NULL == hostLength || NULL == portIdx || NULL == portLength)
+    {
+        return SOPC_STATUS_INVALID_PARAMETERS;
+    }
+
+    SOPC_ReturnStatus status = SOPC_STATUS_INVALID_PARAMETERS;
+    size_t nbDigits = 0;
+    char portEnd = '\0';
+    uint16_t port = 0;
+
+    /* An IP literal (IPv6 address) is enclosed in brackets because it contains ':' (RFC 3986 section 3.2.2) */
+    const bool isIpLiteral = (URI_OPEN_BRACKET == hostPort[0]);
+    const size_t hostStart = isIpLiteral ? 1 : 0;
+    const size_t len = strcspn(&hostPort[hostStart], isIpLiteral ? URI_IP_LITERAL_END_CHARS : URI_HOST_END_CHARS);
+    size_t sepIdx = hostStart + len;
+    if (isIpLiteral && URI_CLOSE_BRACKET == hostPort[sepIdx])
+    {
+        ++sepIdx;
+    }
+    /* Note: if an IP literal has no closing bracket, hostPort[sepIdx] is not ':' => status will be invalid parameter */
+    if (0 != len && URI_HOSTNAME_SEP == hostPort[sepIdx])
+    {
+        /* The port ends at the end of the string or at the path. Requiring a digit first prevents strtoul from
+         * accepting leading spaces and a sign. */
+        nbDigits = strspn(&hostPort[sepIdx + 1], URI_PORT_DIGITS);
+        portEnd = hostPort[sepIdx + 1 + nbDigits];
+        if (0 != nbDigits && ('\0' == portEnd || URI_PATH_SEP == portEnd))
+        {
+            status = SOPC_strtouint16_t(&hostPort[sepIdx + 1], &port, URI_PORT_BASE, portEnd);
+        }
+    }
+    if (SOPC_STATUS_OK != status || 0 == port)
+    {
+        status = SOPC_STATUS_INVALID_PARAMETERS;
+    }
+    if (SOPC_STATUS_OK == status)
+    {
+        *hostIdx = hostStart;
+        *hostLength = len;
+        *portIdx = sepIdx + 1;
+        *portLength = nbDigits;
+    }
+    return status;
 }
 
 static SOPC_ReturnStatus getUriPrefixOrPort(const char** ppCursor,
@@ -246,6 +236,10 @@ SOPC_ReturnStatus SOPC_Helper_URI_SplitUri(const char* uri, SOPC_UriType* type, 
      * Its pos must be at the beginning of each sequence and must be strictly after the last separator found */
     const char* pCursor = uri;
     char* prefix = NULL;
+    size_t hostIdx = 0;
+    size_t hostLength = 0;
+    size_t portIdx = 0;
+    size_t portLength = 0;
     SOPC_ReturnStatus result = SOPC_STATUS_OK;
 
     if (SOPC_STATUS_OK == result)
@@ -254,15 +248,16 @@ SOPC_ReturnStatus SOPC_Helper_URI_SplitUri(const char* uri, SOPC_UriType* type, 
     }
     if (SOPC_STATUS_OK == result)
     {
-        result = getUriHostname(&pCursor, hostname);
+        result = SOPC_Helper_URI_LocateHostPort(pCursor, &hostIdx, &hostLength, &portIdx, &portLength);
     }
     if (SOPC_STATUS_OK == result)
     {
-        result = getUriPrefixOrPort(&pCursor, port, URI_PORT_SEP, SOPC_URI_PORT);
-    }
-    if (SOPC_STATUS_OK == result)
-    {
-        result = checkUriPort(*port);
+        *hostname = copySubstring(&pCursor[hostIdx], hostLength);
+        *port = copySubstring(&pCursor[portIdx], portLength);
+        if (NULL == *hostname || NULL == *port)
+        {
+            result = SOPC_STATUS_OUT_OF_MEMORY;
+        }
     }
     if (SOPC_STATUS_OK == result)
     {

@@ -29,14 +29,18 @@
 #include <check.h>
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "sopc_dataset_layer.h"
 #include "sopc_dataset_ll_layer.h"
 #include "sopc_helper_endianness_cfg.h"
+#include "sopc_helper_uri.h"
 #include "sopc_mem_alloc.h"
 #include "sopc_network_layer.h"
 #include "sopc_pub_scheduler.h"
 #include "sopc_pub_source_variable.h"
+#include "sopc_pubsub_helpers.h"
+#include "sopc_pubsub_protocol.h"
 #include "sopc_reader_layer.h"
 #include "sopc_sub_target_variable.h"
 #include "sopc_time_reference.h"
@@ -1688,6 +1692,121 @@ START_TEST(test_dataset_layer)
 }
 END_TEST
 
+/* Check that SOPC_Helper_URI_ParseUri_WithPrefix accepts the uri and locates the expected host and port */
+static void check_parse_uri_ok(const char* prefix, const char* uri, const char* expectedHost, const char* expectedPort)
+{
+    size_t hostLength = 0;
+    size_t portIdx = 0;
+    size_t portLength = 0;
+    const bool result = SOPC_Helper_URI_ParseUri_WithPrefix(prefix, uri, &hostLength, &portIdx, &portLength);
+    ck_assert_msg(result, "URI '%s' rejected", uri);
+    ck_assert_uint_eq(strlen(expectedHost), hostLength);
+    ck_assert_int_eq(0, strncmp(expectedHost, uri + strlen(prefix), hostLength));
+    ck_assert_uint_eq(strlen(expectedPort), portLength);
+    ck_assert_int_eq(0, strncmp(expectedPort, uri + portIdx, portLength));
+}
+
+START_TEST(test_parse_uri_valid)
+{
+    check_parse_uri_ok(UADP_PREFIX, "opc.udp://232.1.2.100:4840", "232.1.2.100", "4840");
+    check_parse_uri_ok(MQTT_PREFIX, "mqtt://localhost:1883", "localhost", "1883");
+    /* mDNS hostname (RFC 6762) */
+    check_parse_uri_ok(MQTT_PREFIX, "mqtt://broker.local:1883", "broker.local", "1883");
+    check_parse_uri_ok("opc.tcp://", "opc.tcp://localhost:4841/endpoint", "localhost", "4841");
+    /* The host keeps its brackets, and the ':' inside the brackets of an IP literal are not port separators */
+    check_parse_uri_ok(UADP_PREFIX, "opc.udp://[::1]:4840", "[::1]", "4840");
+    check_parse_uri_ok(UADP_PREFIX, "opc.udp://[2001:db8::1]:4840/path:with:colons", "[2001:db8::1]", "4840");
+    /* The comparison of the prefix ignores the case */
+    check_parse_uri_ok(UADP_PREFIX, "OPC.UDP://232.1.2.100:4840", "232.1.2.100", "4840");
+    /* Port bounds, also as the last character of the URI */
+    check_parse_uri_ok(UADP_PREFIX, "opc.udp://localhost:1", "localhost", "1");
+    check_parse_uri_ok(UADP_PREFIX, "opc.udp://localhost:65535/", "localhost", "65535");
+}
+END_TEST
+
+START_TEST(test_parse_uri_invalid)
+{
+    const char* invalidUris[] = {
+        /* Wrong prefix */
+        "opc.tcp://localhost:4840", "opc.udp://",
+        /* Brackets out of place, nested, unbalanced or empty */
+        "opc.udp://[ab]cd:4840", "opc.udp://a[b]:4840", "opc.udp://[[::1]]:4840", "opc.udp://[::1]x:4840",
+        "opc.udp://a]:4840", "opc.udp://[::1:4840", "opc.udp://[]:4840", "opc.udp://[::1]", "opc.udp://[::1]:",
+        /* IPv6 address without brackets, because its ':' cannot be told apart from the port separator */
+        "opc.udp://2001:db8::1:4840",
+        /* Path before the port separator, empty host */
+        "opc.udp://localhost/path:4840", "opc.udp://:4840",
+        /* Port that is not a decimal number in range 1-65535, including its last character */
+        "opc.udp://localhost:0", "opc.udp://localhost:00", "opc.udp://localhost:0/x", "opc.udp://localhost:65536",
+        "opc.udp://[::1]:99999", "opc.udp://localhost:99999999999999999999", "opc.udp://localhost:http",
+        "opc.udp://localhost:12x", "opc.udp://localhost:4840:", "opc.udp://localhost:-1", "opc.udp://localhost:+4840",
+        "opc.udp://localhost: 4840", "opc.udp://localhost:4840:4841"};
+
+    for (size_t i = 0; i < sizeof(invalidUris) / sizeof(invalidUris[0]); i++)
+    {
+        size_t hostLength = 0;
+        size_t portIdx = 0;
+        size_t portLength = 0;
+        const bool result =
+            SOPC_Helper_URI_ParseUri_WithPrefix(UADP_PREFIX, invalidUris[i], &hostLength, &portIdx, &portLength);
+        ck_assert_msg(!result, "URI '%s' accepted with host length %zu and port length %zu", invalidUris[i], hostLength,
+                      portLength);
+    }
+
+    /* The prefix shall be one of the accepted prefixes, not only start or end with one of them */
+    const char* invalidPrefixes[] = {"opc.udp://x", "opc.udp:/", "xmqtt://"};
+    const char* uriForPrefix[] = {"opc.udp://xlocalhost:4840", "opc.udp://localhost:4840", "xmqtt://localhost:1883"};
+    for (size_t i = 0; i < sizeof(invalidPrefixes) / sizeof(invalidPrefixes[0]); i++)
+    {
+        size_t hostLength = 0;
+        size_t portIdx = 0;
+        size_t portLength = 0;
+        const bool result = SOPC_Helper_URI_ParseUri_WithPrefix(invalidPrefixes[i], uriForPrefix[i], &hostLength,
+                                                                &portIdx, &portLength);
+        ck_assert_msg(!result, "Prefix '%s' accepted for URI '%s'", invalidPrefixes[i], uriForPrefix[i]);
+    }
+}
+END_TEST
+
+START_TEST(test_parse_uri_length_and_null)
+{
+    /* The longest accepted URI has TCP_UA_MAX_URL_LENGTH - 4 characters: build it with a long hostname */
+    static char uri[TCP_UA_MAX_URL_LENGTH];
+    const char* const port = ":4840";
+    const size_t maxUriLength = TCP_UA_MAX_URL_LENGTH - 4;
+    const size_t prefixLength = strlen(UADP_PREFIX);
+    const size_t portSepLength = strlen(port);
+    memcpy(uri, UADP_PREFIX, prefixLength);
+    memset(&uri[prefixLength], 'a', maxUriLength - prefixLength - portSepLength);
+    memcpy(&uri[maxUriLength - portSepLength], port, portSepLength + 1);
+    ck_assert_uint_eq(maxUriLength, strlen(uri));
+
+    size_t hostLength = 0;
+    size_t portIdx = 0;
+    size_t portLength = 0;
+    bool result = SOPC_Helper_URI_ParseUri_WithPrefix(UADP_PREFIX, uri, &hostLength, &portIdx, &portLength);
+    ck_assert(result);
+    ck_assert_uint_eq(maxUriLength - prefixLength - portSepLength, hostLength);
+    ck_assert_uint_eq(maxUriLength - portSepLength + 1, portIdx);
+    ck_assert_uint_eq(portSepLength - 1, portLength);
+
+    /* One more character in the hostname makes the URI too long */
+    memset(&uri[prefixLength], 'a', maxUriLength - prefixLength - portSepLength + 1);
+    memcpy(&uri[maxUriLength - portSepLength + 1], port, portSepLength + 1);
+    ck_assert_uint_eq(maxUriLength + 1, strlen(uri));
+    result = SOPC_Helper_URI_ParseUri_WithPrefix(UADP_PREFIX, uri, &hostLength, &portIdx, &portLength);
+    ck_assert(!result);
+
+    /* Each NULL parameter is rejected */
+    const char* const validUri = "opc.udp://localhost:4840";
+    ck_assert(!SOPC_Helper_URI_ParseUri_WithPrefix(NULL, validUri, &hostLength, &portIdx, &portLength));
+    ck_assert(!SOPC_Helper_URI_ParseUri_WithPrefix(UADP_PREFIX, NULL, &hostLength, &portIdx, &portLength));
+    ck_assert(!SOPC_Helper_URI_ParseUri_WithPrefix(UADP_PREFIX, validUri, NULL, &portIdx, &portLength));
+    ck_assert(!SOPC_Helper_URI_ParseUri_WithPrefix(UADP_PREFIX, validUri, &hostLength, NULL, &portLength));
+    ck_assert(!SOPC_Helper_URI_ParseUri_WithPrefix(UADP_PREFIX, validUri, &hostLength, &portIdx, NULL));
+}
+END_TEST
+
 int main(void)
 {
     int number_failed;
@@ -1698,6 +1817,9 @@ int main(void)
     TCase* tc_tools_test = tcase_create("Utility-level tools checks");
     suite_add_tcase(suite, tc_tools_test);
     tcase_add_test(tc_tools_test, test_tc_tools_test);
+    tcase_add_test(tc_tools_test, test_parse_uri_valid);
+    tcase_add_test(tc_tools_test, test_parse_uri_invalid);
+    tcase_add_test(tc_tools_test, test_parse_uri_length_and_null);
 
     TCase* tc_hl_network_msg = tcase_create("Network message layer");
     suite_add_tcase(suite, tc_hl_network_msg);

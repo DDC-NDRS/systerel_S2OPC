@@ -1562,6 +1562,56 @@ START_TEST(test_helper_uri_invalid)
 }
 END_TEST
 
+/* Check that SOPC_Helper_URI_LocateHostPort rejects hostPort and does not modify any output */
+static void check_locate_host_port_fails(const char* hostPort)
+{
+    /* Distinct values that no output of a successful call on hostPort would have */
+    const size_t initHostIdx = 101;
+    const size_t initHostLength = 102;
+    const size_t initPortIdx = 103;
+    const size_t initPortLength = 104;
+    size_t hostIdx = initHostIdx;
+    size_t hostLength = initHostLength;
+    size_t portIdx = initPortIdx;
+    size_t portLength = initPortLength;
+
+    const SOPC_ReturnStatus status =
+        SOPC_Helper_URI_LocateHostPort(hostPort, &hostIdx, &hostLength, &portIdx, &portLength);
+    ck_assert_int_eq(SOPC_STATUS_INVALID_PARAMETERS, status);
+    ck_assert_uint_eq(initHostIdx, hostIdx);
+    ck_assert_uint_eq(initHostLength, hostLength);
+    ck_assert_uint_eq(initPortIdx, portIdx);
+    ck_assert_uint_eq(initPortLength, portLength);
+}
+
+START_TEST(test_helper_uri_locate_host_port)
+{
+    size_t hostIdx = 0;
+    size_t hostLength = 0;
+    size_t portIdx = 0;
+    size_t portLength = 0;
+
+    /* hostIdx skips the opening bracket of an IP literal, and the port separator is at portIdx - 1 */
+    SOPC_ReturnStatus status =
+        SOPC_Helper_URI_LocateHostPort("[::1]:4841/path", &hostIdx, &hostLength, &portIdx, &portLength);
+    ck_assert_int_eq(SOPC_STATUS_OK, status);
+    ck_assert_uint_eq(1, hostIdx);
+    ck_assert_uint_eq(3, hostLength);
+    ck_assert_uint_eq(6, portIdx);
+    ck_assert_uint_eq(4, portLength);
+
+    status = SOPC_Helper_URI_LocateHostPort("localhost:1", &hostIdx, &hostLength, &portIdx, &portLength);
+    ck_assert_int_eq(SOPC_STATUS_OK, status);
+    ck_assert_uint_eq(0, hostIdx);
+    ck_assert_uint_eq(9, hostLength);
+    ck_assert_uint_eq(10, portIdx);
+    ck_assert_uint_eq(1, portLength);
+
+    check_locate_host_port_fails("[ab]cd:4841");
+    check_locate_host_port_fails(NULL);
+}
+END_TEST
+
 START_TEST(test_strtouint)
 {
     uint8_t a = 0;
@@ -5563,6 +5613,7 @@ Suite* tests_make_suite_tools(void)
     tcase_add_test(tc_basetools, test_helper_uri);
     tcase_add_test(tc_basetools, test_helper_uri_valid);
     tcase_add_test(tc_basetools, test_helper_uri_invalid);
+    tcase_add_test(tc_basetools, test_helper_uri_locate_host_port);
     tcase_add_test(tc_basetools, test_strtouint);
     tcase_add_test(tc_basetools, test_strtouint2);
     tcase_add_test(tc_basetools, test_strtoint);

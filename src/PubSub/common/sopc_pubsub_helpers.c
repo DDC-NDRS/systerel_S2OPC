@@ -81,21 +81,17 @@ bool SOPC_Helper_URI_ParseUri_WithPrefix(const char* prefix,
                                          size_t* portLength)
 {
     bool result = false;
-    size_t idx = 0;
-    bool isPort = false;
-    bool endOfPort = false;
-    bool hasPort = false;
-    bool hasName = false;
-    bool invalid = false;
-    bool startIPv6 = false;
+    SOPC_ReturnStatus status = SOPC_STATUS_NOK;
+    size_t hostIdx = 0;
+    size_t hostLength = 0;
+    size_t hostPortIdx = 0;
 
     if (NULL == prefix || NULL == uri || NULL == hostnameLength || NULL == portIdx || NULL == portLength)
     {
         return false;
     }
-    // We only accept UADP or MQTT prefix in this function
-    if (0 != strncmp(prefix, UADP_PREFIX, strlen(UADP_PREFIX)) &&
-        0 != strncmp(prefix, MQTT_PREFIX, strlen(MQTT_PREFIX)) && 0 != strncmp(prefix, TCP_PREFIX, strlen(TCP_PREFIX)))
+    // We only accept the UADP, MQTT or OPC UA TCP prefix in this function
+    if (0 != strcmp(prefix, UADP_PREFIX) && 0 != strcmp(prefix, MQTT_PREFIX) && 0 != strcmp(prefix, TCP_PREFIX))
     {
         SOPC_Logger_TraceError(SOPC_LOG_MODULE_PUBSUB, "Failed to determine the protocol from prefix '%s'", prefix);
         return false;
@@ -115,86 +111,14 @@ bool SOPC_Helper_URI_ParseUri_WithPrefix(const char* prefix,
         return false;
     }
 
-    // search for a ':' defining port for given IP
-    // search for a '/' defining endpoint name for given IP => at least 1 char after it (len - 1)
-    for (idx = PREFIX_LENGTH; idx < strlen(uri) - 1 && !invalid; idx++)
+    status = SOPC_Helper_URI_LocateHostPort(uri + PREFIX_LENGTH, &hostIdx, &hostLength, &hostPortIdx, portLength);
+    if (SOPC_STATUS_OK == status)
     {
-        if (false != isPort && false == endOfPort)
-        {
-            if (uri[idx] >= '0' && uri[idx] <= '9')
-            {
-                if (false == hasPort)
-                {
-                    // port definition
-                    hasPort = true;
-                    *portIdx = idx;
-                }
-            }
-            else if (uri[idx] == '/' && false == invalid)
-            {
-                // Name of the endpoint after port, invalid otherwise
-                if (false == hasPort)
-                {
-                    invalid = true;
-                }
-                else
-                {
-                    *portLength = idx - *portIdx;
-                    hasName = true;
-                    endOfPort = true; // End of port definition
-                }
-            }
-            else
-            {
-                if (false == hasPort || false == hasName)
-                {
-                    // unexpected character: we do not expect a endpoint name
-                    invalid = true;
-                }
-            }
-        }
-        else
-        {
-            if (false == endOfPort)
-            {
-                // Treatment before the port parsing
-                if (uri[idx] == ':' && false == startIPv6)
-                {
-                    *hostnameLength = idx - PREFIX_LENGTH;
-                    isPort = true;
-                }
-                else if (uri[idx] == '[')
-                {
-                    startIPv6 = true;
-                }
-                else if (uri[idx] == ']')
-                {
-                    if (false == startIPv6)
-                    {
-                        invalid = true;
-                    }
-                    else
-                    {
-                        startIPv6 = false;
-                    }
-                }
-            }
-            else if (hasPort)
-            {
-                // Treatment after the port parsing
-                // TODO: check absence of forbidden characters
-            }
-        }
-    }
-
-    if (hasPort != false && false == invalid)
-    {
+        /* No host index is returned, so the host starts right after the prefix and its length includes the brackets
+         * of an IP literal. SOPC_Internal_PubSubHelpers_ParseAddressUDP copies the host this way. */
+        *hostnameLength = hostPortIdx - 1;
+        *portIdx = PREFIX_LENGTH + hostPortIdx;
         result = true;
-        if (*portLength == 0)
-        {
-            // No endpoint name after port provided
-            *portLength = idx - *portIdx + 1;
-        }
     }
 
     return result;

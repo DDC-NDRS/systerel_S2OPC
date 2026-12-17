@@ -19,7 +19,7 @@
 
 /** \file
  *
- * \brief Split an OPC UA URI into its type, host and port.
+ * \brief Split an OPC UA URI into its type, host and port, or locate its host and port.
  */
 
 #ifndef SOPC_HELPER_URI_H_
@@ -27,6 +27,7 @@
 #define TCP_UA_MAX_URL_LENGTH 4096
 
 #include <stdbool.h>
+#include <stddef.h>
 
 #include "sopc_enums.h"
 
@@ -61,5 +62,26 @@ typedef enum SOPC_UriType
  *         SOPC_STATUS_INVALID_PARAMETERS otherwise. In case of failure, the parameters are not modified.
  */
 SOPC_ReturnStatus SOPC_Helper_URI_SplitUri(const char* uri, SOPC_UriType* type, char** hostname, char** port);
+
+/**
+ * \brief Locate the host and the port in "<host>:<port>[/<path>]" without allocation.
+ *
+ * The host is a hostname, an IPv4 address or an IPv6 address in brackets (IP literal, RFC 3986 section 3.2.2).
+ * The port is a decimal number in range 1-65535, followed by the end of the string or by '/'.
+ *
+ * \param hostPort        The part of the URI that follows the prefix separator "://"
+ * \param[out] hostIdx    The index of the host in \p hostPort, after the opening bracket of an IP literal
+ * \param[out] hostLength The length of the host, without brackets
+ * \param[out] portIdx    The index of the port in \p hostPort. The port separator ':' is at \p portIdx - 1.
+ * \param[out] portLength The number of digits of the port
+ *
+ * \return SOPC_STATUS_OK if \p hostPort is valid, SOPC_STATUS_INVALID_PARAMETERS otherwise.
+ *         In case of failure, the outputs are not modified.
+ */
+SOPC_ReturnStatus SOPC_Helper_URI_LocateHostPort(const char* hostPort,
+                                                 size_t* hostIdx,
+                                                 size_t* hostLength,
+                                                 size_t* portIdx,
+                                                 size_t* portLength);
 
 #endif /* SOPC_HELPER_URI_H_ */
