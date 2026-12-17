@@ -1495,11 +1495,70 @@ START_TEST(test_helper_uri)
     uri_free(&type, &hostname, &port);
 
     ck_assert(SOPC_STATUS_OK ==
-              SOPC_Helper_URI_SplitUri("opc.tcp://[fe80::250:b6ff:fe17:9f3a]:99999/test", &type, &hostname, &port));
+              SOPC_Helper_URI_SplitUri("opc.tcp://[fe80::250:b6ff:fe17:9f3a]:4841/test", &type, &hostname, &port));
     ck_assert(SOPC_URI_TCPUA == type);
     ck_assert(strncmp(hostname, "fe80::250:b6ff:fe17:9f3a", strlen("fe80::250:b6ff:fe17:9f3a") + 1) == 0);
-    ck_assert(strncmp(port, "99999", strlen("99999") + 1) == 0);
+    ck_assert(strncmp(port, "4841", strlen("4841") + 1) == 0);
     uri_free(&type, &hostname, &port);
+}
+END_TEST
+
+/* Check that SOPC_Helper_URI_SplitUri accepts the TCP UA uri and extracts the expected hostname and port */
+static void check_uri_split_ok(const char* uri, const char* expectedHostname, const char* expectedPort)
+{
+    SOPC_UriType type = SOPC_URI_UNDETERMINED;
+    char* hostname = NULL;
+    char* port = NULL;
+    const SOPC_ReturnStatus status = SOPC_Helper_URI_SplitUri(uri, &type, &hostname, &port);
+    ck_assert_msg(SOPC_STATUS_OK == status, "URI '%s' rejected", uri);
+    ck_assert_int_eq(SOPC_URI_TCPUA, type);
+    ck_assert_str_eq(expectedHostname, hostname);
+    ck_assert_str_eq(expectedPort, port);
+    uri_free(&type, &hostname, &port);
+}
+
+START_TEST(test_helper_uri_valid)
+{
+    /* The ':' inside the brackets of an IP literal are not port separators */
+    check_uri_split_ok("opc.tcp://[::1]:4841", "::1", "4841");
+    check_uri_split_ok("opc.tcp://[2001:db8::1]:4841/path:with:colons", "2001:db8::1", "4841");
+    /* Port bounds */
+    check_uri_split_ok("opc.tcp://[::ffff:192.168.1.1]:1", "::ffff:192.168.1.1", "1");
+    check_uri_split_ok("opc.tcp://localhost:65535", "localhost", "65535");
+    /* mDNS hostname (RFC 6762) */
+    check_uri_split_ok("opc.tcp://my-pc.local:4841/path", "my-pc.local", "4841");
+}
+END_TEST
+
+START_TEST(test_helper_uri_invalid)
+{
+    const char* invalidUris[] = {
+        /* Brackets out of place, nested, unbalanced or empty */
+        "opc.tcp://[ab]cd:4841", "opc.tcp://a[b]:4841", "opc.tcp://[[::1]]:4841", "opc.tcp://[::1]x:4841",
+        "opc.tcp://a]:4841", "opc.tcp://[::1:4841", "opc.tcp://[]:4841", "opc.tcp://[::1]", "opc.tcp://[::1]:",
+        /* IPv6 address without brackets, because its ':' cannot be told apart from the port separator */
+        "opc.tcp://2001:db8::1:4841", "opc.tcp://fe80::1:4841",
+        /* Path before the port separator */
+        "opc.tcp://localhost/path:4841",
+        /* Port that is not a decimal number in range 1-65535 */
+        "opc.tcp://localhost:0", "opc.tcp://localhost:65536", "opc.tcp://[::1]:99999", "opc.tcp://localhost:http",
+        "opc.tcp://localhost:48a1", "opc.tcp://localhost:-1", "opc.tcp://localhost:+4841", "opc.tcp://localhost: 4841",
+        "opc.tcp://localhost:4841:4842", "opc.tcp://localhost:99999999999999999999",
+        /* Empty hostname */
+        "opc.tcp://:4841", "opc.tcp://"};
+
+    for (size_t i = 0; i < sizeof(invalidUris) / sizeof(invalidUris[0]); i++)
+    {
+        SOPC_UriType type = SOPC_URI_UNDETERMINED;
+        char* hostname = NULL;
+        char* port = NULL;
+        const SOPC_ReturnStatus status = SOPC_Helper_URI_SplitUri(invalidUris[i], &type, &hostname, &port);
+        ck_assert_msg(SOPC_STATUS_OK != status, "URI '%s' accepted with hostname '%s' and port '%s'", invalidUris[i],
+                      hostname, port);
+        /* On failure, SOPC_Helper_URI_SplitUri leaves the outputs unchanged */
+        ck_assert_ptr_null(hostname);
+        ck_assert_ptr_null(port);
+    }
 }
 END_TEST
 
@@ -5502,6 +5561,8 @@ Suite* tests_make_suite_tools(void)
     tcase_add_test(tc_basetools, test_normalize_ipv4_mapped_address);
     tcase_add_test(tc_basetools, test_strtrim);
     tcase_add_test(tc_basetools, test_helper_uri);
+    tcase_add_test(tc_basetools, test_helper_uri_valid);
+    tcase_add_test(tc_basetools, test_helper_uri_invalid);
     tcase_add_test(tc_basetools, test_strtouint);
     tcase_add_test(tc_basetools, test_strtouint2);
     tcase_add_test(tc_basetools, test_strtoint);

@@ -17,6 +17,11 @@
  * under the License.
  */
 
+/** \file
+ *
+ * \brief Split an OPC UA URI into its type, host and port.
+ */
+
 #ifndef SOPC_HELPER_URI_H_
 #define SOPC_HELPER_URI_H_
 #define TCP_UA_MAX_URL_LENGTH 4096
@@ -40,9 +45,21 @@ typedef enum SOPC_UriType
     SOPC_URI_MQTTUA
 } SOPC_UriType;
 
-/* set given type, hostname and prefix from given URI and return true. Return false in case of failure */
-/* return false if at least one parameter is NULL */
-/* in case of failure parameters are not modified */
+/**
+ * \brief Split an URI of the form "<prefix>://<host>:<port>[/<path>]" into its type, host and port.
+ *
+ * The host is a hostname, an IPv4 address or an IPv6 address in brackets (IP literal, RFC 3986 section 3.2.2).
+ * The port is a decimal number in range 1-65535. The function ignores the path.
+ *
+ * \param uri           The URI to split, at most TCP_UA_MAX_URL_LENGTH - 4 characters
+ * \param[out] type     The URI type deduced from the prefix
+ * \param[out] hostname The newly allocated host, without brackets. It must be NULL on call.
+ *                      The caller frees it with #SOPC_Free.
+ * \param[out] port     The newly allocated port. It must be NULL on call. The caller frees it with #SOPC_Free.
+ *
+ * \return SOPC_STATUS_OK in case of success, SOPC_STATUS_OUT_OF_MEMORY if an allocation fails,
+ *         SOPC_STATUS_INVALID_PARAMETERS otherwise. In case of failure, the parameters are not modified.
+ */
 SOPC_ReturnStatus SOPC_Helper_URI_SplitUri(const char* uri, SOPC_UriType* type, char** hostname, char** port);
 
 #endif /* SOPC_HELPER_URI_H_ */
