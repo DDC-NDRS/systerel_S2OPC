@@ -37,13 +37,19 @@ You will find documentation on the Python binding for S2OPC on following page:
 
 \section common Common API (PubSub and Client/Server)
 
-The common API shall be used to initialize (or clear) the S2OPC toolkit prior to use (or after using) the client/server API or pubsub API.
-For the client/server the initialization and clear functions are automatically called by low-level API functions or by high-level API functions.
-Those functions are shared between all API when including the S2OPC Common library:
-- #SOPC_Common_Initialize shall be called before any other high-level API function to initialize S2OPC toolkit 
-  (constants and platform specific checks, logger initialization).
-- #SOPC_Common_Clear shall be called after any other high-level API function to clear S2OPC toolkits.
-- #SOPC_Common_GetDefaultLogConfiguration retrieve default log configuration.
+The common API initializes (or clears) the S2OPC Common library shared by the Client/Server and PubSub libraries
+(constants and platform specific checks, logger and audit initialization):
+- #SOPC_Common_Initialize initializes the Common library with the given log and audit configurations.
+- #SOPC_Common_Clear clears the Common library.
+- #SOPC_Common_GetDefaultLogConfiguration returns the default log configuration.
+
+A PubSub only application shall call #SOPC_Common_Initialize before any other S2OPC function and #SOPC_Common_Clear after the last one.
+
+A Client/Server application, with or without PubSub, does not need to call these functions:
+#SOPC_CommonHelper_Initialize (high-level API) or #SOPC_Toolkit_Initialize (low-level API) initializes the Common library if needed,
+and #SOPC_CommonHelper_Clear or #SOPC_Toolkit_Clear clears it.
+An application might still call #SOPC_Common_Initialize first, for example to log before the Client/Server initialization.
+In this case, #SOPC_CommonHelper_Initialize shall be called with a NULL log configuration, otherwise it returns SOPC_STATUS_INVALID_STATE.
 
 \section clientserver Client / Server API
 
@@ -57,9 +63,11 @@ Those functions are shared between high-level server/client API:
 - (Optional) #SOPC_CommonHelper_SetThreadConfiguration sets the priority and CPU affinity of an S2OPC client/server library thread
   (see #SOPC_CommonHelper_ThreadComponentEnum), it shall be called prior to #SOPC_CommonHelper_Initialize.
 - #SOPC_CommonHelper_Initialize shall be called before any other high-level API function to initialize S2OPC client/server toolkit.
-  The logger configuration might be provided as parameter, the default configuration might be retrieved using #SOPC_Common_GetDefaultLogConfiguration 
-  and modified as needed.
-- #SOPC_CommonHelper_Clear shall be called after any other high-level API function to clear S2OPC client/server toolkit.
+  It also initializes the Common library (see \ref common) with the logger configuration provided as parameter,
+  or with the default logger configuration if the parameter is NULL and the Common library is not initialized yet.
+  The default configuration might be retrieved using #SOPC_Common_GetDefaultLogConfiguration and modified as needed.
+- #SOPC_CommonHelper_Clear shall be called after any other high-level API function to clear S2OPC client/server toolkit,
+  including the Common library.
 - #SOPC_CommonHelper_GetBuildInfo provides S2OPC client/server toolkit build info.
 
 \subsection server High-level Server API
