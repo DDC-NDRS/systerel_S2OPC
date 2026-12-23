@@ -1323,6 +1323,7 @@ bool SOPC_UsersConfig_Parse(FILE* fd,
     ctx.issuedCertificatesList = NULL;
 
     XML_SetElementHandler(parser, start_element_handler, end_element_handler);
+    XML_SetStartDoctypeDeclHandler(parser, SOPC_HelperExpat_RejectDoctypeHandler);
 
     SOPC_ReturnStatus res = parse(parser, fd);
 

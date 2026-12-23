@@ -22,6 +22,7 @@
 
 #include "sopc_assert.h"
 #include "sopc_helper_expat.h"
+#include "sopc_macros.h"
 #include "sopc_mem_alloc.h"
 
 static bool is_whitespace_char(char c)
@@ -142,4 +143,23 @@ const char* SOPC_HelperExpat_GetAttr(SOPC_HelperExpatCtx* ctx, const char* attrN
         }
     }
     return NULL;
+}
+
+void SOPC_HelperExpat_RejectDoctypeHandler(void* user_data,
+                                           const XML_Char* doctypeName,
+                                           const XML_Char* sysid,
+                                           const XML_Char* pubid,
+                                           int has_internal_subset)
+{
+    SOPC_UNUSED_ARG(doctypeName);
+    SOPC_UNUSED_ARG(sysid);
+    SOPC_UNUSED_ARG(pubid);
+    SOPC_UNUSED_ARG(has_internal_subset);
+    SOPC_HelperExpatCtx* ctx = (SOPC_HelperExpatCtx*) user_data;
+    SOPC_ASSERT(NULL != ctx);
+
+    LOG_XML_ERROR(ctx->parser, "Document type declaration (DOCTYPE) is not supported");
+    // The parser stops before it processes the DTD content.
+    // The call cannot fail because the parser is running.
+    SOPC_UNUSED_RESULT(XML_StopParser(ctx->parser, XML_FALSE));
 }

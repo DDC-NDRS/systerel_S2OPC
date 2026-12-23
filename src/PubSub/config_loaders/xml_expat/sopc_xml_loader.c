@@ -1071,6 +1071,27 @@ static bool start_sks(struct parse_context_t* ctx, struct sopc_xml_pubsub_sks_t*
     return true;
 }
 
+/* The PubSub configuration format (XSD-based) does not use a DTD.
+ * Rejecting any DOCTYPE removes the attack surface of the DTD processing (default attributes, entities),
+ * whatever the origin of the XML document. */
+static void start_doctype_handler(void* user_data,
+                                  const XML_Char* doctypeName,
+                                  const XML_Char* sysid,
+                                  const XML_Char* pubid,
+                                  int has_internal_subset)
+{
+    SOPC_UNUSED_ARG(doctypeName);
+    SOPC_UNUSED_ARG(sysid);
+    SOPC_UNUSED_ARG(pubid);
+    SOPC_UNUSED_ARG(has_internal_subset);
+    struct parse_context_t* ctx = user_data;
+
+    LOG_XML_ERROR("Document type declaration (DOCTYPE) is not supported");
+    // The parser stops before it processes the DTD content.
+    // The call cannot fail because the parser is running.
+    SOPC_UNUSED_RESULT(XML_StopParser(ctx->parser, XML_FALSE));
+}
+
 static void start_element_handler(void* user_data, const XML_Char* name, const XML_Char** attrs)
 {
     struct parse_context_t* ctx = user_data;
@@ -1775,6 +1796,7 @@ SOPC_PubSubConfiguration* SOPC_PubSubConfig_ParseXML(FILE* fd)
     ctx.currentMessage = NULL;
 
     XML_SetElementHandler(parser, start_element_handler, end_element_handler);
+    XML_SetStartDoctypeDeclHandler(parser, start_doctype_handler);
     // XML_SetCharacterDataHandler(parser, char_data_handler);
 
     bool res = parse(parser, fd);

@@ -1281,6 +1281,102 @@ START_TEST(test_XML_users_configuration)
 }
 END_TEST
 
+#ifdef WITH_EXPAT
+/*
+ * Read the file at path and return a copy of its content with a DOCTYPE inserted after the XML declaration,
+ * or at the start of the document if it has no XML declaration (a DOCTYPE cannot precede it).
+ * The caller frees the returned content with #SOPC_Free.
+ */
+static char* read_file_with_doctype(const char* path)
+{
+    static const char doctype[] = "<!DOCTYPE root [<!ATTLIST root a CDATA #IMPLIED>]>\n";
+    static const char declStart[] = "<?xml";
+    static const char declEnd[] = "?>";
+
+    FILE* fd = fopen(path, "rb");
+    ck_assert_ptr_nonnull(fd);
+    ck_assert_int_eq(0, fseek(fd, 0, SEEK_END));
+    const long size = ftell(fd);
+    ck_assert_int_gt(size, 0);
+    ck_assert_int_eq(0, fseek(fd, 0, SEEK_SET));
+    char* content = SOPC_Calloc((size_t) size + 1, sizeof(char));
+    ck_assert_ptr_nonnull(content);
+    ck_assert_uint_eq((size_t) size, fread(content, sizeof(char), (size_t) size, fd));
+    fclose(fd);
+
+    // prefixLen is the length of the XML declaration, so that the DOCTYPE follows it
+    size_t prefixLen = 0;
+    if (0 == strncmp(content, declStart, strlen(declStart)))
+    {
+        const char* end = strstr(content, declEnd);
+        ck_assert_ptr_nonnull(end);
+        prefixLen = (size_t)(end - content) + strlen(declEnd);
+    }
+    char* result = SOPC_Calloc(strlen(content) + sizeof(doctype), sizeof(char));
+    ck_assert_ptr_nonnull(result);
+    memcpy(result, content, prefixLen);
+    memcpy(result + prefixLen, doctype, strlen(doctype));
+    memcpy(result + prefixLen + strlen(doctype), content + prefixLen, strlen(content) - prefixLen);
+    SOPC_Free(content);
+    return result;
+}
+#endif // WITH_EXPAT
+
+/*
+ * Check that every ClientServer XML loader rejects a document that contains a DOCTYPE:
+ * the UANodeSet loader, the server and client configuration loaders, and the users configuration loader.
+ * Each loader parses an in-memory copy of a test file that the other tests of this suite parse successfully,
+ * with a DOCTYPE added, so the DOCTYPE is the only cause of the expected failure.
+ * The loader shall return a failure without output (NULL address space or managers), and shall not abort.
+ */
+START_TEST(test_doctype_rejected)
+{
+#ifdef WITH_EXPAT
+    // UANodeSet loader: no address space is returned.
+    // The DOCTYPE stops the parsing before the first node, which the loader shall handle without assertion failure.
+    char* content = read_file_with_doctype(XML_UA_NODESET_NAME);
+    FILE* fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    ck_assert_ptr_nonnull(fd);
+    SOPC_AddressSpace* space = SOPC_UANodeSet_Parse(fd);
+    fclose(fd);
+    ck_assert_ptr_null(space);
+    SOPC_Free(content);
+
+    // Server and client configuration loaders: both parse the same file, each one fails
+    content = read_file_with_doctype(XML_SRV_CONFIG_NAME);
+    SOPC_S2OPC_Config s2opcConfig;
+    SOPC_S2OPC_Config_Initialize(&s2opcConfig);
+    fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    ck_assert_ptr_nonnull(fd);
+    bool result = SOPC_ConfigServer_Parse(fd, &s2opcConfig.serverConfig);
+    fclose(fd);
+    ck_assert(!result);
+    fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    ck_assert_ptr_nonnull(fd);
+    result = SOPC_ConfigClient_Parse(fd, &s2opcConfig.clientConfig);
+    fclose(fd);
+    ck_assert(!result);
+    SOPC_S2OPC_Config_Clear(&s2opcConfig);
+    SOPC_Free(content);
+
+    // Users configuration loader: no authentication or authorization manager is created
+    content = read_file_with_doctype(XML_USERS_CONFIG_NAME);
+    fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    ck_assert_ptr_nonnull(fd);
+    SOPC_UserAuthentication_Manager* authenticationManager = NULL;
+    SOPC_UserAuthorization_Manager* authorizationManager = NULL;
+    result = SOPC_UsersConfig_Parse(fd, &authenticationManager, &authorizationManager);
+    fclose(fd);
+    ck_assert(!result);
+    ck_assert_ptr_null(authenticationManager);
+    ck_assert_ptr_null(authorizationManager);
+    SOPC_Free(content);
+#else
+    printf("Test test_doctype_rejected ignored since EXPAT is not available\n");
+#endif // WITH_EXPAT
+}
+END_TEST
+
 static void setup(void)
 {
     SOPC_Helper_Endianness_Check();
@@ -1300,6 +1396,7 @@ Suite* tests_make_suite_XML_parsers(void)
     tcase_add_test(tc_XML_parsers, test_bytestring_values);
     tcase_add_test(tc_XML_parsers, test_XML_config_configuration);
     tcase_add_test(tc_XML_parsers, test_XML_users_configuration);
+    tcase_add_test(tc_XML_parsers, test_doctype_rejected);
     suite_add_tcase(s, tc_XML_parsers);
 
     return s;

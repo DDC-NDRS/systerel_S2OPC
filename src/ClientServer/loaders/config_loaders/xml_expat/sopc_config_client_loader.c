@@ -958,6 +958,7 @@ bool SOPC_ConfigClient_Parse(FILE* fd, SOPC_Client_Config* clientConfig)
     ctx.appDesc.ApplicationType = OpcUa_ApplicationType_SizeOf;
 
     XML_SetElementHandler(parser, start_element_handler, end_element_handler);
+    XML_SetStartDoctypeDeclHandler(parser, SOPC_HelperExpat_RejectDoctypeHandler);
 
     SOPC_ReturnStatus res = parse(parser, fd);
     XML_ParserFree(parser);

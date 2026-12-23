@@ -26,8 +26,12 @@
  */
 
 #include <check.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
+#include "sopc_filesystem.h"
+#include "sopc_mem_alloc.h"
 #include "sopc_xml_loader.h"
 
 START_TEST(test_pub_xml_parsing)
@@ -541,6 +545,41 @@ START_TEST(test_sub_xml_parsing)
 }
 END_TEST
 
+/*
+ * Check that the PubSub XML configuration loader rejects a document that contains a DOCTYPE.
+ * The loader parses an in-memory copy of config_pub.xml, which test_pub_xml_parsing parses successfully,
+ * with a DOCTYPE added at its start, so the DOCTYPE is the only cause of the expected failure.
+ */
+START_TEST(test_doctype_rejected)
+{
+    static const char doctype[] = "<!DOCTYPE PubSub [<!ATTLIST PubSub a CDATA #IMPLIED>]>\n";
+    static const char declStart[] = "<?xml";
+
+    // Build the document: the DOCTYPE followed by the file content
+    FILE* fd = fopen("./config_pub.xml", "rb");
+    ck_assert_ptr_nonnull(fd);
+    ck_assert_int_eq(0, fseek(fd, 0, SEEK_END));
+    const long size = ftell(fd);
+    ck_assert_int_gt(size, 0);
+    ck_assert_int_eq(0, fseek(fd, 0, SEEK_SET));
+    char* content = SOPC_Calloc(strlen(doctype) + (size_t) size + 1, sizeof(char));
+    ck_assert_ptr_nonnull(content);
+    memcpy(content, doctype, strlen(doctype));
+    ck_assert_uint_eq((size_t) size, fread(content + strlen(doctype), sizeof(char), (size_t) size, fd));
+    fclose(fd);
+    // A DOCTYPE before an XML declaration would make the document invalid for another reason
+    ck_assert_int_ne(0, strncmp(content + strlen(doctype), declStart, strlen(declStart)));
+
+    // Parse the document: the loader shall fail
+    fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    ck_assert_ptr_nonnull(fd);
+    SOPC_PubSubConfiguration* config = SOPC_PubSubConfig_ParseXML(fd);
+    fclose(fd);
+    ck_assert_ptr_null(config);
+    SOPC_Free(content);
+}
+END_TEST
+
 int main(void)
 {
     int number_failed;
@@ -552,6 +591,7 @@ int main(void)
     suite_add_tcase(suite, tc_pub_xml_parsing);
     tcase_add_test(tc_pub_xml_parsing, test_pub_xml_parsing);
     tcase_add_test(tc_pub_xml_parsing, test_pub_acyclic_xml_parsing);
+    tcase_add_test(tc_pub_xml_parsing, test_doctype_rejected);
 
     TCase* tc_sub_xml_parsing = tcase_create("Subscriber XML parsing test");
     suite_add_tcase(suite, tc_sub_xml_parsing);

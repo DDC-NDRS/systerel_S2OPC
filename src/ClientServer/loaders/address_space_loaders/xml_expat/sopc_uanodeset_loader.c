@@ -3375,6 +3375,7 @@ SOPC_AddressSpace* SOPC_UANodeSet_Parse(FILE* fd)
     ctx.helper_ctx.char_data_cap = char_data_cap_initial;
 
     XML_SetElementHandler(parser, start_element_handler, end_element_handler);
+    XML_SetStartDoctypeDeclHandler(parser, SOPC_HelperExpat_RejectDoctypeHandler);
     XML_SetCharacterDataHandler(parser, char_data_handler);
 
     SOPC_ReturnStatus res = parse(parser, fd);
@@ -3404,7 +3405,12 @@ SOPC_AddressSpace* SOPC_UANodeSet_Parse(FILE* fd)
     }
     else
     {
-        SOPC_AddressSpace_Node_Clear(ctx.space, &ctx.node);
+        // A node is in progress only if its node class is set, because it is reset after each node insertion.
+        // The parsing may fail out of a node (e.g. rejected DOCTYPE or invalid root tag).
+        if (0 != ctx.node.node_class)
+        {
+            SOPC_AddressSpace_Node_Clear(ctx.space, &ctx.node);
+        }
         SOPC_AddressSpace_Delete(space);
         return NULL;
     }

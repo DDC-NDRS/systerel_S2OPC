@@ -105,4 +105,24 @@ bool SOPC_HelperExpat_PopSkipTag(SOPC_HelperExpatCtx* ctx, const char* name);
  */
 const char* SOPC_HelperExpat_GetAttr(SOPC_HelperExpatCtx* ctx, const char* attrName, const XML_Char** attrs);
 
+/**
+ * \brief Expat start document type declaration handler that aborts the parsing.
+ *
+ * S2OPC XML formats (XSD-based configurations and UANodeSet) do not use a DTD.
+ * Rejecting any DOCTYPE removes the attack surface of the DTD processing (default attributes, entities),
+ * whatever the origin of the XML document.
+ * Register it with XML_SetStartDoctypeDeclHandler.
+ *
+ * \param user_data            the parser user data: its first member shall be a #SOPC_HelperExpatCtx
+ * \param doctypeName          unused
+ * \param sysid                unused
+ * \param pubid                unused
+ * \param has_internal_subset  unused
+ */
+void SOPC_HelperExpat_RejectDoctypeHandler(void* user_data,
+                                           const XML_Char* doctypeName,
+                                           const XML_Char* sysid,
+                                           const XML_Char* pubid,
+                                           int has_internal_subset);
+
 #endif /* SOPC_HELPER_EXPAT_H_ */
