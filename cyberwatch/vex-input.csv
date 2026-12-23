@@ -1,1 +1,11 @@
 CVE,PURL,STATUS,JUSTIFICATION
+# S2OPC XML loaders reject any DOCTYPE before expat processes the DTD (commit "Reject DOCTYPE in the XML loaders").
+# The quadratic processing of attribute declarations in an internal DTD subset cannot occur.
+CVE-2026-137992,pkg:conan/expat@2.11.0,not_affected,inline_mitigations_already_exist
+CVE-2026-141595,pkg:conan/expat@2.11.0,not_affected,inline_mitigations_already_exist
+# S2OPC never suspends the parser: it always calls XML_StopParser with resumable set to false.
+# The parser state corruption after a suspension in a CDATA section cannot occur.
+CVE-2026-141596,pkg:conan/expat@2.11.0,not_affected,vulnerable_code_not_in_execute_path
+# S2OPC never creates external entity parsers: it does not set an external entity handler or enable parameter entity parsing.
+# Expat thus never loads an external DTD, and the S2OPC XML loaders also reject any DOCTYPE.
+CVE-2026-154165,pkg:conan/expat@2.11.0,not_affected,vulnerable_code_not_in_execute_path
