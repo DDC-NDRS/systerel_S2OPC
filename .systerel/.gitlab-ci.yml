@@ -944,6 +944,7 @@ generate_sbom:
         paths:
           - cyberwatch/conanfile.py
           - cyberwatch/.add-cpe-sbom.py
+          - cyberwatch/vex-input.csv
     - if: "$SCAN_SBOM != null"
 
 # Look for vulnerabilities in the dependencies of the SBOM generated in the generate_sbom job.
@@ -952,11 +953,21 @@ scan_sbom:
   image: docker.aix.systerel.fr/c838/cyberwatch@sha256:43b21a49541ce4ef9f3785da4c2fd405a411b32c114289f4efced3f19e3a2800 # cyberwatch:8.0
   needs:
     - job: generate_sbom
+  variables:
+    INPUT_FILE: "cyberwatch/vex-input.csv"
   script:
+    - |
+      if [ "$(wc -l < "$INPUT_FILE")" -gt 1 ]; then
+        cyberwatch/generate_vex.sh
+        VEX_OPTION="--vex vex.json"
+      else
+        VEX_OPTION=""
+      fi
     - scan_rc=0
-    - trivy sbom cyberwatch/sbom-enriched.json --severity HIGH,CRITICAL --exit-code 1 --output trivy_vuln_table.txt || scan_rc=1
+    - trivy sbom cyberwatch/sbom-enriched.json --severity HIGH,CRITICAL --exit-code 1 $VEX_OPTION --output trivy_vuln_table.txt || scan_rc=1
     - cat trivy_vuln_table.txt
-    - grype db update && grype sbom:cyberwatch/sbom-enriched.json -o table -o table=grype_vuln_table.txt --fail-on high || scan_rc=1
+    - grype db update && grype sbom:cyberwatch/sbom-enriched.json -o table -o table=grype_vuln_table.txt --fail-on high $VEX_OPTION || scan_rc=1
+    - cyberwatch/check_filtered.sh
     - exit $scan_rc
   artifacts:
     when: on_failure
@@ -970,6 +981,7 @@ scan_sbom:
         paths:
           - cyberwatch/conanfile.py
           - cyberwatch/.add-cpe-sbom.py
+          - cyberwatch/vex-input.csv
     - if: "$SCAN_SBOM != null"
 
 # Look for exposed secrets as well as vulnerabilities in the dependencies.
