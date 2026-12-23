@@ -917,38 +917,40 @@ test-fuzzysully-suspects:
       when: on_success
 
 
-# Generate the Software Bill Of Materials according to the conan.lock file.
+# Generate the Software Bill Of Materials.
 generate_sbom:
   stage: test
-  image: docker.aix.systerel.fr/c838/cyberwatch@sha256:003b648857636b08825c6214c7ae86390e7c958a6814f15ee4c170c737347292 #docker.aix.systerel.fr/c838/cyberwatch:3.0
+  image: docker.aix.systerel.fr/c838/cyberwatch@sha256:43b21a49541ce4ef9f3785da4c2fd405a411b32c114289f4efced3f19e3a2800 # cyberwatch:8.0
   needs: []
+  variables:
+    REQUESTS_CA_BUNDLE: /etc/ssl/certs/ca-certificates.crt
   script:
-    - conan remote add gitlab ${CI_API_V4_URL}/projects/$CI_PROJECT_ID/packages/conan False
-    - conan user ci_user -r gitlab -p ${CI_JOB_TOKEN}
-    - conan lock create conanfile.py 
-    - if [ ! -e sbom.json ]; then touch sbom.json; fi
-    - trivy fs --format cyclonedx --output sbom.json --insecure .
+    - conan remote add gitlab ${CI_API_V4_URL}/projects/$CI_PROJECT_ID/packages/conan
+    - conan remote login -p ${CI_JOB_TOKEN} gitlab ci_user
+    - conan profile detect
+    - conan lock create cyberwatch/conanfile.py
+    - trivy fs --format cyclonedx --output cyberwatch/sbom.json .
   artifacts:
     when: on_success
     expire_in: "1 week"
     paths:
-      - "sbom.json"
-      - conan.lock
+      - cyberwatch/sbom.json
+      - cyberwatch/conan.lock
   rules:
     - changes:
         compare_to: master
         paths:
-          - conanfile.py
+          - cyberwatch/conanfile.py
     - if: "$SCAN_SBOM != null"
 
 # Look for vulnerabilities in the dependencies of the SBOM generated in the generate_sbom job.
 scan_sbom:
   stage: test
-  image: docker.aix.systerel.fr/c838/cyberwatch@sha256:003b648857636b08825c6214c7ae86390e7c958a6814f15ee4c170c737347292 #docker.aix.systerel.fr/c838/cyberwatch:3.0
+  image: docker.aix.systerel.fr/c838/cyberwatch@sha256:43b21a49541ce4ef9f3785da4c2fd405a411b32c114289f4efced3f19e3a2800 # cyberwatch:8.0
   needs:
     - job: generate_sbom
   script:
-    - trivy sbom sbom.json --severity HIGH,CRITICAL --exit-code 1 --insecure --output vulnerabilities_table.txt
+    - trivy sbom cyberwatch/sbom.json --severity HIGH,CRITICAL --exit-code 1 --output vulnerabilities_table.txt
   artifacts:
     when: on_failure
     expire_in: "1 month"
@@ -958,15 +960,15 @@ scan_sbom:
     - changes:
         compare_to: master
         paths:
-          - conanfile.py
+          - cyberwatch/conanfile.py
     - if: "$SCAN_SBOM != null"
 
-#Look for exposed secrets as well as vulnerabilities in the dependencies.
+# Look for exposed secrets as well as vulnerabilities in the dependencies.
 scan_repository:
   stage: test
-  image: docker.aix.systerel.fr/c838/cyberwatch@sha256:003b648857636b08825c6214c7ae86390e7c958a6814f15ee4c170c737347292 #docker.aix.systerel.fr/c838/cyberwatch:3.0
+  image: docker.aix.systerel.fr/c838/cyberwatch@sha256:43b21a49541ce4ef9f3785da4c2fd405a411b32c114289f4efced3f19e3a2800 # cyberwatch:8.0
   script:
-    - trivy --insecure repo .
+    - trivy repo .
   rules:
     - if: "$SCAN_SBOM != null"
 

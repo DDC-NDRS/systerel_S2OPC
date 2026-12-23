@@ -18,6 +18,10 @@
 # specific language governing permissions and limitations
 # under the License.
 
+#
+# List of external S2OPC dependencies
+#
+
 from conan import ConanFile
 
 class CompressorRecipe(ConanFile):
@@ -36,5 +40,5 @@ class CompressorRecipe(ConanFile):
     def build_requirements(self):
         self.tool_requires("cmake/3.31.12")
         self.tool_requires("make/4.3")
-        self.tool_requires("gcc/15.3.0")
+        self.tool_requires("gcc/15.3.0@systerel+s2opc/default")
         self.tool_requires("binutils/2.47@systerel+s2opc/default")
