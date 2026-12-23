@@ -397,8 +397,9 @@ static void Client_Copy_CallResponse_To_GetKeysResponse(Client_SKS_GetKeys_Respo
                         if (isValid)
                         {
                             SOPC_String_Initialize(response->SecurityPolicyUri);
-
-                            SOPC_String_Copy(response->SecurityPolicyUri, &variant->Value.String);
+                            const SOPC_ReturnStatus status =
+                                SOPC_String_Copy(response->SecurityPolicyUri, &variant->Value.String);
+                            isValid = (SOPC_STATUS_OK == status);
                         }
                     }
                 }
@@ -513,6 +514,7 @@ static void Client_Copy_CallResponse_To_GetKeysResponse(Client_SKS_GetKeys_Respo
                 {
                     // Clear response if something failed
                     SOPC_String_Clear(response->SecurityPolicyUri);
+                    SOPC_Free(response->SecurityPolicyUri);
                     response->SecurityPolicyUri = NULL;
                     response->FirstTokenId = 0;
                     if (NULL != response->Keys)
@@ -522,6 +524,7 @@ static void Client_Copy_CallResponse_To_GetKeysResponse(Client_SKS_GetKeys_Respo
                             SOPC_ByteString_Clear(&response->Keys[index]);
                         }
                         SOPC_Free(response->Keys);
+                        response->Keys = NULL;
                     }
                     response->NbKeys = 0;
                     response->TimeToNextKey = 0;
