@@ -562,16 +562,20 @@ START_TEST(test_doctype_rejected)
     const long size = ftell(fd);
     ck_assert_int_gt(size, 0);
     ck_assert_int_eq(0, fseek(fd, 0, SEEK_SET));
-    char* content = SOPC_Calloc(strlen(doctype) + (size_t) size + 1, sizeof(char));
+    const size_t doctypeLen = strlen(doctype);
+    const size_t length = doctypeLen + (size_t) size;
+    char* content = SOPC_Calloc(length + 1, sizeof(char));
     ck_assert_ptr_nonnull(content);
-    memcpy(content, doctype, strlen(doctype));
-    ck_assert_uint_eq((size_t) size, fread(content + strlen(doctype), sizeof(char), (size_t) size, fd));
+    memcpy(content, doctype, doctypeLen);
+    ck_assert_uint_eq((size_t) size, fread(content + doctypeLen, sizeof(char), (size_t) size, fd));
     fclose(fd);
+    // fread does not terminate the string, which strncmp needs
+    content[length] = '\0';
     // A DOCTYPE before an XML declaration would make the document invalid for another reason
-    ck_assert_int_ne(0, strncmp(content + strlen(doctype), declStart, strlen(declStart)));
+    ck_assert_int_ne(0, strncmp(content + doctypeLen, declStart, strlen(declStart)));
 
     // Parse the document: the loader shall fail
-    fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    fd = SOPC_FileSystem_fmemopen(content, length, "r");
     ck_assert_ptr_nonnull(fd);
     SOPC_PubSubConfiguration* config = SOPC_PubSubConfig_ParseXML(fd);
     fclose(fd);

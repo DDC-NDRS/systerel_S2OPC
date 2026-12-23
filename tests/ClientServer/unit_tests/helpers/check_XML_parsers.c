@@ -1286,8 +1286,9 @@ END_TEST
  * Read the file at path and return a copy of its content with a DOCTYPE inserted after the XML declaration,
  * or at the start of the document if it has no XML declaration (a DOCTYPE cannot precede it).
  * The caller frees the returned content with #SOPC_Free.
+ * \param[out] pLength  length of the returned content, without the terminating null character
  */
-static char* read_file_with_doctype(const char* path)
+static char* read_file_with_doctype(const char* path, size_t* pLength)
 {
     static const char doctype[] = "<!DOCTYPE root [<!ATTLIST root a CDATA #IMPLIED>]>\n";
     static const char declStart[] = "<?xml";
@@ -1299,10 +1300,13 @@ static char* read_file_with_doctype(const char* path)
     const long size = ftell(fd);
     ck_assert_int_gt(size, 0);
     ck_assert_int_eq(0, fseek(fd, 0, SEEK_SET));
-    char* content = SOPC_Calloc((size_t) size + 1, sizeof(char));
+    const size_t contentLen = (size_t) size;
+    char* content = SOPC_Calloc(contentLen + 1, sizeof(char));
     ck_assert_ptr_nonnull(content);
-    ck_assert_uint_eq((size_t) size, fread(content, sizeof(char), (size_t) size, fd));
+    ck_assert_uint_eq(contentLen, fread(content, sizeof(char), contentLen, fd));
     fclose(fd);
+    // fread does not terminate the string, which strncmp and strstr need
+    content[contentLen] = '\0';
 
     // prefixLen is the length of the XML declaration, so that the DOCTYPE follows it
     size_t prefixLen = 0;
@@ -1312,11 +1316,14 @@ static char* read_file_with_doctype(const char* path)
         ck_assert_ptr_nonnull(end);
         prefixLen = (size_t)(end - content) + strlen(declEnd);
     }
-    char* result = SOPC_Calloc(strlen(content) + sizeof(doctype), sizeof(char));
+    const size_t doctypeLen = strlen(doctype);
+    *pLength = contentLen + doctypeLen;
+    char* result = SOPC_Calloc(*pLength + 1, sizeof(char));
     ck_assert_ptr_nonnull(result);
     memcpy(result, content, prefixLen);
-    memcpy(result + prefixLen, doctype, strlen(doctype));
-    memcpy(result + prefixLen + strlen(doctype), content + prefixLen, strlen(content) - prefixLen);
+    memcpy(result + prefixLen, doctype, doctypeLen);
+    memcpy(result + prefixLen + doctypeLen, content + prefixLen, contentLen - prefixLen);
+    result[*pLength] = '\0';
     SOPC_Free(content);
     return result;
 }
@@ -1334,8 +1341,9 @@ START_TEST(test_doctype_rejected)
 #ifdef WITH_EXPAT
     // UANodeSet loader: no address space is returned.
     // The DOCTYPE stops the parsing before the first node, which the loader shall handle without assertion failure.
-    char* content = read_file_with_doctype(XML_UA_NODESET_NAME);
-    FILE* fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    size_t length = 0;
+    char* content = read_file_with_doctype(XML_UA_NODESET_NAME, &length);
+    FILE* fd = SOPC_FileSystem_fmemopen(content, length, "r");
     ck_assert_ptr_nonnull(fd);
     SOPC_AddressSpace* space = SOPC_UANodeSet_Parse(fd);
     fclose(fd);
@@ -1343,15 +1351,15 @@ START_TEST(test_doctype_rejected)
     SOPC_Free(content);
 
     // Server and client configuration loaders: both parse the same file, each one fails
-    content = read_file_with_doctype(XML_SRV_CONFIG_NAME);
+    content = read_file_with_doctype(XML_SRV_CONFIG_NAME, &length);
     SOPC_S2OPC_Config s2opcConfig;
     SOPC_S2OPC_Config_Initialize(&s2opcConfig);
-    fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    fd = SOPC_FileSystem_fmemopen(content, length, "r");
     ck_assert_ptr_nonnull(fd);
     bool result = SOPC_ConfigServer_Parse(fd, &s2opcConfig.serverConfig);
     fclose(fd);
     ck_assert(!result);
-    fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    fd = SOPC_FileSystem_fmemopen(content, length, "r");
     ck_assert_ptr_nonnull(fd);
     result = SOPC_ConfigClient_Parse(fd, &s2opcConfig.clientConfig);
     fclose(fd);
@@ -1360,8 +1368,8 @@ START_TEST(test_doctype_rejected)
     SOPC_Free(content);
 
     // Users configuration loader: no authentication or authorization manager is created
-    content = read_file_with_doctype(XML_USERS_CONFIG_NAME);
-    fd = SOPC_FileSystem_fmemopen(content, strlen(content), "r");
+    content = read_file_with_doctype(XML_USERS_CONFIG_NAME, &length);
+    fd = SOPC_FileSystem_fmemopen(content, length, "r");
     ck_assert_ptr_nonnull(fd);
     SOPC_UserAuthentication_Manager* authenticationManager = NULL;
     SOPC_UserAuthorization_Manager* authorizationManager = NULL;
